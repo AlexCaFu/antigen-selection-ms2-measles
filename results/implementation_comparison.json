@@ -1,0 +1,451 @@
+{
+ "generated": "2026-12-26",
+ "n_comparisons": 74,
+ "n_disagreements": 0,
+ "comparisons": [
+  {
+   "quantity": "classI.H.n_windows",
+   "python": 609,
+   "stored": 609,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.n_alleles",
+   "python": 27,
+   "stored": 27,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.distinct_pct_median",
+   "python": 0.23973727422003285,
+   "stored": 0.23973727422003285,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.distinct_raw_median",
+   "python": 0.6305418719211823,
+   "stored": 0.6305418719211823,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.agg_jaccard[0]",
+   "python": 0.18421052631578946,
+   "stored": 0.18421052631578946,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.agg_jaccard[1]",
+   "python": 0.24324324324324326,
+   "stored": 0.24324324324324326,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.agg_jaccard[2]",
+   "python": 0.5517241379310345,
+   "stored": 0.5517241379310345,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[0]",
+   "python": 0.2708803611738149,
+   "stored": 0.2708803611738149,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[1]",
+   "python": 0.39954853273137697,
+   "stored": 0.39954853273137697,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[2]",
+   "python": 0.48582995951417,
+   "stored": 0.48582995951417,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[3]",
+   "python": 0.5575620767494357,
+   "stored": 0.5575620767494357,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[4]",
+   "python": 0.6779661016949152,
+   "stored": 0.6779661016949152,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard[5]",
+   "python": 0.7165991902834008,
+   "stored": 0.7165991902834008,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_size[0.5]",
+   "python": 120,
+   "stored": 120,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_size[1.0]",
+   "python": 177,
+   "stored": 177,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_size[2.0]",
+   "python": 247,
+   "stored": 247,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_size[10.0]",
+   "python": 443,
+   "stored": 443,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.n_windows",
+   "python": 542,
+   "stored": 542,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.n_alleles",
+   "python": 27,
+   "stored": 27,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.distinct_pct_median",
+   "python": 0.26752767527675275,
+   "stored": 0.26752767527675275,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.distinct_raw_median",
+   "python": 0.6734317343173432,
+   "stored": 0.6734317343173432,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.agg_jaccard[0]",
+   "python": 0.20588235294117646,
+   "stored": 0.20588235294117646,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.agg_jaccard[1]",
+   "python": 0.2631578947368421,
+   "stored": 0.2631578947368421,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.agg_jaccard[2]",
+   "python": 0.5666666666666667,
+   "stored": 0.5666666666666667,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[0]",
+   "python": 0.23857868020304568,
+   "stored": 0.23857868020304568,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[1]",
+   "python": 0.38578680203045684,
+   "stored": 0.38578680203045684,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[2]",
+   "python": 0.45410628019323673,
+   "stored": 0.45410628019323673,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[3]",
+   "python": 0.5253807106598984,
+   "stored": 0.5253807106598984,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[4]",
+   "python": 0.618421052631579,
+   "stored": 0.618421052631579,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard[5]",
+   "python": 0.7342995169082126,
+   "stored": 0.7342995169082126,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_size[0.5]",
+   "python": 94,
+   "stored": 94,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_size[1.0]",
+   "python": 152,
+   "stored": 152,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_size[2.0]",
+   "python": 207,
+   "stored": 207,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_size[10.0]",
+   "python": 394,
+   "stored": 394,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.n_windows",
+   "python": 603,
+   "stored": 603,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.n_alleles",
+   "python": 27,
+   "stored": 27,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.distinct_pct_median",
+   "python": 0.22553897180762852,
+   "stored": 0.22553897180762852,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.distinct_raw_median",
+   "python": 0.46766169154228854,
+   "stored": 0.46766169154228854,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.agg_jaccard[0]",
+   "python": 0.16666666666666666,
+   "stored": 0.16666666666666666,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.agg_jaccard[1]",
+   "python": 0.1794871794871795,
+   "stored": 0.1794871794871795,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.agg_jaccard[2]",
+   "python": 0.7,
+   "stored": 0.7,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[0]",
+   "python": 0.2176360225140713,
+   "stored": 0.2176360225140713,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[1]",
+   "python": 0.2595078299776286,
+   "stored": 0.2595078299776286,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[2]",
+   "python": 0.3545966228893058,
+   "stored": 0.3545966228893058,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[3]",
+   "python": 0.4228187919463087,
+   "stored": 0.4228187919463087,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[4]",
+   "python": 0.6137566137566137,
+   "stored": 0.6137566137566137,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard[5]",
+   "python": 0.8386491557223265,
+   "stored": 0.8386491557223265,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_size[1.0]",
+   "python": 116,
+   "stored": 116,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_size[2.0]",
+   "python": 189,
+   "stored": 189,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_size[10.0]",
+   "python": 447,
+   "stored": 447,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_size[20.0]",
+   "python": 533,
+   "stored": 533,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.n_windows",
+   "python": 536,
+   "stored": 536,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.n_alleles",
+   "python": 27,
+   "stored": 27,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.distinct_pct_median",
+   "python": 0.2294776119402985,
+   "stored": 0.2294776119402985,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.distinct_raw_median",
+   "python": 0.4458955223880597,
+   "stored": 0.4458955223880597,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.agg_jaccard[0]",
+   "python": 0.1388888888888889,
+   "stored": 0.1388888888888889,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.agg_jaccard[1]",
+   "python": 0.20588235294117646,
+   "stored": 0.20588235294117646,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.agg_jaccard[2]",
+   "python": 0.75,
+   "stored": 0.75,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[0]",
+   "python": 0.24145785876993167,
+   "stored": 0.24145785876993167,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[1]",
+   "python": 0.2969187675070028,
+   "stored": 0.2969187675070028,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[2]",
+   "python": 0.357630979498861,
+   "stored": 0.357630979498861,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[3]",
+   "python": 0.43977591036414565,
+   "stored": 0.43977591036414565,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[4]",
+   "python": 0.6751592356687898,
+   "stored": 0.6751592356687898,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard[5]",
+   "python": 0.8132118451025057,
+   "stored": 0.8132118451025057,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_size[1.0]",
+   "python": 106,
+   "stored": 106,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_size[2.0]",
+   "python": 157,
+   "stored": 157,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_size[10.0]",
+   "python": 357,
+   "stored": 357,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_size[20.0]",
+   "python": 439,
+   "stored": 439,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.median",
+   "python": 0.7391304347826086,
+   "stored": 0.7391304347826086,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.n_sequences",
+   "python": 6,
+   "stored": 6,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.median",
+   "python": 0.8636363636363636,
+   "stored": 0.8636363636363636,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.n_sequences",
+   "python": 7,
+   "stored": 7,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.H.median",
+   "python": 0.75,
+   "stored": 0.75,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.F.median",
+   "python": 1.0,
+   "stored": 1.0,
+   "agree": true
+  }
+ ]
+}

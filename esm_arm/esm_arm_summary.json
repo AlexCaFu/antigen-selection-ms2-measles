@@ -1,0 +1,22 @@
+{
+ "H": {
+  "model_size_jaccard_median": 0.48148148148148145,
+  "softmax_support_jaccard_median": 1.0,
+  "per_checkpoint_selected_sizes": {
+   "esm2_t6_8M_UR50D": 20,
+   "esm2_t12_35M_UR50D": 20,
+   "esm2_t30_150M_UR50D": 20,
+   "esm2_t33_650M_UR50D": 20
+  }
+ },
+ "F": {
+  "model_size_jaccard_median": 0.19429590017825313,
+  "softmax_support_jaccard_median": 1.0,
+  "per_checkpoint_selected_sizes": {
+   "esm2_t6_8M_UR50D": 20,
+   "esm2_t12_35M_UR50D": 20,
+   "esm2_t30_150M_UR50D": 20,
+   "esm2_t33_650M_UR50D": 20
+  }
+ }
+}

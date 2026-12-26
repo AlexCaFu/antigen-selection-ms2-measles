@@ -1,0 +1,466 @@
+{
+ "generated": "2026-12-26",
+ "deterministic_compared": 76,
+ "deterministic_disagreements": 0,
+ "bounds_compared": 28,
+ "max_bound_deviation": 0.010445238095238063,
+ "max_seed_envelope": 0.019345238095238027,
+ "checks": [
+  {
+   "quantity": "classI.H.n_windows",
+   "python": 609.0,
+   "r": 609.0,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.n_alleles",
+   "python": 27.0,
+   "r": 27.0,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.distinct_pct",
+   "python": 0.2397,
+   "r": 0.2397,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.distinct_raw",
+   "python": 0.6305,
+   "r": 0.6305,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.agg_jaccard_median",
+   "python": 0.2432,
+   "r": 0.2432,
+   "agree": true
+  },
+  {
+   "quantity": "classI.H.thr_jaccard_median",
+   "python": 0.5217,
+   "r": 0.5217,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.n_windows",
+   "python": 542.0,
+   "r": 542.0,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.n_alleles",
+   "python": 27.0,
+   "r": 27.0,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.distinct_pct",
+   "python": 0.2675,
+   "r": 0.2675,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.distinct_raw",
+   "python": 0.6734,
+   "r": 0.6734,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.agg_jaccard_median",
+   "python": 0.2632,
+   "r": 0.2632,
+   "agree": true
+  },
+  {
+   "quantity": "classI.F.thr_jaccard_median",
+   "python": 0.4897,
+   "r": 0.4897,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.n_windows",
+   "python": 603.0,
+   "r": 603.0,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.n_alleles",
+   "python": 27.0,
+   "r": 27.0,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.distinct_pct",
+   "python": 0.2255,
+   "r": 0.2255,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.distinct_raw",
+   "python": 0.4677,
+   "r": 0.4677,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.agg_jaccard_median",
+   "python": 0.1795,
+   "r": 0.1795,
+   "agree": true
+  },
+  {
+   "quantity": "classII.H.thr_jaccard_median",
+   "python": 0.3887,
+   "r": 0.3887,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.n_windows",
+   "python": 536.0,
+   "r": 536.0,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.n_alleles",
+   "python": 27.0,
+   "r": 27.0,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.distinct_pct",
+   "python": 0.2295,
+   "r": 0.2295,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.distinct_raw",
+   "python": 0.4459,
+   "r": 0.4459,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.agg_jaccard_median",
+   "python": 0.2059,
+   "r": 0.2059,
+   "agree": true
+  },
+  {
+   "quantity": "classII.F.thr_jaccard_median",
+   "python": 0.3987,
+   "r": 0.3987,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.n_distinct",
+   "python": 6.0,
+   "r": 6.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.median",
+   "python": 0.7391,
+   "r": 0.7391,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.min",
+   "python": 0.6071,
+   "r": 0.6071,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.H.max",
+   "python": 0.9048,
+   "r": 0.9048,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.n_distinct",
+   "python": 7.0,
+   "r": 7.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.median",
+   "python": 0.8636,
+   "r": 0.8636,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.min",
+   "python": 0.7917,
+   "r": 0.7917,
+   "agree": true
+  },
+  {
+   "quantity": "samplingI.F.max",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.H.n_distinct",
+   "python": 6.0,
+   "r": 6.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.H.median",
+   "python": 0.75,
+   "r": 0.75,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.H.min",
+   "python": 0.68,
+   "r": 0.68,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.H.max",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.F.n_distinct",
+   "python": 7.0,
+   "r": 7.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.F.median",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.F.min",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "samplingII.F.max",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "esm.H.distinct_fraction",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "esm.H.model_size_median",
+   "python": 0.4815,
+   "r": 0.4815,
+   "agree": true
+  },
+  {
+   "quantity": "esm.H.model_size_min",
+   "python": 0.3333,
+   "r": 0.3333,
+   "agree": true
+  },
+  {
+   "quantity": "esm.H.model_size_max",
+   "python": 0.5385,
+   "r": 0.5385,
+   "agree": true
+  },
+  {
+   "quantity": "esm.F.distinct_fraction",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "esm.F.model_size_median",
+   "python": 0.1943,
+   "r": 0.1943,
+   "agree": true
+  },
+  {
+   "quantity": "esm.F.model_size_min",
+   "python": 0.0811,
+   "r": 0.0811,
+   "agree": true
+  },
+  {
+   "quantity": "esm.F.model_size_max",
+   "python": 0.5385,
+   "r": 0.5385,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.min percentile rank.resolution",
+   "python": 0.3217,
+   "r": 0.3217,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.min percentile rank.auc",
+   "python": 0.5089,
+   "r": 0.5089,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.median percentile rank.resolution",
+   "python": 0.1559,
+   "r": 0.1559,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.median percentile rank.auc",
+   "python": 0.4673,
+   "r": 0.4673,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.count of alleles below rank 10.resolution",
+   "python": 0.0299,
+   "r": 0.0299,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.count of alleles below rank 10.auc",
+   "python": 0.4963,
+   "r": 0.4963,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t6 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t6 w15 mean.auc",
+   "python": 0.5312,
+   "r": 0.5312,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t12 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t12 w15 mean.auc",
+   "python": 0.494,
+   "r": 0.494,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t30 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t30 w15 mean.auc",
+   "python": 0.564,
+   "r": 0.564,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t33 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.H.ESM-2 t33 w15 mean.auc",
+   "python": 0.4896,
+   "r": 0.4896,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.min percentile rank.resolution",
+   "python": 0.3619,
+   "r": 0.3619,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.min percentile rank.auc",
+   "python": 0.7656,
+   "r": 0.7656,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.median percentile rank.resolution",
+   "python": 0.1847,
+   "r": 0.1847,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.median percentile rank.auc",
+   "python": 0.7354,
+   "r": 0.7354,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.count of alleles below rank 10.resolution",
+   "python": 0.0336,
+   "r": 0.0336,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.count of alleles below rank 10.auc",
+   "python": 0.7555,
+   "r": 0.7555,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t6 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t6 w15 mean.auc",
+   "python": 0.5296,
+   "r": 0.5296,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t12 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t12 w15 mean.auc",
+   "python": 0.5514,
+   "r": 0.5514,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t30 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t30 w15 mean.auc",
+   "python": 0.6289,
+   "r": 0.6289,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t33 w15 mean.resolution",
+   "python": 1.0,
+   "r": 1.0,
+   "agree": true
+  },
+  {
+   "quantity": "ev.F.ESM-2 t33 w15 mean.auc",
+   "python": 0.6904,
+   "r": 0.6904,
+   "agree": true
+  }
+ ]
+}

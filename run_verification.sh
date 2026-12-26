@@ -1,0 +1,64 @@
+#!/bin/sh
+# Run both implementations and compare them. Requires only base R and Python 3,
+# with no installed packages. Safe to run from any working directory.
+#
+# The manifest is checked before the run and covers inputs and code only. Files
+# this script writes are excluded from it, because a manifest that a run
+# verifies cannot also cover that run's own outputs.
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$here"
+echo "platform: $(uname -s) $(uname -m)"
+echo "python:   $(python3 --version 2>&1)"
+echo "R:        $(Rscript --version 2>&1 | head -1)"
+echo
+echo "== manifest check on inputs and code"
+python3 - <<'PYV'
+import hashlib, io, os
+GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
+             "results/decomposition_python.json",
+             "results/external_validity_classII.json",
+             "results/implementation_comparison.json",
+             "results/seed_stability_classII.json",
+             "results/r_python_comparison.json"}
+n = bad = missing = 0
+for line in io.open("MANIFEST.sha256", encoding="utf8"):
+    h, rel = line.rstrip("\n").split("  ", 1)
+    if rel in GENERATED:
+        continue
+    if not os.path.exists(rel):
+        missing += 1; print("   MISSING", rel); continue
+    n += 1
+    if hashlib.sha256(io.open(rel, "rb").read()).hexdigest() != h:
+        bad += 1; print("   CHANGED", rel)
+print("   %d files checked, %d changed, %d missing" % (n, bad, missing))
+PYV
+echo
+echo "== python reference implementation"
+python3 decomposition.py
+echo
+echo "== python external validity"
+python3 iedb_epitopes/external_validity.py
+echo
+echo "== python seed stability of the external validity intervals"
+python3 iedb_epitopes/seed_stability.py
+echo
+echo "== base R reimplementation"
+# The output is written to a temporary file and copied into place once. Streaming
+# it into the folder with tee fails on a cloud-synced directory, where each
+# incremental write can time out.
+rout=$(mktemp -t rverify)
+Rscript R/verify_all.R > "$rout" 2>&1 || rstatus=$?
+cat "$rout"
+cp "$rout" R/r_verification_output.txt
+rm -f "$rout"
+if [ -n "${rstatus:-}" ]; then
+  echo "   base R exited with status $rstatus, see above"
+  exit "$rstatus"
+fi
+echo
+echo "== implementation comparison, python against stored artefacts"
+python3 compare_implementations.py
+echo
+echo "== implementation comparison, base R against python"
+python3 compare_r_output.py

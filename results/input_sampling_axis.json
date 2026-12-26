@@ -1,0 +1,29 @@
+{
+ "H": {
+  "input_sampling_jaccard_median": 0.7391304347826086,
+  "n_sequences": 6,
+  "selected_sizes": [
+   25,
+   20,
+   20,
+   22,
+   20,
+   23
+  ],
+  "between_conservation_score_bar": 0.0244
+ },
+ "F": {
+  "input_sampling_jaccard_median": 0.8636363636363636,
+  "n_sequences": 7,
+  "selected_sizes": [
+   22,
+   21,
+   20,
+   21,
+   21,
+   21,
+   21
+  ],
+  "between_conservation_score_bar": 0.0714
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "generated": "2026-12-26",
+ "metric": "tie-aware AUC, ties at half credit, bootstrap 2000, seed 42",
+ "labels": "curated IEDB measles records, unambiguous positive vs unambiguous negative",
+ "rows": [
+  {
+   "protein": "H",
+   "method": "min percentile rank",
+   "resolution": 0.32172470978441126,
+   "auc": 0.5089285714285714,
+   "ci_low": 0.33407738095238093,
+   "ci_high": 0.6830357142857143,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "median percentile rank",
+   "resolution": 0.1558872305140962,
+   "auc": 0.46726190476190477,
+   "ci_low": 0.28273809523809523,
+   "ci_high": 0.6480654761904762,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "count of alleles below rank 10",
+   "resolution": 0.029850746268656716,
+   "auc": 0.4962797619047619,
+   "ci_low": 0.3169642857142857,
+   "ci_high": 0.6755952380952381,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "ESM-2 t6 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.53125,
+   "ci_low": 0.3541666666666667,
+   "ci_high": 0.7038690476190477,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "ESM-2 t12 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.49404761904761907,
+   "ci_low": 0.3318452380952381,
+   "ci_high": 0.6622023809523809,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "ESM-2 t30 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.5639880952380952,
+   "ci_low": 0.3958333333333333,
+   "ci_high": 0.7261904761904762,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "H",
+   "method": "ESM-2 t33 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.4895833333333333,
+   "ci_low": 0.31994047619047616,
+   "ci_high": 0.6651785714285714,
+   "n_pos": 42,
+   "n_neg": 16
+  },
+  {
+   "protein": "F",
+   "method": "min percentile rank",
+   "resolution": 0.3619402985074627,
+   "auc": 0.765625,
+   "ci_low": 0.6678059895833334,
+   "ci_high": 0.8518880208333334,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "median percentile rank",
+   "resolution": 0.18470149253731344,
+   "auc": 0.7353515625,
+   "ci_low": 0.6373697916666666,
+   "ci_high": 0.82080078125,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "count of alleles below rank 10",
+   "resolution": 0.033582089552238806,
+   "auc": 0.7555338541666666,
+   "ci_low": 0.6614583333333334,
+   "ci_high": 0.83544921875,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "ESM-2 t6 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.5296223958333334,
+   "ci_low": 0.4192708333333333,
+   "ci_high": 0.640625,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "ESM-2 t12 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.5514322916666666,
+   "ci_low": 0.4427083333333333,
+   "ci_high": 0.6611328125,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "ESM-2 t30 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.62890625,
+   "ci_low": 0.5263671875,
+   "ci_high": 0.7350260416666666,
+   "n_pos": 64,
+   "n_neg": 48
+  },
+  {
+   "protein": "F",
+   "method": "ESM-2 t33 w15 mean",
+   "resolution": 1.0,
+   "auc": 0.6904296875,
+   "ci_low": 0.5914713541666666,
+   "ci_high": 0.7854817708333334,
+   "n_pos": 64,
+   "n_neg": 48
+  }
+ ]
+}

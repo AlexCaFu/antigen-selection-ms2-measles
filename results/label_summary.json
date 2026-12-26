@@ -1,0 +1,28 @@
+{
+ "generated": "2026-12-26",
+ "window_width": 15,
+ "proteins": {
+  "F": {
+   "n_windows": 536,
+   "n_labelled": 199,
+   "labelled_fraction": 0.3712686567164179,
+   "permissive_positive": 151,
+   "permissive_base_rate": 0.7587939698492462,
+   "unambiguous_positive": 64,
+   "unambiguous_negative": 48,
+   "mixed_excluded": 87,
+   "unambiguous_base_rate": 0.5714285714285714
+  },
+  "H": {
+   "n_windows": 603,
+   "n_labelled": 129,
+   "labelled_fraction": 0.21393034825870647,
+   "permissive_positive": 113,
+   "permissive_base_rate": 0.875968992248062,
+   "unambiguous_positive": 42,
+   "unambiguous_negative": 16,
+   "mixed_excluded": 71,
+   "unambiguous_base_rate": 0.7241379310344828
+  }
+ }
+}

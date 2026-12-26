@@ -1,0 +1,71 @@
+{
+ "generated": "2026-12-26T15:54:44Z",
+ "probes": [
+  {
+   "tool": "mhci",
+   "method": "netmhcpan_el-4.1",
+   "curl_status": 0,
+   "refused": false,
+   "lines_returned": 10389,
+   "header_present": true,
+   "n_alleles": 10388,
+   "body_sha256": "dca66a71087204b0b895ae48bbd17ca8e429d33e757cbbe9601763865c101ad2",
+   "first_line": "Available allele names:"
+  },
+  {
+   "tool": "mhci",
+   "method": "netmhcpan_el-4.0",
+   "curl_status": 0,
+   "refused": false,
+   "lines_returned": 2927,
+   "header_present": true,
+   "n_alleles": 2926,
+   "body_sha256": "cd5f727ca36df0122355c46152267bb8cee852316a69dbae4df923baa5e50902",
+   "first_line": "Available allele names:"
+  },
+  {
+   "tool": "mhci",
+   "method": "netmhcpan_el-4.2",
+   "curl_status": 0,
+   "refused": true,
+   "lines_returned": 18,
+   "header_present": false,
+   "n_alleles": null,
+   "body_sha256": "e64e1e8cb28b5d7fe240972e0f1a171b758b147242877cf74ee0a8995345526a",
+   "first_line": "Invalid version found. Please check available methods & versions. "
+  },
+  {
+   "tool": "mhcii",
+   "method": "netmhciipan_el-4.3",
+   "curl_status": 0,
+   "refused": false,
+   "lines_returned": 7637,
+   "header_present": true,
+   "n_alleles": 7636,
+   "body_sha256": "a4a60733ce743d1580fedd94824e036fba5d5524af0983614e79b2b4e4f265ed",
+   "first_line": "Available allele names:"
+  },
+  {
+   "tool": "mhcii",
+   "method": "netmhciipan_el-4.1",
+   "curl_status": 0,
+   "refused": false,
+   "lines_returned": 5631,
+   "header_present": true,
+   "n_alleles": 5630,
+   "body_sha256": "9dea3014a2122c5ec2937e7284cca32f8859b2a54746d5b6e13bff5a4bbf5934",
+   "first_line": "Available allele names:"
+  },
+  {
+   "tool": "mhcii",
+   "method": "netmhciipan_el-4.4",
+   "curl_status": 0,
+   "refused": true,
+   "lines_returned": 28,
+   "header_present": false,
+   "n_alleles": null,
+   "body_sha256": "061939a368e777b64c9e0cbb756cddd9dab8bff92a3a63addb0779463e00851f",
+   "first_line": "Invalid version found. Please check available methods & versions. "
+  }
+ ]
+}

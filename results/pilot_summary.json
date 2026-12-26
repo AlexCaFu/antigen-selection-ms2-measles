@@ -1,0 +1,135 @@
+{
+ "generated_utc": "2026-12-26T11:18:28.780881+00:00",
+ "note": "Pilot on the measles glycoprotein pair. Consensus frame only, so the input sampling axis is not estimated here.",
+ "arms": {
+  "class_I": {
+   "H": {
+    "method_string": "netmhcpan_el-4.1",
+    "window_width": 9,
+    "n_alleles": 27,
+    "n_windows": 609,
+    "distinct_fraction_percentile_median": 0.23973727422003285,
+    "distinct_fraction_rawscore_median": 0.6305418719211823,
+    "conservation_distinct_fraction": 0.6043,
+    "manuscript_one_between_score_tier_jaccard_median": 0.0244,
+    "aggregation_rule_jaccard_median": 0.24324324324324326,
+    "threshold_jaccard_median": 0.5216960181318029,
+    "threshold_selected_sizes": {
+     "0.5": 120,
+     "1.0": 177,
+     "2.0": 247,
+     "10.0": 443
+    }
+   },
+   "F": {
+    "method_string": "netmhcpan_el-4.1",
+    "window_width": 9,
+    "n_alleles": 27,
+    "n_windows": 542,
+    "distinct_fraction_percentile_median": 0.26752767527675275,
+    "distinct_fraction_rawscore_median": 0.6734317343173432,
+    "conservation_distinct_fraction": 0.2694,
+    "manuscript_one_between_score_tier_jaccard_median": 0.0714,
+    "aggregation_rule_jaccard_median": 0.2631578947368421,
+    "threshold_jaccard_median": 0.4897434954265676,
+    "threshold_selected_sizes": {
+     "0.5": 94,
+     "1.0": 152,
+     "2.0": 207,
+     "10.0": 394
+    }
+   }
+  },
+  "class_II": {
+   "H": {
+    "method_string": "netmhciipan_el-4.3",
+    "window_width": 15,
+    "n_alleles": 27,
+    "n_windows": 603,
+    "distinct_fraction_percentile_median": 0.22553897180762852,
+    "distinct_fraction_rawscore_median": 0.46766169154228854,
+    "conservation_distinct_fraction": 0.733,
+    "manuscript_one_between_score_tier_jaccard_median": 0.0,
+    "aggregation_rule_jaccard_median": 0.1794871794871795,
+    "threshold_jaccard_median": 0.38870770741780725,
+    "threshold_selected_sizes": {
+     "1.0": 116,
+     "2.0": 189,
+     "10.0": 447,
+     "20.0": 533
+    }
+   },
+   "F": {
+    "method_string": "netmhciipan_el-4.3",
+    "window_width": 15,
+    "n_alleles": 27,
+    "n_windows": 536,
+    "distinct_fraction_percentile_median": 0.2294776119402985,
+    "distinct_fraction_rawscore_median": 0.4458955223880597,
+    "conservation_distinct_fraction": 0.3377,
+    "manuscript_one_between_score_tier_jaccard_median": 0.0612,
+    "aggregation_rule_jaccard_median": 0.20588235294117646,
+    "threshold_jaccard_median": 0.39870344493150334,
+    "threshold_selected_sizes": {
+     "1.0": 106,
+     "2.0": 157,
+     "10.0": 357,
+     "20.0": 439
+    }
+   }
+  }
+ },
+ "leakage_vs_netmhcpan41_training": {
+  "source": "NetMHCpan_train.tar.gz sha256 06f2c9f20bb959238bf5d601fca0489a0ed3f17648b952f30640205afca8f9b4",
+  "rows_counted": {
+   "binding_affinity": 208093,
+   "eluted_ligand": 12868293,
+   "total": 13076386
+  },
+  "rows_stated_in_paper": 13245212,
+  "H": {
+   "windows": 609,
+   "verbatim_hits": 30,
+   "fraction": 0.0493,
+   "ba": 2,
+   "el_positive": 5,
+   "el_decoy": 24
+  },
+  "F": {
+   "windows": 542,
+   "verbatim_hits": 52,
+   "fraction": 0.0959,
+   "ba": 1,
+   "el_positive": 1,
+   "el_decoy": 51
+  }
+ },
+ "decomposition_window9_classI": {
+  "metric": "median pairwise Jaccard of the selected window set, k=20, tie-closed",
+  "predictor": "netmhcpan_el-4.1",
+  "allele_panel": "IEDB class I reference set, 27 alleles",
+  "terms": {
+   "input_sequence_sampling": {
+    "H": 0.7391304347826086,
+    "F": 0.8636363636363636,
+    "note": "analyst configuration held fixed; 6 and 7 distinct real sequences drawn at seed 42"
+   },
+   "percentile_threshold": {
+    "H": 0.5217,
+    "F": 0.4897,
+    "note": "levels 0.5, 1.0, 2.0, 10.0 on min-percentile aggregation"
+   },
+   "aggregation_rule": {
+    "H": 0.2432,
+    "F": 0.2632,
+    "note": "min, median, count below 2 percent, across the 27-allele panel"
+   },
+   "between_conservation_scores_manuscript_one": {
+    "H": 0.0244,
+    "F": 0.0714,
+    "note": "tier Jaccard over 10 score pairs, read from the deposited between_score_agreement.json"
+   }
+  },
+  "reading": "Higher Jaccard means greater agreement. The selected set moves more with analyst configuration than with which real sequence is analysed."
+ }
+}

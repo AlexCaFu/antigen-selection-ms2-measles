@@ -1,0 +1,8 @@
+{
+  "title": "Learned epitope prediction on measles haemagglutinin and fusion protein: specification-grid analysis",
+  "upload_type": "software",
+  "description": "Analysis deposit for a specification-grid study of learned antigen selection on measles haemagglutinin and fusion protein. Contains data, cached prediction responses, two independent implementations, result files, defect register and manifest. Concerns selection procedures and methodology; identifies no vaccine candidate and makes no claim of immunogenicity, protection or safety.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["reproducibility", "epitope prediction", "protein language models", "specification grid", "measles morbillivirus", "MHC class II"]
+}

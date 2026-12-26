@@ -1,0 +1,12 @@
+FAIL H 6ea14a20 HLA-B*15:01: HTTPError HTTP Error 403: Forbidden
+FAIL H 6ea14a20 HLA-B*53:01: HTTPError HTTP Error 403: Forbidden
+FAIL H 3376e39f HLA-A*68:02: HTTPError HTTP Error 403: Forbidden
+worker 0: cached=0 new=14 failed=3 of 59 assigned
+FAIL H 6ea14a20 HLA-A*68:01: HTTPError HTTP Error 403: Forbidden
+FAIL H 6ea14a20 HLA-B*40:01: HTTPError HTTP Error 403: Forbidden
+FAIL H 584f9db5 HLA-B*08:01: HTTPError HTTP Error 403: Forbidden
+FAIL H a01ee254 HLA-A*26:01: HTTPError HTTP Error 403: Forbidden
+worker 2: cached=0 new=7 failed=4 of 59 assigned
+worker 2: cached=7 new=34 failed=0 of 117 assigned
+worker 0: cached=63 new=38 failed=0 of 117 assigned
+worker 0: cached=101 new=16 failed=0 of 117 assigned

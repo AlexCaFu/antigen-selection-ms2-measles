@@ -1,0 +1,3286 @@
+{
+ "F": {
+  "101": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    70648
+   ],
+   "unambiguous": "mixed"
+  },
+  "103": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713959
+   ],
+   "unambiguous": "pos"
+  },
+  "106": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    61320
+   ],
+   "unambiguous": "neg"
+  },
+  "108": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713782
+   ],
+   "unambiguous": "neg"
+  },
+  "111": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    33128
+   ],
+   "unambiguous": "mixed"
+  },
+  "113": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712646
+   ],
+   "unambiguous": "pos"
+  },
+  "116": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    71730
+   ],
+   "unambiguous": "mixed"
+  },
+  "118": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713161
+   ],
+   "unambiguous": "pos"
+  },
+  "120": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2279074
+   ],
+   "unambiguous": "pos"
+  },
+  "121": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    281
+   ],
+   "unambiguous": "mixed"
+  },
+  "123": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713222
+   ],
+   "unambiguous": "pos"
+  },
+  "126": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    4866
+   ],
+   "unambiguous": "mixed"
+  },
+  "128": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712301
+   ],
+   "unambiguous": "pos"
+  },
+  "13": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712385
+   ],
+   "unambiguous": "pos"
+  },
+  "131": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    28809
+   ],
+   "unambiguous": "mixed"
+  },
+  "133": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712325
+   ],
+   "unambiguous": "pos"
+  },
+  "136": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    2610
+   ],
+   "unambiguous": "mixed"
+  },
+  "138": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712874
+   ],
+   "unambiguous": "pos"
+  },
+  "141": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    42023
+   ],
+   "unambiguous": "mixed"
+  },
+  "143": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713528
+   ],
+   "unambiguous": "pos"
+  },
+  "146": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    1878
+   ],
+   "unambiguous": "mixed"
+  },
+  "148": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712489
+   ],
+   "unambiguous": "neg"
+  },
+  "151": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    53209
+   ],
+   "unambiguous": "mixed"
+  },
+  "156": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    66740
+   ],
+   "unambiguous": "mixed"
+  },
+  "16": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    40025
+   ],
+   "unambiguous": "mixed"
+  },
+  "161": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    25725
+   ],
+   "unambiguous": "mixed"
+  },
+  "166": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    50272
+   ],
+   "unambiguous": "mixed"
+  },
+  "168": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712794
+   ],
+   "unambiguous": "pos"
+  },
+  "171": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    41738
+   ],
+   "unambiguous": "mixed"
+  },
+  "173": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713174
+   ],
+   "unambiguous": "pos"
+  },
+  "176": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    50979
+   ],
+   "unambiguous": "mixed"
+  },
+  "178": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714176
+   ],
+   "unambiguous": "pos"
+  },
+  "18": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713319
+   ],
+   "unambiguous": "neg"
+  },
+  "181": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    74322
+   ],
+   "unambiguous": "pos"
+  },
+  "183": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713504
+   ],
+   "unambiguous": "pos"
+  },
+  "186": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    36664
+   ],
+   "unambiguous": "mixed"
+  },
+  "188": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713613
+   ],
+   "unambiguous": "neg"
+  },
+  "191": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    45584
+   ],
+   "unambiguous": "mixed"
+  },
+  "193": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713331
+   ],
+   "unambiguous": "neg"
+  },
+  "196": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    9126
+   ],
+   "unambiguous": "mixed"
+  },
+  "198": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712930
+   ],
+   "unambiguous": "pos"
+  },
+  "201": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    31886
+   ],
+   "unambiguous": "mixed"
+  },
+  "203": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712768
+   ],
+   "unambiguous": "pos"
+  },
+  "206": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    37763
+   ],
+   "unambiguous": "mixed"
+  },
+  "208": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713821
+   ],
+   "unambiguous": "pos"
+  },
+  "21": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    49637
+   ],
+   "unambiguous": "mixed"
+  },
+  "211": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    63403
+   ],
+   "unambiguous": "mixed"
+  },
+  "213": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712968
+   ],
+   "unambiguous": "pos"
+  },
+  "216": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    35842
+   ],
+   "unambiguous": "mixed"
+  },
+  "218": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712793
+   ],
+   "unambiguous": "pos"
+  },
+  "221": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    39061
+   ],
+   "unambiguous": "pos"
+  },
+  "222": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2279138
+   ],
+   "unambiguous": "pos"
+  },
+  "223": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712493
+   ],
+   "unambiguous": "pos"
+  },
+  "226": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    56752
+   ],
+   "unambiguous": "mixed"
+  },
+  "228": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712571
+   ],
+   "unambiguous": "pos"
+  },
+  "23": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712796
+   ],
+   "unambiguous": "neg"
+  },
+  "231": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    28134
+   ],
+   "unambiguous": "mixed"
+  },
+  "233": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712357
+   ],
+   "unambiguous": "pos"
+  },
+  "236": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    73388
+   ],
+   "unambiguous": "mixed"
+  },
+  "238": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713217
+   ],
+   "unambiguous": "neg"
+  },
+  "241": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    8731
+   ],
+   "unambiguous": "mixed"
+  },
+  "243": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713493
+   ],
+   "unambiguous": "neg"
+  },
+  "246": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    35553
+   ],
+   "unambiguous": "mixed"
+  },
+  "248": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713101
+   ],
+   "unambiguous": "pos"
+  },
+  "251": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    75740
+   ],
+   "unambiguous": "mixed"
+  },
+  "254": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    77778
+   ],
+   "unambiguous": "pos"
+  },
+  "256": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 6,
+   "structure_ids": [
+    37335
+   ],
+   "unambiguous": "pos"
+  },
+  "26": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    25127
+   ],
+   "unambiguous": "mixed"
+  },
+  "261": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    14253
+   ],
+   "unambiguous": "mixed"
+  },
+  "278": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    112975
+   ],
+   "unambiguous": "mixed"
+  },
+  "28": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712783
+   ],
+   "unambiguous": "pos"
+  },
+  "281": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    39429
+   ],
+   "unambiguous": "mixed"
+  },
+  "283": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712901
+   ],
+   "unambiguous": "pos"
+  },
+  "286": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    49707
+   ],
+   "unambiguous": "pos"
+  },
+  "288": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 14,
+   "structure_ids": [
+    39329
+   ],
+   "unambiguous": "mixed"
+  },
+  "291": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    26801
+   ],
+   "unambiguous": "mixed"
+  },
+  "293": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712830
+   ],
+   "unambiguous": "pos"
+  },
+  "296": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    68883
+   ],
+   "unambiguous": "mixed"
+  },
+  "298": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713754
+   ],
+   "unambiguous": "neg"
+  },
+  "301": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    23162
+   ],
+   "unambiguous": "mixed"
+  },
+  "303": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713976
+   ],
+   "unambiguous": "neg"
+  },
+  "306": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    26323
+   ],
+   "unambiguous": "mixed"
+  },
+  "308": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    2279144
+   ],
+   "unambiguous": "pos"
+  },
+  "31": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    58850
+   ],
+   "unambiguous": "mixed"
+  },
+  "311": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    73298
+   ],
+   "unambiguous": "mixed"
+  },
+  "313": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714088
+   ],
+   "unambiguous": "pos"
+  },
+  "314": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    77804
+   ],
+   "unambiguous": "pos"
+  },
+  "316": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    48187
+   ],
+   "unambiguous": "mixed"
+  },
+  "318": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714300
+   ],
+   "unambiguous": "pos"
+  },
+  "321": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    65865
+   ],
+   "unambiguous": "mixed"
+  },
+  "323": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712839
+   ],
+   "unambiguous": "neg"
+  },
+  "326": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    28624
+   ],
+   "unambiguous": "mixed"
+  },
+  "328": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713462
+   ],
+   "unambiguous": "neg"
+  },
+  "33": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712933
+   ],
+   "unambiguous": "pos"
+  },
+  "331": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    14263
+   ],
+   "unambiguous": "mixed"
+  },
+  "333": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713837
+   ],
+   "unambiguous": "pos"
+  },
+  "335": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    63713
+   ],
+   "unambiguous": "pos"
+  },
+  "336": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    17068
+   ],
+   "unambiguous": "mixed"
+  },
+  "338": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713560
+   ],
+   "unambiguous": "neg"
+  },
+  "341": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    66957
+   ],
+   "unambiguous": "mixed"
+  },
+  "343": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712421
+   ],
+   "unambiguous": "neg"
+  },
+  "346": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    43219
+   ],
+   "unambiguous": "mixed"
+  },
+  "351": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    42621
+   ],
+   "unambiguous": "neg"
+  },
+  "356": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    50558
+   ],
+   "unambiguous": "neg"
+  },
+  "36": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    68684
+   ],
+   "unambiguous": "mixed"
+  },
+  "361": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    22542
+   ],
+   "unambiguous": "mixed"
+  },
+  "363": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714030
+   ],
+   "unambiguous": "pos"
+  },
+  "366": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    6029
+   ],
+   "unambiguous": "neg"
+  },
+  "368": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713804
+   ],
+   "unambiguous": "neg"
+  },
+  "371": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    70967
+   ],
+   "unambiguous": "neg"
+  },
+  "373": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712808
+   ],
+   "unambiguous": "pos"
+  },
+  "376": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    21508
+   ],
+   "unambiguous": "mixed"
+  },
+  "378": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713729
+   ],
+   "unambiguous": "pos"
+  },
+  "38": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712931
+   ],
+   "unambiguous": "neg"
+  },
+  "381": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    39600
+   ],
+   "unambiguous": "pos"
+  },
+  "383": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713664
+   ],
+   "unambiguous": "pos"
+  },
+  "386": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    36463
+   ],
+   "unambiguous": "mixed"
+  },
+  "388": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 2,
+   "n_pubmed": 2,
+   "structure_ids": [
+    3236
+   ],
+   "unambiguous": "mixed"
+  },
+  "391": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    4482
+   ],
+   "unambiguous": "mixed"
+  },
+  "393": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712957
+   ],
+   "unambiguous": "neg"
+  },
+  "396": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    30102
+   ],
+   "unambiguous": "mixed"
+  },
+  "398": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714297
+   ],
+   "unambiguous": "neg"
+  },
+  "400": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    63979
+   ],
+   "unambiguous": "pos"
+  },
+  "401": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    22708
+   ],
+   "unambiguous": "pos"
+  },
+  "403": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712941
+   ],
+   "unambiguous": "neg"
+  },
+  "41": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    4849
+   ],
+   "unambiguous": "mixed"
+  },
+  "421": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 2,
+   "n_pubmed": 7,
+   "structure_ids": [
+    49998
+   ],
+   "unambiguous": "mixed"
+  },
+  "423": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714117
+   ],
+   "unambiguous": "neg"
+  },
+  "426": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    44113
+   ],
+   "unambiguous": "mixed"
+  },
+  "428": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714197
+   ],
+   "unambiguous": "neg"
+  },
+  "43": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714268
+   ],
+   "unambiguous": "neg"
+  },
+  "431": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    52704
+   ],
+   "unambiguous": "mixed"
+  },
+  "433": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712813
+   ],
+   "unambiguous": "pos"
+  },
+  "435": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    55780
+   ],
+   "unambiguous": "pos"
+  },
+  "436": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    56607
+   ],
+   "unambiguous": "neg"
+  },
+  "438": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713554
+   ],
+   "unambiguous": "pos"
+  },
+  "441": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    72078
+   ],
+   "unambiguous": "mixed"
+  },
+  "443": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713233
+   ],
+   "unambiguous": "neg"
+  },
+  "446": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    25606
+   ],
+   "unambiguous": "mixed"
+  },
+  "448": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713220
+   ],
+   "unambiguous": "pos"
+  },
+  "45": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    70025
+   ],
+   "unambiguous": "mixed"
+  },
+  "451": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    47983
+   ],
+   "unambiguous": "mixed"
+  },
+  "453": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713900
+   ],
+   "unambiguous": "pos"
+  },
+  "456": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    54512
+   ],
+   "unambiguous": "mixed"
+  },
+  "458": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712518
+   ],
+   "unambiguous": "pos"
+  },
+  "46": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    99475
+   ],
+   "unambiguous": "neg"
+  },
+  "461": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    65362
+   ],
+   "unambiguous": "neg"
+  },
+  "463": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713219
+   ],
+   "unambiguous": "pos"
+  },
+  "466": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    1848
+   ],
+   "unambiguous": "mixed"
+  },
+  "468": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712340
+   ],
+   "unambiguous": "neg"
+  },
+  "471": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    11286
+   ],
+   "unambiguous": "mixed"
+  },
+  "473": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712339
+   ],
+   "unambiguous": "neg"
+  },
+  "476": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    37226
+   ],
+   "unambiguous": "neg"
+  },
+  "478": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712624
+   ],
+   "unambiguous": "neg"
+  },
+  "48": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713796
+   ],
+   "unambiguous": "pos"
+  },
+  "481": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    9853
+   ],
+   "unambiguous": "mixed"
+  },
+  "483": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712966
+   ],
+   "unambiguous": "neg"
+  },
+  "486": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    59693
+   ],
+   "unambiguous": "mixed"
+  },
+  "488": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713079
+   ],
+   "unambiguous": "neg"
+  },
+  "491": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    61412
+   ],
+   "unambiguous": "mixed"
+  },
+  "493": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714069
+   ],
+   "unambiguous": "neg"
+  },
+  "496": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    72052
+   ],
+   "unambiguous": "mixed"
+  },
+  "498": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712959
+   ],
+   "unambiguous": "neg"
+  },
+  "501": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    5286
+   ],
+   "unambiguous": "mixed"
+  },
+  "503": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712404
+   ],
+   "unambiguous": "pos"
+  },
+  "506": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    20916
+   ],
+   "unambiguous": "mixed"
+  },
+  "508": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712925
+   ],
+   "unambiguous": "neg"
+  },
+  "51": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    24640
+   ],
+   "unambiguous": "mixed"
+  },
+  "511": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    46851
+   ],
+   "unambiguous": "mixed"
+  },
+  "513": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713235
+   ],
+   "unambiguous": "neg"
+  },
+  "516": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    6073
+   ],
+   "unambiguous": "mixed"
+  },
+  "518": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713733
+   ],
+   "unambiguous": "neg"
+  },
+  "521": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    6702
+   ],
+   "unambiguous": "mixed"
+  },
+  "523": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713094
+   ],
+   "unambiguous": "neg"
+  },
+  "526": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 3,
+   "structure_ids": [
+    13938
+   ],
+   "unambiguous": "neg"
+  },
+  "528": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714123
+   ],
+   "unambiguous": "neg"
+  },
+  "53": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713909
+   ],
+   "unambiguous": "pos"
+  },
+  "531": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    60752
+   ],
+   "unambiguous": "mixed"
+  },
+  "533": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713568
+   ],
+   "unambiguous": "neg"
+  },
+  "536": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    32677
+   ],
+   "unambiguous": "mixed"
+  },
+  "56": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    26840
+   ],
+   "unambiguous": "mixed"
+  },
+  "58": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713299
+   ],
+   "unambiguous": "pos"
+  },
+  "61": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    44374
+   ],
+   "unambiguous": "mixed"
+  },
+  "63": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714035
+   ],
+   "unambiguous": "pos"
+  },
+  "66": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    45053
+   ],
+   "unambiguous": "mixed"
+  },
+  "68": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712425
+   ],
+   "unambiguous": "pos"
+  },
+  "71": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    68212
+   ],
+   "unambiguous": "mixed"
+  },
+  "73": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712892
+   ],
+   "unambiguous": "pos"
+  },
+  "76": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    75670
+   ],
+   "unambiguous": "mixed"
+  },
+  "78": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713760
+   ],
+   "unambiguous": "pos"
+  },
+  "81": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    56209
+   ],
+   "unambiguous": "mixed"
+  },
+  "83": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714146
+   ],
+   "unambiguous": "pos"
+  },
+  "85": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    13670
+   ],
+   "unambiguous": "mixed"
+  },
+  "86": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    99533
+   ],
+   "unambiguous": "neg"
+  },
+  "88": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713716
+   ],
+   "unambiguous": "pos"
+  },
+  "91": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    38171
+   ],
+   "unambiguous": "mixed"
+  },
+  "93": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712360
+   ],
+   "unambiguous": "pos"
+  },
+  "96": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    51709
+   ],
+   "unambiguous": "mixed"
+  },
+  "98": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712997
+   ],
+   "unambiguous": "neg"
+  }
+ },
+ "H": {
+  "1": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    42622
+   ],
+   "unambiguous": "mixed"
+  },
+  "101": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    8195
+   ],
+   "unambiguous": "mixed"
+  },
+  "103": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    68723
+   ],
+   "unambiguous": "mixed"
+  },
+  "11": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    18413
+   ],
+   "unambiguous": "mixed"
+  },
+  "111": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    17925
+   ],
+   "unambiguous": "neg"
+  },
+  "113": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 4,
+   "structure_ids": [
+    9319
+   ],
+   "unambiguous": "mixed"
+  },
+  "121": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    31288
+   ],
+   "unambiguous": "mixed"
+  },
+  "123": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 4,
+   "n_pubmed": 5,
+   "structure_ids": [
+    30774
+   ],
+   "unambiguous": "mixed"
+  },
+  "126": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713510
+   ],
+   "unambiguous": "pos"
+  },
+  "131": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    73545
+   ],
+   "unambiguous": "mixed"
+  },
+  "133": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 4,
+   "structure_ids": [
+    17572
+   ],
+   "unambiguous": "mixed"
+  },
+  "136": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713359
+   ],
+   "unambiguous": "pos"
+  },
+  "141": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    45448
+   ],
+   "unambiguous": "mixed"
+  },
+  "143": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    47398
+   ],
+   "unambiguous": "mixed"
+  },
+  "146": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712951
+   ],
+   "unambiguous": "pos"
+  },
+  "151": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    9929
+   ],
+   "unambiguous": "mixed"
+  },
+  "153": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    73483
+   ],
+   "unambiguous": "mixed"
+  },
+  "156": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712516
+   ],
+   "unambiguous": "pos"
+  },
+  "16": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713572
+   ],
+   "unambiguous": "pos"
+  },
+  "181": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    35017
+   ],
+   "unambiguous": "neg"
+  },
+  "183": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    71009
+   ],
+   "unambiguous": "mixed"
+  },
+  "186": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712781
+   ],
+   "unambiguous": "pos"
+  },
+  "191": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    49784
+   ],
+   "unambiguous": "mixed"
+  },
+  "193": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 4,
+   "n_pubmed": 3,
+   "structure_ids": [
+    64444
+   ],
+   "unambiguous": "mixed"
+  },
+  "196": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712795
+   ],
+   "unambiguous": "pos"
+  },
+  "21": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    60704
+   ],
+   "unambiguous": "mixed"
+  },
+  "213": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    23422
+   ],
+   "unambiguous": "mixed"
+  },
+  "216": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714193
+   ],
+   "unambiguous": "neg"
+  },
+  "221": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714043
+   ],
+   "unambiguous": "pos"
+  },
+  "223": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    66385
+   ],
+   "unambiguous": "mixed"
+  },
+  "226": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712780
+   ],
+   "unambiguous": "pos"
+  },
+  "253": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    56283
+   ],
+   "unambiguous": "mixed"
+  },
+  "256": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712638
+   ],
+   "unambiguous": "neg"
+  },
+  "26": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713522
+   ],
+   "unambiguous": "pos"
+  },
+  "261": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    55041
+   ],
+   "unambiguous": "mixed"
+  },
+  "303": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    11441
+   ],
+   "unambiguous": "mixed"
+  },
+  "306": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713024
+   ],
+   "unambiguous": "pos"
+  },
+  "31": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    41693
+   ],
+   "unambiguous": "mixed"
+  },
+  "311": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    50957
+   ],
+   "unambiguous": "mixed"
+  },
+  "313": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    58103
+   ],
+   "unambiguous": "mixed"
+  },
+  "316": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712834
+   ],
+   "unambiguous": "pos"
+  },
+  "321": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713366
+   ],
+   "unambiguous": "pos"
+  },
+  "323": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    31894
+   ],
+   "unambiguous": "mixed"
+  },
+  "326": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714203
+   ],
+   "unambiguous": "pos"
+  },
+  "331": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713996
+   ],
+   "unambiguous": "neg"
+  },
+  "333": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    42413
+   ],
+   "unambiguous": "mixed"
+  },
+  "336": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714236
+   ],
+   "unambiguous": "pos"
+  },
+  "341": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    63140
+   ],
+   "unambiguous": "mixed"
+  },
+  "343": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    9804
+   ],
+   "unambiguous": "mixed"
+  },
+  "346": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712908
+   ],
+   "unambiguous": "pos"
+  },
+  "351": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    39657
+   ],
+   "unambiguous": "mixed"
+  },
+  "353": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    58403
+   ],
+   "unambiguous": "mixed"
+  },
+  "356": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712829
+   ],
+   "unambiguous": "pos"
+  },
+  "36": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714302
+   ],
+   "unambiguous": "pos"
+  },
+  "361": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    45523
+   ],
+   "unambiguous": "mixed"
+  },
+  "363": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    2322
+   ],
+   "unambiguous": "mixed"
+  },
+  "366": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712386
+   ],
+   "unambiguous": "pos"
+  },
+  "371": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    56027
+   ],
+   "unambiguous": "mixed"
+  },
+  "373": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    7812
+   ],
+   "unambiguous": "mixed"
+  },
+  "376": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713324
+   ],
+   "unambiguous": "pos"
+  },
+  "381": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    6250
+   ],
+   "unambiguous": "mixed"
+  },
+  "383": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    52000
+   ],
+   "unambiguous": "mixed"
+  },
+  "401": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    48377
+   ],
+   "unambiguous": "mixed"
+  },
+  "403": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    30220
+   ],
+   "unambiguous": "mixed"
+  },
+  "406": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713742
+   ],
+   "unambiguous": "pos"
+  },
+  "41": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    69496
+   ],
+   "unambiguous": "mixed"
+  },
+  "411": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    23048
+   ],
+   "unambiguous": "mixed"
+  },
+  "413": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    39732
+   ],
+   "unambiguous": "mixed"
+  },
+  "416": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712483
+   ],
+   "unambiguous": "pos"
+  },
+  "421": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    68272
+   ],
+   "unambiguous": "mixed"
+  },
+  "423": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    36890
+   ],
+   "unambiguous": "mixed"
+  },
+  "426": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713085
+   ],
+   "unambiguous": "pos"
+  },
+  "431": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    16028
+   ],
+   "unambiguous": "mixed"
+  },
+  "433": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    48370
+   ],
+   "unambiguous": "mixed"
+  },
+  "436": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714015
+   ],
+   "unambiguous": "pos"
+  },
+  "453": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    72808
+   ],
+   "unambiguous": "mixed"
+  },
+  "456": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712982
+   ],
+   "unambiguous": "pos"
+  },
+  "46": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712684
+   ],
+   "unambiguous": "pos"
+  },
+  "461": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    44647
+   ],
+   "unambiguous": "mixed"
+  },
+  "463": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    2598
+   ],
+   "unambiguous": "mixed"
+  },
+  "466": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714130
+   ],
+   "unambiguous": "pos"
+  },
+  "486": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713577
+   ],
+   "unambiguous": "neg"
+  },
+  "491": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    19222
+   ],
+   "unambiguous": "neg"
+  },
+  "493": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    7704
+   ],
+   "unambiguous": "mixed"
+  },
+  "496": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712365
+   ],
+   "unambiguous": "neg"
+  },
+  "501": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    46785
+   ],
+   "unambiguous": "mixed"
+  },
+  "503": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    14641
+   ],
+   "unambiguous": "mixed"
+  },
+  "506": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712726
+   ],
+   "unambiguous": "pos"
+  },
+  "51": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    20974
+   ],
+   "unambiguous": "neg"
+  },
+  "511": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    61243
+   ],
+   "unambiguous": "mixed"
+  },
+  "513": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    44915
+   ],
+   "unambiguous": "mixed"
+  },
+  "516": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712963
+   ],
+   "unambiguous": "pos"
+  },
+  "521": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    9259
+   ],
+   "unambiguous": "mixed"
+  },
+  "523": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    53046
+   ],
+   "unambiguous": "mixed"
+  },
+  "526": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713172
+   ],
+   "unambiguous": "neg"
+  },
+  "531": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    66410
+   ],
+   "unambiguous": "mixed"
+  },
+  "533": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    56275
+   ],
+   "unambiguous": "mixed"
+  },
+  "536": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712847
+   ],
+   "unambiguous": "pos"
+  },
+  "541": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714307
+   ],
+   "unambiguous": "pos"
+  },
+  "543": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    75863
+   ],
+   "unambiguous": "mixed"
+  },
+  "546": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713938
+   ],
+   "unambiguous": "pos"
+  },
+  "551": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    73970
+   ],
+   "unambiguous": "mixed"
+  },
+  "553": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 3,
+   "structure_ids": [
+    75287
+   ],
+   "unambiguous": "mixed"
+  },
+  "556": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713763
+   ],
+   "unambiguous": "pos"
+  },
+  "56": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712326
+   ],
+   "unambiguous": "pos"
+  },
+  "561": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    23096
+   ],
+   "unambiguous": "mixed"
+  },
+  "563": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 4,
+   "structure_ids": [
+    47890
+   ],
+   "unambiguous": "mixed"
+  },
+  "566": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713320
+   ],
+   "unambiguous": "neg"
+  },
+  "571": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    18099
+   ],
+   "unambiguous": "mixed"
+  },
+  "573": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 4,
+   "structure_ids": [
+    72324
+   ],
+   "unambiguous": "mixed"
+  },
+  "576": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2713106
+   ],
+   "unambiguous": "pos"
+  },
+  "581": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    23765
+   ],
+   "unambiguous": "neg"
+  },
+  "583": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    7279
+   ],
+   "unambiguous": "mixed"
+  },
+  "586": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712310
+   ],
+   "unambiguous": "neg"
+  },
+  "591": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    19874
+   ],
+   "unambiguous": "neg"
+  },
+  "6": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712504
+   ],
+   "unambiguous": "pos"
+  },
+  "61": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    24663
+   ],
+   "unambiguous": "mixed"
+  },
+  "66": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714295
+   ],
+   "unambiguous": "pos"
+  },
+  "67": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2279146
+   ],
+   "unambiguous": "pos"
+  },
+  "71": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    24155
+   ],
+   "unambiguous": "mixed"
+  },
+  "73": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    59483
+   ],
+   "unambiguous": "mixed"
+  },
+  "76": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2714045
+   ],
+   "unambiguous": "pos"
+  },
+  "81": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    65424
+   ],
+   "unambiguous": "neg"
+  },
+  "83": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    58485
+   ],
+   "unambiguous": "mixed"
+  },
+  "86": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712875
+   ],
+   "unambiguous": "pos"
+  },
+  "91": {
+   "any_pos": false,
+   "n_neg_assays": 1,
+   "n_pos_assays": 0,
+   "n_pubmed": 2,
+   "structure_ids": [
+    69810
+   ],
+   "unambiguous": "neg"
+  },
+  "92": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2279114
+   ],
+   "unambiguous": "pos"
+  },
+  "93": {
+   "any_pos": true,
+   "n_neg_assays": 1,
+   "n_pos_assays": 1,
+   "n_pubmed": 2,
+   "structure_ids": [
+    65635
+   ],
+   "unambiguous": "mixed"
+  },
+  "96": {
+   "any_pos": true,
+   "n_neg_assays": 0,
+   "n_pos_assays": 1,
+   "n_pubmed": 1,
+   "structure_ids": [
+    2712673
+   ],
+   "unambiguous": "pos"
+  }
+ }
+}
