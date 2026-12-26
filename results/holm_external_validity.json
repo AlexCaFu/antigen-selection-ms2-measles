@@ -1,0 +1,111 @@
+{
+ "generated": "2026-12-26",
+ "permutations": 10000,
+ "seed": 42,
+ "family": "seven scoring configurations within each protein",
+ "method": "Holm",
+ "proteins": {
+  "H": [
+   {
+    "configuration": "ESM-2 t30 w15 mean",
+    "auc": 0.5639880952380952,
+    "p_permutation": 0.46905309469053097,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "median percentile rank",
+    "auc": 0.46726190476190477,
+    "p_permutation": 0.7037296270372962,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "ESM-2 t6 w15 mean",
+    "auc": 0.53125,
+    "p_permutation": 0.7267273272672733,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "ESM-2 t33 w15 mean",
+    "auc": 0.48958333333333337,
+    "p_permutation": 0.9128087191280871,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "min percentile rank",
+    "auc": 0.5089285714285714,
+    "p_permutation": 0.9204079592040796,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "ESM-2 t12 w15 mean",
+    "auc": 0.49404761904761907,
+    "p_permutation": 0.948905109489051,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "count of alleles below rank 10",
+    "auc": 0.49627976190476186,
+    "p_permutation": 0.9689031096890312,
+    "p_holm": 1.0,
+    "rejected_0.05": false
+   }
+  ],
+  "F": [
+   {
+    "configuration": "min percentile rank",
+    "auc": 0.765625,
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0006999300069993001,
+    "rejected_0.05": true
+   },
+   {
+    "configuration": "count of alleles below rank 10",
+    "auc": 0.7555338541666666,
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0006999300069993001,
+    "rejected_0.05": true
+   },
+   {
+    "configuration": "median percentile rank",
+    "auc": 0.7353515625,
+    "p_permutation": 0.00019998000199980003,
+    "p_holm": 0.000999900009999,
+    "rejected_0.05": true
+   },
+   {
+    "configuration": "ESM-2 t33 w15 mean",
+    "auc": 0.6904296875,
+    "p_permutation": 0.0006999300069993001,
+    "p_holm": 0.0027997200279972004,
+    "rejected_0.05": true
+   },
+   {
+    "configuration": "ESM-2 t30 w15 mean",
+    "auc": 0.62890625,
+    "p_permutation": 0.0206979302069793,
+    "p_holm": 0.06209379062093791,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "ESM-2 t12 w15 mean",
+    "auc": 0.5514322916666667,
+    "p_permutation": 0.35176482351764826,
+    "p_holm": 0.7035296470352965,
+    "rejected_0.05": false
+   },
+   {
+    "configuration": "ESM-2 t6 w15 mean",
+    "auc": 0.5296223958333333,
+    "p_permutation": 0.5913408659134086,
+    "p_holm": 0.7035296470352965,
+    "rejected_0.05": false
+   }
+  ]
+ }
+}

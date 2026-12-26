@@ -441,6 +441,351 @@ sentences were removed rather than carried unverified. The leakage results
 themselves are unaffected, because the overlapping windows and their labels are
 deposited.
 
-Impact on reported results: none. No decomposition value, external validity
-value or figure depends on any of these numbers. What they affected was the
-accuracy of the Methods and the provenance of the Results.
+Impact. Three values printed in the draft were wrong and are corrected: the
+four allele vocabulary counts and the two training-overlap label triples. No
+decomposition value, external validity value or figure depends on any of them,
+so no result changed. The manuscript counts this entry among the three defects
+that changed a reported value, the others being D10 and D11, and that count
+refers to values printed in the manuscript rather than to results.
+
+## D9. A retrieval constraint described as a curation step, recurring
+
+Class: filter attributed to the wrong stage. This is defect class 5 of the
+companion manuscript, occurring again in the same place.
+
+The Methods stated that sequences were "reduced to the modal length observed in
+each collection", with 617 and 550 residues given as measured modes. Neither is
+true. The length was fixed inside the retrieval query by an SLEN term, so the
+collections arrive length-selected: all 4,185 haemagglutinin records are exactly
+617 residues and all 3,066 fusion records exactly 550, one distinct length in
+each. A real retrieval would show a length distribution.
+
+The symptom is the one the companion register predicts for this class: a
+downstream filter that removes nothing. It removed nothing because the
+constraint had already been applied upstream.
+
+Found 26 December 2026, from the companion manuscript's citation document, and
+confirmed against the deposited sequence files before the text was changed. No
+reported value is affected, because every analysis used the length-selected
+collections throughout. The Methods now state that the lengths are prespecified
+reference lengths, that an unconstrained retrieval has not been run, and that
+the collections should be read as length-selected at source.
+
+## D10. The input sampling axis drew records, not haplotypes
+
+Class: aggregation over non-independent units.
+
+The axis drew ten sequences at random from each collection and treated the
+distinct ones as independent real sequences. The collections are heavily
+redundant: haemagglutinin holds 1,023 distinct sequences among 4,185 records
+with the commonest haplotype appearing 1,209 times, and fusion protein holds
+287 among 3,066 with the commonest appearing 690 times. Drawing records
+therefore draws the same sequence repeatedly, and the axis measures agreement
+between near-copies.
+
+The consequence is directional and favours the manuscript's own conclusion. The
+argument compares analyst-controlled axes against data-controlled axes. An
+inflated data axis widens the gap the paper reports. The exactly invariant class
+II fusion result, 1.0000 across all 21 pairs, is the value most exposed.
+
+A uniform draw over the distinct set was taken at the same seed for comparison.
+It shares no haplotype with the record draw: the record draw landed on common
+haplotypes, with 1,209 and 690 records behind some of them, while the uniform
+draw landed almost entirely on singletons. The two are different samples of the
+same collection, and both will be reported so that the size of the confound is
+visible rather than silently removed.
+
+Retrieval for the corrected axis is in progress. Until it completes, the claim
+that analyst conventions move selection more than the data does is withdrawn.
+
+## D11. The external validity family had no multiplicity control
+
+Class: multiplicity across a family of tests.
+
+Table 1 reported seven scoring configurations on each of two proteins, each with
+its own interval, and the text asserted that particular configurations exclude
+chance. Family-wise error was uncontrolled.
+
+Corrected in `iedb_epitopes/holm_family.py` by a label permutation test, 10,000
+permutations at seed 42, using the same tie-aware statistic throughout, with
+Holm applied within each protein's family of seven. Deposited at
+`results/holm_external_validity.json`.
+
+On fusion protein four configurations survive: the minimum percentile rank at
+area 0.7656 and Holm-adjusted p 0.0007, the count of alleles below rank 10 at
+0.7555 and 0.0007, the median percentile rank at 0.7354 and 0.0010, and the ESM-2
+650M checkpoint at 0.6904 and 0.0028. The 150M checkpoint does not survive, at
+area 0.6289 and Holm-adjusted p 0.0621, although its uncorrected interval
+excluded 0.5. On haemagglutinin nothing survives, with every adjusted p at
+1.0000, which agrees with that arm being underpowered.
+
+The claim that external agreement scales with model capacity therefore rests on
+the 650M checkpoint alone. The ascending sequence 0.5296, 0.5514, 0.6289 and
+0.6904 remains monotone and only its endpoint is significant after correction.
+
+## D12. A search that silently under-matched, committed while checking for another defect
+
+Class: parser recall.
+
+A check for whether a Methods correction had been written searched the
+manuscript for "prespecified reference lengths" and returned zero, which was
+read as the edit having been lost. The phrase wraps across a line break in the
+file, so the search could not match it. The edit was present. This is defect
+class 8 of the companion register, a word-boundary search that cannot match what
+it is looking for, and it briefly produced a false report of data loss in a
+folder with a real history of it.
+
+## D13. The verification runner did not run most of the analyses, and three deposited scripts could not run at all
+
+Class: result file not traceable to a runnable generator; deposited artefact not
+executable as deposited. Found by the correspondence audit of manuscript v2,
+26 December 2026.
+
+The Data Availability Statement claims the deposit reproduces every reported
+quantity through `run_verification.sh`. It did not. The runner invoked
+`decomposition.py`, `external_validity.py`, `seed_stability.py`, the base R
+implementation and the two comparison scripts, and nothing else. Table 2, the
+residue-level values throughout section 3.2, the record against haplotype
+comparison in section 3.3, the Holm column of Table 1, the detection thresholds
+and the whole model size axis of section 3.5 would not have been regenerated by
+anyone following the stated instruction.
+
+Three scripts carried paths that exist only in the environment where they were
+first written: `esm_arm/score_esm.py` read the consensus from a container upload
+directory, and `esm_arm/score_haplotypes.py` and `esm_arm/model_size_axis.py`
+read inputs from that directory and wrote outputs to a container home directory.
+None could run from the deposit. This is D5 recurring in a different arm.
+
+Repaired. Every path now resolves against the script's own location, and
+`model_size_axis.py` was re-executed from the deposit, reproducing the consensus
+check at 0.4815 and 0.1943 and every haplotype value. The runner now executes
+thirteen analysis steps covering every quantity the manuscript reports, and the
+six additional generated result files are excluded from the manifest by name.
+
+Impact on reported values: none. Every value was correct; what failed was the
+claim that a reader could regenerate them.
+
+## D14. A detection threshold reported without naming the configuration that produced it
+
+Class: one quantity computed by several runs, reported without its setting.
+
+The permutation detection threshold depends on the tie structure of the score it
+is computed for, and two were computed: the minimum percentile rank and the
+fully resolving ESM-2 650M checkpoint. Under Holm these differ, at 0.7217 against
+0.7292 for haemagglutinin and 0.6491 against 0.6481 for fusion protein. The
+manuscript quoted the minimum percentile rank values in four places without
+saying so, so a reader checking against the other row in the deposited file would
+find a mismatch and would be right to report one.
+
+Repaired by naming the configuration at every occurrence and giving the 650M
+values alongside. No conclusion turns on the choice: the ESM-2 150M observed area
+of 0.6289 falls below both fusion thresholds, and every haemagglutinin area falls
+below both of that arm's.
+
+This is the failure mode the audit procedure warns about directly. A value
+computed at two settings is not a defect. A value reported without naming its
+setting is, and the fix is a clause rather than a change to either number.
+
+## D15. Training-set overlap audited against the wrong predictor class
+
+Class: leakage between selection and evaluation.
+
+Section 3.6 reports that 30 of 609 haemagglutinin windows and 52 of 542 fusion
+windows appear verbatim in the NetMHCpan-4.1 training data, and argues from the
+label composition that most of the overlap trained the predictor to reject those
+peptides. NetMHCpan-4.1 is the class I predictor, and 609 and 542 are nine-mer
+window counts for sequences of 617 and 550 residues.
+
+The external validity arm, which carries the manuscript's claim about agreement
+with experiment, is class II: fifteen-mer windows, 603 and 536 of them, scored
+with netmhciipan_el-4.3. No class II training corpus is present in the deposit,
+so the overlap between the benchmark's 64 positive and 48 negative fusion
+fifteen-mers and the NetMHCIIpan-4.3 training data has not been measured.
+
+The defence offered against memorisation therefore does not cover the arm that
+needs it. Found by an adversarial review of the claim and design, verified
+against figures/src/fig5.py, figures/src/fig34.py and the absence of any class II
+training file in the deposit.
+
+Impact: section 3.6 must be restated as a class I observation, and either the
+class II overlap must be measured and the area recomputed on the non-overlapping
+subset, or the external section must say that contamination of the labels by the
+predictor's training data was not excluded.
+
+## D16. Stale sampling block in results/region_level.json
+
+Class: records counted more than once, superseded result retained.
+
+region_level.py recomputes the input sampling axis from the prediction caches and
+reports n_distinct_sequences of 6 for haemagglutinin and 7 for fusion protein,
+which is the record draw that D10 superseded. Table 2 of the manuscript correctly
+reports the haplotype draw at 10 sequences and 45 pairs, taken from
+results/sampling_comparison.json, so no reported number is wrong.
+
+The deposited file nonetheless disagrees with the manuscript for the same axis,
+including a class II fusion median of 1.0000 against the reported 0.9091. A
+reader reconciling Table 2 against the deposit will find the conflict.
+
+Impact: no reported value changes. region_level.py must either take the
+haplotype draw or state in its output that its sampling block is the superseded
+record draw retained for comparison.
+
+## D17. The ESM-2 estimator is misnamed in the manuscript and in the code
+
+Class: external definitions assumed rather than verified.
+
+esm_arm/score_esm.py opens with the comment "Wild-type marginal per-residue
+scoring with ESM-2" and the manuscript says the checkpoints were scored "using
+the wild-type marginal at each position". The code performs one forward pass on
+the unmasked sequence, takes a log softmax over the vocabulary and reads out the
+log probability of the residue that is actually present at each position. The
+window score is the mean of those values.
+
+That is not the wild-type marginal as defined in the ESM-1v work, which is the
+difference between the log probability of a substituted residue and that of the
+wild-type residue at a mutated position. No substitution is scored here, so the
+subtracted term does not exist. It is also not a pseudo-log-likelihood, which
+requires masking the position being scored; here the position is visible to the
+model when its own probability is read out, and the inflation this produces falls
+entirely on the quantity being averaged rather than cancelling in a difference.
+
+Found by a protein language model specialist review of the estimator and verified
+against esm_arm/score_esm.py lines 32 to 41, which contain no masking step.
+
+Impact: no computed value changes, because the code did what the code says it
+does. Every description of the estimator changes, in the manuscript, in the code
+comment and in the deposit README. In a manuscript whose argument is that
+unreported procedural choices change results, an estimator named after a
+different estimator is a defect of the kind the paper exists to criticise, and a
+referee who knows the ESM-1v definitions will find it in the first reading.
+
+Related, not yet a defect: the score is negated so that lower means better, which
+encodes the hypothesis that experimentally recognised windows are more
+evolutionarily typical than unrecognised ones. The stated rationale in the code
+is orientation matching with a percentile rank. Two of the four fusion areas,
+0.5296 and 0.5514, lie close to 0.5, where the sign convention decides whether
+the value reads as weak signal or weak anti-signal. The direction must be
+declared as fixed in advance or the areas reported as two-sided.
+
+## D18. The first block-level recomputation defined the unit from the outcome
+
+Class: leakage between the definition of the analysis unit and the quantity tested.
+
+The claim and design audit first recomputed the external validity family on blocks
+defined as maximal runs of same-labelled overlapping windows. That makes the
+clustering unit a function of the labels under test. Every block is label-pure by
+construction, boundary regions are split into many small blocks, and the block
+means carry the score variation at epitope boundaries rather than within regions.
+On fusion protein this gave an area of 0.6713 for the minimum percentile rank and
+no configuration surviving Holm, which was reported to the corresponding author
+as the finding that nothing survives the change of aggregation level.
+
+That result is an artefact of the unit definition. Recomputed on geometric tiles,
+non-overlapping runs of fifteen consecutive window starts so that no two tiles
+share a residue, with each tile's label set by a majority rule fixed in advance,
+the minimum percentile rank gives a median area of 0.8375 across the fifteen tile
+phases, range 0.7981 to 0.9234, and the three supervised configurations survive
+Holm. Haemagglutinin stays null, medians 0.4583 to 0.6250 across phases and
+widths. ESM-2 at 650M parameters gives a median of 0.7421 across phases at width
+fifteen and higher at greater widths.
+
+Found by a statistical methodology review which noted that outcome-defined
+clustering is visible to any careful reader. Verified by recomputation across
+tile phase, tile width and two label rules.
+
+Impact: the central external validity result changes direction. Agreement with
+experiment at a unit that respects window overlap is stronger than at the window
+unit, not weaker. The error was the auditor's, not the manuscript's, and no
+deposited manuscript value was wrong on this point.
+
+Consequent requirement: a single tiling is an arbitrary choice, and the
+phase-to-phase range is wide. Every tile-level area must be reported as the
+median across all phases with its range, and tile construction must be named as a
+further analyst degree of freedom rather than a neutral correction.
+
+## D19. The class II external label set is not a class II label set
+
+Class: external records assumed rather than verified; aggregation over
+incommensurable groups.
+
+iedb_epitopes/build_labels.py selects records by two criteria only,
+structure_type equal to "Linear peptide" and linear_sequence_length equal to 15,
+then pools every qualitative measure attached to the structure into one positive
+and negative tally. No filter on MHC class and no filter on assay family appears
+anywhere in the file, although its header states that it builds "the external
+experimental label set for class II windows", its output is named
+classII_external_labels.json, and the manuscript describes the arm as agreement
+with experiment for class II windows.
+
+Composition of the 328 matching 15-mer records, computed this session:
+
+  mhc_classes absent entirely          176
+  mhc_classes ['II']                   151
+  mhc_classes ['I', 'II']                1
+
+  qualitative binding|ELISA                                    181
+  IFNg release|ELISPOT                                         178
+  proliferation|3H-thymidine                                   152
+  qualitative binding|purified MHC/competitive/fluorescence    101
+  IFNg release|ICS                                               7
+  antibody help|in vivo assay                                    3
+  remaining assay families                                       8
+
+The single largest component is antibody binding measured by ELISA, which is a B
+cell readout. The label vector therefore pools antibody binding, T cell
+functional response and MHC class II binding, and more than half of the records
+carry no MHC class at all. The scores evaluated against it are NetMHCIIpan class
+II binding percentile ranks.
+
+A negative outcome in an antibody ELISA is not evidence that a peptide fails to
+bind MHC class II. Pooling that outcome with T cell and MHC binding outcomes
+produces a label vector that no single predictor is expected to track, and an
+area computed against it does not measure what the manuscript says it measures.
+
+Found by an IEDB data audit that could not reproduce the reported counts of 42
+and 16 on haemagglutinin and 64 and 48 on fusion protein from any class II
+stratum, and verified against build_labels.py and the raw record set.
+
+Impact: every external validity number in the manuscript is affected, at every
+unit. The window-level areas, the tile-level areas and the haemagglutinin null
+all rest on this label vector. The arm cannot be reported as class II external
+validity until the labels are rebuilt from a single assay family with the MHC
+class stated, and the recomputation must be expected to change the result rather
+than confirm it.
+
+A strict class II stratum on haemagglutinin yields approximately 2 unambiguous
+positive and 11 unambiguous negative windows, which will not support the arm on
+that protein at any unit. On fusion protein the MHC class II binding records
+alone are a usable stratum. Those figures come from the data audit against the
+UniProt reference rather than the project consensus and must be recomputed here
+before use.
+
+## D20. Epitope-search array fields treated as parallel per-assay records
+
+Class: external record structure assumed rather than verified; silent coercion.
+
+build_labels.py derives its positive and negative tallies by counting entries of
+the qualitative_measures array, naming the results n_pos_assays and n_neg_assays
+in the deposited label file, and the manuscript describes the labels as weighted
+by assay outcome.
+
+The IEDB epitope_search table returns deduplicated sets of distinct values per
+structure, not parallel per-assay arrays. Verified on structure 24352, which
+carries 3 entries in assay_names, 5 in qualitative_measures and 32 in
+iedb_assay_ids. Across the 15-mer linear records, assay_names and
+qualitative_measures have equal length in 1,014 records and unequal length in
+190; iedb_assay_ids and qualitative_measures agree in 883 and differ in 321.
+
+Two consequences. First, no outcome in epitope_search can be attributed to an
+assay family or to an MHC class, so the stratification that D19 requires cannot
+be performed on this table at all. Second, the deposited counts are counts of
+distinct outcome categories, not of assays: a window whose structures reported
+fifty positive assays and one negative receives the same tally as one reporting a
+single positive and a single negative. The unambiguous classification remains
+interpretable as never-reported-negative against never-reported-positive, but it
+is not an assay-weighted quantity and must not be described as one.
+
+Impact: the field names in classII_external_labels.json are wrong, the
+manuscript's description of the labels is wrong, and the rebuild required by D19
+must draw on the per-assay tables tcell_search, bcell_search and mhc_search
+rather than on epitope_search.

@@ -16,11 +16,20 @@ echo "== manifest check on inputs and code"
 python3 - <<'PYV'
 import hashlib, io, os
 GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
+             "predeposit_verification.txt",
              "results/decomposition_python.json",
              "results/external_validity_classII.json",
              "results/implementation_comparison.json",
              "results/seed_stability_classII.json",
-             "results/r_python_comparison.json"}
+             "results/r_python_comparison.json",
+             "results/version_probe.json",
+             "results/label_summary.json",
+             "results/region_level.json",
+             "results/holm_external_validity.json",
+             "results/detectable_effect.json",
+             "results/sampling_comparison.json",
+             "results/sampling_uncertainty.json",
+             "results/model_size_axis.json"}
 n = bad = missing = 0
 for line in io.open("MANIFEST.sha256", encoding="utf8"):
     h, rel = line.rstrip("\n").split("  ", 1)
@@ -42,6 +51,27 @@ python3 iedb_epitopes/external_validity.py
 echo
 echo "== python seed stability of the external validity intervals"
 python3 iedb_epitopes/seed_stability.py
+echo
+echo "== python multiplicity, Holm within each protein family"
+python3 iedb_epitopes/holm_family.py
+echo
+echo "== python detectable effect, from the permutation null"
+python3 iedb_epitopes/detectable_effect.py
+echo
+echo "== python label summary"
+python3 iedb_epitopes/label_summary.py
+echo
+echo "== python residue-level recomputation of every axis"
+python3 region_level.py
+echo
+echo "== python input sampling, record draw against haplotype draw"
+python3 sampling_comparison.py
+echo
+echo "== python input sampling uncertainty, resampling sequences"
+python3 sampling_uncertainty.py
+echo
+echo "== python model size axis, with its consensus consistency check"
+python3 esm_arm/model_size_axis.py
 echo
 echo "== base R reimplementation"
 # The output is written to a temporary file and copied into place once. Streaming

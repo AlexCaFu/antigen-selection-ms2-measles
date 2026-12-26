@@ -14,7 +14,8 @@ STD=set("LAGVSERTIDPKQNFYMHWC")
 
 def seqs():
     out={}; name=None
-    for line in open("/mnt/user-data/uploads/A SARAMPION/ms2_measles_pilot/measles_consensus.fasta"):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for line in open(os.path.join(root, "measles_consensus.fasta")):
         line=line.strip()
         if line.startswith(">"): name=line[1:].split("_")[1]; out[name]=""
         elif name: out[name]+=line

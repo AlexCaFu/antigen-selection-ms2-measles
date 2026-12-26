@@ -122,30 +122,34 @@ def sampling_axis(cachedir, want_len, rank_col, prot):
             "pairs": len(js), "jaccard_median": statistics.median(js),
             "jaccard_min": min(js), "jaccard_max": max(js)}
 
-SHA = {"H": "845e304e7f5ad66d60cf1913833c45ad83696684be50a519a00545d122caeba8",
-       "F": "f04f29c1ed94740dba2117f9bfb21ea87d5faf1084ac96938c5153900ba50932"}
-out = {"generated": "2026-12-26", "implementation": "python",
-       "classI": {}, "classII": {}, "esm": {},
-       "samplingI": {}, "samplingII": {}}
-for p in ("H", "F"):
-    out["classI"][p] = arm("cache", 9, "percentile_rank", 2.0, [0.5, 1.0, 2.0, 10.0], SHA[p])
-    out["classII"][p] = arm("cache2", 15, "rank", 10.0, [1.0, 2.0, 10.0, 20.0], SHA[p])
-    out["esm"][p] = esm_axis(p)
-    out["samplingI"][p] = sampling_axis("cache", 9, "percentile_rank", p)
-    out["samplingII"][p] = sampling_axis("cache2", 15, "rank", p)
-json.dump(out, io.open(os.path.join(ROOT, "results", "decomposition_python.json"), "w", encoding="utf8"), indent=1)
-for a in ("classI", "classII"):
+# The entry point is guarded. Importing this module defines the functions and
+# computes nothing, because region_level.py and sampling_comparison.py import it
+# and a deposited result file must have exactly one generator.
+if __name__ == "__main__":
+    SHA = {"H": "845e304e7f5ad66d60cf1913833c45ad83696684be50a519a00545d122caeba8",
+           "F": "f04f29c1ed94740dba2117f9bfb21ea87d5faf1084ac96938c5153900ba50932"}
+    out = {"generated": "2026-12-26", "implementation": "python",
+           "classI": {}, "classII": {}, "esm": {},
+           "samplingI": {}, "samplingII": {}}
     for p in ("H", "F"):
-        r = out[a][p]
-        print("%-8s %s  n_win=%3d n_all=%2d  distinct_pct=%.10f  distinct_raw=%.10f  aggJ=%.4f  thrJ=%.4f"
-              % (a, p, r["n_windows"], r["n_alleles"], r["distinct_pct_median"],
-                 r["distinct_raw_median"], r["agg_jaccard_median"], r["thr_jaccard_median"]))
-for a in ("samplingI", "samplingII"):
+        out["classI"][p] = arm("cache", 9, "percentile_rank", 2.0, [0.5, 1.0, 2.0, 10.0], SHA[p])
+        out["classII"][p] = arm("cache2", 15, "rank", 10.0, [1.0, 2.0, 10.0, 20.0], SHA[p])
+        out["esm"][p] = esm_axis(p)
+        out["samplingI"][p] = sampling_axis("cache", 9, "percentile_rank", p)
+        out["samplingII"][p] = sampling_axis("cache2", 15, "rank", p)
+    json.dump(out, io.open(os.path.join(ROOT, "results", "decomposition_python.json"), "w", encoding="utf8"), indent=1)
+    for a in ("classI", "classII"):
+        for p in ("H", "F"):
+            r = out[a][p]
+            print("%-8s %s  n_win=%3d n_all=%2d  distinct_pct=%.10f  distinct_raw=%.10f  aggJ=%.4f  thrJ=%.4f"
+                  % (a, p, r["n_windows"], r["n_alleles"], r["distinct_pct_median"],
+                     r["distinct_raw_median"], r["agg_jaccard_median"], r["thr_jaccard_median"]))
+    for a in ("samplingI", "samplingII"):
+        for p in ("H", "F"):
+            r = out[a][p]
+            print("%-9s %s  distinct_seq=%d of %d drawn  pairs=%2d  medianJ=%.10f  min=%.4f max=%.4f"
+                  % (a, p, r["n_distinct_sequences"], r["n_drawn"], r["pairs"],
+                     r["jaccard_median"], r["jaccard_min"], r["jaccard_max"]))
     for p in ("H", "F"):
-        r = out[a][p]
-        print("%-9s %s  distinct_seq=%d of %d drawn  pairs=%2d  medianJ=%.10f  min=%.4f max=%.4f"
-              % (a, p, r["n_distinct_sequences"], r["n_drawn"], r["pairs"],
-                 r["jaccard_median"], r["jaccard_min"], r["jaccard_max"]))
-for p in ("H", "F"):
-    r = out["esm"][p]
-    print("esm      %s  distinct=%.4f  model-size medianJ=%.4f" % (p, r["distinct_window_score_fraction_median"], r["model_size_jaccard_median"]))
+        r = out["esm"][p]
+        print("esm      %s  distinct=%.4f  model-size medianJ=%.4f" % (p, r["distinct_window_score_fraction_median"], r["model_size_jaccard_median"]))

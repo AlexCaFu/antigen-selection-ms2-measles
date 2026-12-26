@@ -28,8 +28,20 @@ git -c user.name="${GIT_NAME:-Hector A. Cabrera-Fuentes}" \
 git branch -M main
 
 echo
-echo "== creating the remote, private until you choose otherwise"
-gh repo create "$REPO" --private --source=. --remote=origin --push
+echo "== remote"
+if git remote get-url origin >/dev/null 2>&1; then
+  echo "   origin already set: $(git remote get-url origin)"
+  git push -u origin main
+else
+  if gh repo view "$REPO" >/dev/null 2>&1; then
+    echo "   repository $REPO already exists on the account, attaching to it"
+    gh repo set-default "$REPO" >/dev/null 2>&1 || true
+    git remote add origin "$(gh repo view "$REPO" --json url -q .url).git"
+    git push -u origin main
+  else
+    gh repo create "$REPO" --private --source=. --remote=origin --push
+  fi
+fi
 
 echo
 echo "Pushed. No release exists yet, so no Zenodo DOI exists yet."
