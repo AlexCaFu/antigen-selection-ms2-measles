@@ -73,11 +73,23 @@ echo
 echo "== python model size axis, with its consensus consistency check"
 python3 esm_arm/model_size_axis.py
 echo
+echo "== python provenance counts stated in the Methods"
+python3 provenance_counts.py
+echo
+echo "== python external labels rebuilt per assay family, with the MHC class"
+python3 iedb_epitopes/build_labels_stratified.py
+echo
+echo "== python external agreement by assay family, window and tile units"
+python3 iedb_epitopes/external_validity_stratified.py
+echo
+echo "== python manuscript figures"
+python3 figures/src/make_figures.py
+echo
 echo "== base R reimplementation"
 # The output is written to a temporary file and copied into place once. Streaming
 # it into the folder with tee fails on a cloud-synced directory, where each
 # incremental write can time out.
-rout=$(mktemp -t rverify)
+rout=$(mktemp "${TMPDIR:-/tmp}/rverify.XXXXXX")
 Rscript R/verify_all.R > "$rout" 2>&1 || rstatus=$?
 cat "$rout"
 cp "$rout" R/r_verification_output.txt

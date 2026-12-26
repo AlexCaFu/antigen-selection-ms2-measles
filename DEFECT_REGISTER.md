@@ -789,3 +789,54 @@ Impact: the field names in classII_external_labels.json are wrong, the
 manuscript's description of the labels is wrong, and the rebuild required by D19
 must draw on the per-assay tables tcell_search, bcell_search and mhc_search
 rather than on epitope_search.
+
+## D21. Non-portable mktemp template in the verification runner
+
+Class: environment assumed rather than verified.
+
+run_verification.sh created the R output file with `mktemp -t rverify`. On macOS
+that is accepted and produces a temporary file; on Linux the same call fails with
+"mktemp: too few X's in template", because GNU coreutils requires at least three
+X characters in the template. The R reimplementation step therefore aborted on
+any Linux machine, including the one used to test the deposit end to end, while
+succeeding on the author's Mac.
+
+The deposit claims cross-platform execution, so a runner that only completes on
+one of the two platforms is a defect in that claim rather than a nuisance.
+
+Found by executing run_verification.sh end to end on Linux after adding the
+figure step. Corrected to `mktemp "${TMPDIR:-/tmp}/rverify.XXXXXX"`, which is
+accepted by both implementations.
+
+Impact: no reported value changes. The R verification output deposited with the
+manuscript was generated on macOS and is unaffected.
+
+## D22. Attainable-maximum area carried forward from the superseded labels
+
+Class: stale value surviving a repair.
+
+Section 2.10 stated that, given each configuration's own tie structure, the
+attainable maximum tie-aware area is 0.9749 at a resolution of 0.0336 and 1.0000
+at every higher resolution. Both figures were computed against the pooled label
+set of the earlier version, which carried 64 positive and 48 negative fusion
+protein windows. The ceiling depends on the number of positive and negative
+labels and on the tie structure across them, so rebuilding the labels by assay
+family (D19) moved it, and the sentence was not recomputed.
+
+Recomputed against the fusion protein MHC class II binding family, 27 positive
+and 74 negative windows: 0.9895 at a resolution of 0.0336, 0.9997 for both the
+minimum and the median percentile rank, and 1.0000 for all four ESM-2
+checkpoints. The claim the sentence supports, that resolution does not bound the
+area, is unaffected and if anything is stated more conservatively now.
+
+Found by a numeric correspondence pass over the manuscript against the deposit,
+which showed 0.9749 matching no deposited value. Figure 8 was drawn from the
+corrected labels and was already correct; only the prose was stale.
+
+Impact: one reported value corrected in section 2.10 and one rounding in the
+Figure 8 caption. No conclusion changes.
+
+Consequent: results/provenance_counts.json now deposits the ceiling for every
+configuration, together with the sequence collection counts, the per-assay table
+row counts and the epitope-table array parallelism check, so that every number
+stated in the Methods traces to a deposited file.

@@ -1,0 +1,118 @@
+{
+ "assay_table_rows": {
+  "bcell": {
+   "distinct_ids": 1256,
+   "rows": 1256
+  },
+  "mhc": {
+   "distinct_ids": 263,
+   "rows": 263
+  },
+  "tcell": {
+   "distinct_ids": 2079,
+   "rows": 2079
+  }
+ },
+ "attainable_maximum_area": {
+  "by_configuration": {
+   "ESM-2 t12 w15 mean": {
+    "attainable_max_area": 1.0,
+    "resolution": 1.0
+   },
+   "ESM-2 t30 w15 mean": {
+    "attainable_max_area": 1.0,
+    "resolution": 1.0
+   },
+   "ESM-2 t33 w15 mean": {
+    "attainable_max_area": 1.0,
+    "resolution": 1.0
+   },
+   "ESM-2 t6 w15 mean": {
+    "attainable_max_area": 1.0,
+    "resolution": 1.0
+   },
+   "count of alleles below rank 10": {
+    "attainable_max_area": 0.9894894894894894,
+    "resolution": 0.033582089552238806
+   },
+   "median percentile rank": {
+    "attainable_max_area": 0.9997497497497497,
+    "resolution": 0.18470149253731344
+   },
+   "min percentile rank": {
+    "attainable_max_area": 0.9997497497497497,
+    "resolution": 0.3619402985074627
+   }
+  },
+  "labels": "fusion protein, MHC class II binding family",
+  "n_neg": 74,
+  "n_pos": 27,
+  "note": "largest tie-aware area each score could reach if labels were assigned in its own favour"
+ },
+ "epitope_search_array_parallelism": {
+  "fifteen_mer_records_equal_length": 1014,
+  "fifteen_mer_records_unequal_length": 190,
+  "note": "assay_names and qualitative_measures are deduplicated sets, not parallel arrays"
+ },
+ "generated": "2026-12-26",
+ "note": "counts stated in the Methods, recomputed from deposited inputs",
+ "sequence_collections": {
+  "F": {
+   "commonest_haplotype_records": 690,
+   "distinct_record_lengths": 1,
+   "n_distinct_haplotypes": 287,
+   "n_records": 3066,
+   "records_by_genotype": {
+    "A": 7,
+    "B3": 439,
+    "C1": 3,
+    "C2": 3,
+    "D11": 1,
+    "D3": 1,
+    "D4": 119,
+    "D5": 2,
+    "D6": 1,
+    "D7": 3,
+    "D8": 2225,
+    "D9": 2,
+    "G2": 1,
+    "G3": 1,
+    "H1": 223,
+    "unassigned": 35
+   },
+   "records_genotype_D8": 2225,
+   "reference_length": 550
+  },
+  "H": {
+   "commonest_haplotype_records": 1209,
+   "distinct_record_lengths": 1,
+   "n_distinct_haplotypes": 1023,
+   "n_records": 4185,
+   "records_by_genotype": {
+    "A": 12,
+    "B2": 3,
+    "B3": 617,
+    "C1": 2,
+    "C2": 11,
+    "D10": 2,
+    "D11": 2,
+    "D2": 9,
+    "D3": 4,
+    "D4": 286,
+    "D5": 18,
+    "D6": 8,
+    "D7": 10,
+    "D8": 2234,
+    "D9": 7,
+    "E": 1,
+    "G2": 2,
+    "G3": 2,
+    "H1": 398,
+    "H2": 4,
+    "unassigned": 553
+   },
+   "records_genotype_D8": 2234,
+   "reference_length": 617
+  }
+ }
+}
