@@ -82,6 +82,9 @@ echo
 echo "== python external agreement by assay family, window and tile units"
 python3 iedb_epitopes/external_validity_stratified.py
 echo
+echo "== python claim and design audit quantities, gates 1, 3 and 10"
+python3 iedb_epitopes/claim_design_audit.py
+echo
 echo "== python manuscript figures"
 python3 figures/src/make_figures.py
 echo

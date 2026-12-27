@@ -97,6 +97,29 @@ out["attainable_maximum_area"] = {
     "labels": "fusion protein, MHC class II binding family",
     "n_pos": len(pos), "n_neg": len(neg), "by_configuration": ceil}
 
+# Composition of the epitope table, which section 2.8 states. These are counts of
+# records and of distinct outcome categories, not of assays, for the reason given
+# there: the array fields are deduplicated sets (D20).
+import collections as _c
+_raw = json.load(io.open(R("iedb_epitopes", "measles_epitopes_raw.json"), encoding="utf8"))
+_seq = {k: (v["consensus"] if isinstance(v, dict) else v) for k, v in
+        json.load(io.open(R("measles_consensus.json"), encoding="utf8")).items()}
+def _maps(x):
+    return any(_seq[p][i:i+15] == x for p in _seq for i in range(len(_seq[p]) - 14))
+_recs = [r for r in _raw if r.get("linear_sequence")
+         and len(r["linear_sequence"]) == 15 and _maps(r["linear_sequence"])]
+_cls = _c.Counter(); _fam = _c.Counter()
+for r in _recs:
+    v = r.get("mhc_classes")
+    _cls["+".join(sorted(str(x) for x in v)) if isinstance(v, list) and v else "none"] += 1
+    for a in (r.get("assay_names") or []): _fam[str(a)] += 1
+out["epitope_table_composition"] = {
+    "note": "epitope_search records of length 15 that map to a project consensus",
+    "structures_returned_by_query": len(_raw),
+    "fifteen_mer_records_mapping_to_a_consensus": len(_recs),
+    "by_mhc_class_recorded": dict(_cls),
+    "by_assay_name": dict(_fam.most_common())}
+
 path = R("results", "provenance_counts.json")
 io.open(path, "w", encoding="utf8").write(json.dumps(out, indent=1, sort_keys=True))
 for p in ("H", "F"):
@@ -107,4 +130,6 @@ for p in ("H", "F"):
 print("assay rows:", {k: v["rows"] for k, v in rows.items()})
 print("array parallelism: %d equal, %d unequal" % (eq, ne))
 for k, v in ceil.items(): print("   ceiling %-32s res %.4f  max %.4f" % (k, v["resolution"], v["attainable_max_area"]))
+print("epitope table: %d structures returned, %d mapped 15-mers, classes %s"
+      % (len(_raw), len(_recs), dict(_cls)))
 print("written results/provenance_counts.json")

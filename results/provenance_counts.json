@@ -54,6 +54,33 @@
   "fifteen_mer_records_unequal_length": 190,
   "note": "assay_names and qualitative_measures are deduplicated sets, not parallel arrays"
  },
+ "epitope_table_composition": {
+  "by_assay_name": {
+   "IFNg release|ELISPOT": 178,
+   "IFNg release|ICS": 7,
+   "activation|biological activity": 1,
+   "antibody help|in vivo assay": 3,
+   "dissociation constant KD (~EC50)|purified MHC/direct/fluorescence|nM": 2,
+   "neutralization |biological activity": 1,
+   "pathogen burden after challenge|in vivo assay": 1,
+   "proliferation|3H-thymidine": 152,
+   "qualitative binding|ELISA": 181,
+   "qualitative binding|microarray": 2,
+   "qualitative binding|purified MHC/competitive/fluorescence": 101,
+   "qualitative binding|purified MHC/direct/fluorescence": 1,
+   "qualitative binding|western blot": 1,
+   "survival after pathogen challenge after adoptive transfer|in vivo assay": 1,
+   "survival from pathogen challenge|in vivo assay": 1
+  },
+  "by_mhc_class_recorded": {
+   "I+II": 1,
+   "II": 151,
+   "none": 176
+  },
+  "fifteen_mer_records_mapping_to_a_consensus": 328,
+  "note": "epitope_search records of length 15 that map to a project consensus",
+  "structures_returned_by_query": 1535
+ },
  "generated": "2026-12-26",
  "note": "counts stated in the Methods, recomputed from deposited inputs",
  "sequence_collections": {

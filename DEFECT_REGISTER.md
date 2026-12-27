@@ -840,3 +840,103 @@ Consequent: results/provenance_counts.json now deposits the ceiling for every
 configuration, together with the sequence collection counts, the per-assay table
 row counts and the epitope-table array parallelism check, so that every number
 stated in the Methods traces to a deposited file.
+
+## D23. The pooled label set did not pool outcomes for the same peptides
+
+The abstract, the discussion and section 3.5 of version 4 stated that the pooled
+label set pooled antibody binding, T cell response and MHC binding outcomes for
+the same peptides, and section 3.5 argued that an area computed against a vector
+mixing an antibody outcome with an MHC binding outcome estimates agreement with
+neither. The argument is sound as an argument about what a pooled label means.
+It is not what produced the numbers.
+
+Measured on the deposited label files, the two constructions label almost
+disjoint window sets. Of the 112 unambiguously labelled pooled windows on fusion
+protein, 17 are labelled in the MHC class II binding family, 19 in the T cell
+class II family, 17 in the antibody family, 22 in the union of the three, and 90
+in no family at all. On the 17 windows labelled under both the pooled and the
+MHC class II binding construction, not one label differs between the
+constructions, and every configuration returns an identical area under either
+labelling: 0.7431, 0.8125, 0.8472 and 0.7361. The 95 pooled windows that the
+family restriction leaves unlabelled give 0.7676 for the minimum percentile rank
+on their own.
+
+Pooling therefore does not change the label of a window it retains. It changes
+which windows carry a label, and so which regions of the protein the benchmark
+interrogates. The title's proposition survives, because the estimate does depend
+on the family restriction, and the stated mechanism did not.
+
+Found by the claim and design audit of 26 December 2026, gate 1. Not detectable
+by the numeric correspondence pass: every number involved was correct, and the
+false statement was about what those numbers meant.
+
+Impact: one sentence corrected in the abstract, one in the discussion, and the
+closing paragraph of section 3.5 replaced by the measured overlap. No reported
+value changes.
+
+## D24. Dependence through shared provenance was never measured
+
+Section 2.9 justified the tile unit by the fact that adjacent labelled windows
+share fourteen of fifteen residues, and the tile unit removes exactly that
+dependence. It does nothing about dependence through shared provenance, which
+was not measured and was implicitly assumed absent.
+
+Recorded under the label builder's own filters: of the 106 class II binding
+assay rows that carry a fusion protein label, 99 come from one source reference,
+leaving four references in total. The antibody family draws on ten references
+with the largest supplying 99 of 123 rows, and the T cell class II family on
+fifteen with the largest supplying 123 of 277. The primary external comparison
+is therefore against a single study's peptide panel, with that study's design,
+protocol and thresholds, and the effective number of independent observations is
+smaller than any count of tiles.
+
+Found by the claim and design audit of 26 December 2026, gate 3.
+
+Impact: provenance counts added to sections 2.8, 3.5 and the limitations. No
+reported value changes, and the interpretation of the negative result is
+materially weakened, which is the honest position.
+
+## D25. The audit script computed the complement of the area
+
+The first form of iedb_epitopes/claim_design_audit.py counted a positive scoring
+above a negative as a win. The deposit's convention, in
+iedb_epitopes/external_validity_stratified.py and in R/verify_all.R alike, is
+that a lower score is the stronger prediction, so a positive scoring below a
+negative is the win. The script therefore returned one minus the intended area
+throughout: 0.3489 where the deposit holds 0.6511, and 0.2569 where it holds
+0.7431.
+
+The error was mine and was caught before any value reached the manuscript, by
+cross-checking all 21 tile medians the script recomputes against
+results/external_validity_stratified.json; all 21 now agree exactly. The
+orientation is stated in a comment at the function.
+
+Impact: none on the manuscript. Recorded because the wrong values were reported
+once in session, and because a complement is the failure mode a reader of this
+deposit is most likely to reproduce.
+
+## D26. Tile areas were quoted without single-tile sensitivity
+
+Tiling the fusion protein labels leaves between five and eight positive tiles
+depending on phase, against twenty five to twenty eight negative in the MHC
+class II binding family, and five or six against eighteen to twenty one in the
+T cell class II family. One positive tile is therefore between an eighth and a
+fifth of the positive class, and version 4 quoted tile medians, in the abstract
+among other places, with their spread across phases but with no indication of
+how far one observation moves them.
+
+Deleting each tile in turn: 0.6511 moves to between 0.3846 and 0.7468, 0.6400 to
+between 0.4487 and 0.7857, and the T cell family's 0.7824 to between 0.6952 and
+0.9238. Each range is wider than the distance between configurations.
+
+Found by the claim and design audit of 26 December 2026, gate 10.
+
+Impact: the ranges are stated wherever the medians are, the abstract carries the
+qualifier, and section 2.9 states that the recomputation is part of the method.
+No reported value changes.
+
+Consequent for D23, D24 and D26: results/claim_design_audit.json deposits the
+construction overlap, the cross-construction label agreement, the per-family
+source reference counts and the leave-one-tile-out range for every
+configuration, computed by iedb_epitopes/claim_design_audit.py, which
+run_verification.sh now runs.

@@ -1,0 +1,486 @@
+{
+ "gate_10_leave_one_tile_out": {
+  "bcell_linear": {
+   "ESM-2 t12 w15 mean": {
+    "leave_one_tile_out_max": 0.7269,
+    "leave_one_tile_out_min": 0.2436,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.4762
+   },
+   "ESM-2 t30 w15 mean": {
+    "leave_one_tile_out_max": 0.588,
+    "leave_one_tile_out_min": 0.2179,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.3259
+   },
+   "ESM-2 t33 w15 mean": {
+    "leave_one_tile_out_max": 0.4444,
+    "leave_one_tile_out_min": 0.1518,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.3786
+   },
+   "ESM-2 t6 w15 mean": {
+    "leave_one_tile_out_max": 0.7639,
+    "leave_one_tile_out_min": 0.2179,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.4702
+   },
+   "count of alleles below rank 10": {
+    "leave_one_tile_out_max": 0.9103,
+    "leave_one_tile_out_min": 0.3935,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.5357
+   },
+   "median percentile rank": {
+    "leave_one_tile_out_max": 0.7949,
+    "leave_one_tile_out_min": 0.4107,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.5021
+   },
+   "min percentile rank": {
+    "leave_one_tile_out_max": 0.7821,
+    "leave_one_tile_out_min": 0.3704,
+    "negative_tiles": [
+     4,
+     5,
+     6,
+     9
+    ],
+    "positive_tiles": [
+     26,
+     27,
+     28
+    ],
+    "tile_median_area": 0.5926
+   }
+  },
+  "mhc_classII_binding": {
+   "ESM-2 t12 w15 mean": {
+    "leave_one_tile_out_max": 0.5705,
+    "leave_one_tile_out_min": 0.2949,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.4786
+   },
+   "ESM-2 t30 w15 mean": {
+    "leave_one_tile_out_max": 0.6875,
+    "leave_one_tile_out_min": 0.4679,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.53
+   },
+   "ESM-2 t33 w15 mean": {
+    "leave_one_tile_out_max": 0.7857,
+    "leave_one_tile_out_min": 0.4487,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.64
+   },
+   "ESM-2 t6 w15 mean": {
+    "leave_one_tile_out_max": 0.6795,
+    "leave_one_tile_out_min": 0.3077,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.4429
+   },
+   "count of alleles below rank 10": {
+    "leave_one_tile_out_max": 0.7468,
+    "leave_one_tile_out_min": 0.3846,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.6511
+   },
+   "median percentile rank": {
+    "leave_one_tile_out_max": 0.7232,
+    "leave_one_tile_out_min": 0.3173,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.6181
+   },
+   "min percentile rank": {
+    "leave_one_tile_out_max": 0.7179,
+    "leave_one_tile_out_min": 0.2564,
+    "negative_tiles": [
+     25,
+     26,
+     28
+    ],
+    "positive_tiles": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "tile_median_area": 0.5214
+   }
+  },
+  "tcell_classII": {
+   "ESM-2 t12 w15 mean": {
+    "leave_one_tile_out_max": 0.5524,
+    "leave_one_tile_out_min": 0.3222,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.4444
+   },
+   "ESM-2 t30 w15 mean": {
+    "leave_one_tile_out_max": 0.7105,
+    "leave_one_tile_out_min": 0.4476,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.5185
+   },
+   "ESM-2 t33 w15 mean": {
+    "leave_one_tile_out_max": 0.8421,
+    "leave_one_tile_out_min": 0.3714,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.6667
+   },
+   "ESM-2 t6 w15 mean": {
+    "leave_one_tile_out_max": 0.5429,
+    "leave_one_tile_out_min": 0.3289,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.4365
+   },
+   "count of alleles below rank 10": {
+    "leave_one_tile_out_max": 0.8952,
+    "leave_one_tile_out_min": 0.6524,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.7546
+   },
+   "median percentile rank": {
+    "leave_one_tile_out_max": 0.9238,
+    "leave_one_tile_out_min": 0.6952,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.7824
+   },
+   "min percentile rank": {
+    "leave_one_tile_out_max": 0.8667,
+    "leave_one_tile_out_min": 0.6711,
+    "negative_tiles": [
+     18,
+     19,
+     21
+    ],
+    "positive_tiles": [
+     5,
+     6
+    ],
+    "tile_median_area": 0.7222
+   }
+  }
+ },
+ "gate_1_construction_overlap": {
+  "areas_on_pooled_windows_outside_mhc_family": {
+   "ESM-2 t12 w15 mean": 0.5540293040293041,
+   "ESM-2 t30 w15 mean": 0.6474358974358975,
+   "ESM-2 t33 w15 mean": 0.6909340659340659,
+   "ESM-2 t6 w15 mean": 0.5293040293040293,
+   "count of alleles below rank 10": 0.7433608058608059,
+   "median percentile rank": 0.714514652014652,
+   "min percentile rank": 0.7676282051282052
+  },
+  "areas_on_shared_windows": {
+   "ESM-2 t12 w15 mean": {
+    "family_labels": 0.5277777777777778,
+    "pooled_labels": 0.5277777777777778
+   },
+   "ESM-2 t30 w15 mean": {
+    "family_labels": 0.5694444444444444,
+    "pooled_labels": 0.5694444444444444
+   },
+   "ESM-2 t33 w15 mean": {
+    "family_labels": 0.7361111111111112,
+    "pooled_labels": 0.7361111111111112
+   },
+   "ESM-2 t6 w15 mean": {
+    "family_labels": 0.5555555555555556,
+    "pooled_labels": 0.5555555555555556
+   },
+   "count of alleles below rank 10": {
+    "family_labels": 0.8472222222222222,
+    "pooled_labels": 0.8472222222222222
+   },
+   "median percentile rank": {
+    "family_labels": 0.8125,
+    "pooled_labels": 0.8125
+   },
+   "min percentile rank": {
+    "family_labels": 0.7430555555555556,
+    "pooled_labels": 0.7430555555555556
+   }
+  },
+  "families": {
+   "bcell_linear": {
+    "label_flips_on_shared": 0,
+    "neg": 25,
+    "pos": 78,
+    "shared_with_pooled": 17,
+    "windows": 103
+   },
+   "mhc_classII_binding": {
+    "label_flips_on_shared": 0,
+    "neg": 74,
+    "pos": 27,
+    "shared_with_pooled": 17,
+    "windows": 101
+   },
+   "tcell_classII": {
+    "label_flips_on_shared": 0,
+    "neg": 38,
+    "pos": 13,
+    "shared_with_pooled": 19,
+    "windows": 51
+   }
+  },
+  "outside_window_counts": {
+   "neg": 39,
+   "pos": 56,
+   "windows": 95
+  },
+  "pooled_counts": {
+   "neg": 48,
+   "pos": 64,
+   "windows": 112
+  },
+  "shared_window_counts": {
+   "family_neg": 9,
+   "family_pos": 8,
+   "pooled_neg": 9,
+   "pooled_pos": 8,
+   "windows": 17
+  },
+  "union_of_families": {
+   "pooled_windows_in_no_family": 90,
+   "shared_with_pooled": 22,
+   "windows": 109
+  }
+ },
+ "gate_3_reference_provenance": {
+  "bcell_linear": {
+   "assay_rows_contributing_F_labels": 123,
+   "distinct_source_references": 10,
+   "largest_reference": {
+    "id": "1383402",
+    "rows": 99,
+    "share": 0.8049
+   },
+   "rows_per_reference": {
+    "10392626": 2,
+    "10491006": 2,
+    "10506658": 3,
+    "10675410": 2,
+    "1374843": 1,
+    "1383402": 99,
+    "1710646": 1,
+    "2212993": 5,
+    "9311797": 5,
+    "9881686": 3
+   }
+  },
+  "mhc_classII_binding": {
+   "assay_rows_contributing_F_labels": 106,
+   "distinct_source_references": 4,
+   "largest_reference": {
+    "id": "8671631",
+    "rows": 99,
+    "share": 0.934
+   },
+   "rows_per_reference": {
+    "10222063": 2,
+    "8671631": 99,
+    "9317122": 4,
+    "9822281": 1
+   }
+  },
+  "tcell_classII": {
+   "assay_rows_contributing_F_labels": 277,
+   "distinct_source_references": 15,
+   "largest_reference": {
+    "id": "7870057",
+    "rows": 123,
+    "share": 0.444
+   },
+   "rows_per_reference": {
+    "10222063": 6,
+    "10675410": 2,
+    "1385315": 2,
+    "16122851": 3,
+    "1710646": 7,
+    "2212993": 12,
+    "39979288": 2,
+    "7531779": 2,
+    "7545241": 3,
+    "7870057": 123,
+    "8578832": 1,
+    "8671631": 107,
+    "9129158": 1,
+    "9317122": 2,
+    "9566758": 4
+   }
+  }
+ },
+ "generated": "2026-12-26",
+ "note": "claim and design audit quantities, manuscript two version 4",
+ "protein": "F",
+ "window_width": 15
+}
