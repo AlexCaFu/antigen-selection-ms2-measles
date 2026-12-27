@@ -91,6 +91,9 @@ echo
 echo "== python external benchmark matched to the assayed HLA molecule"
 python3 iedb_epitopes/allele_matched_external.py
 echo
+echo "== python external arm at the residue-disjoint unit"
+python3 iedb_epitopes/external_thinned.py
+echo
 echo "== python manuscript figures"
 python3 figures/src/make_figures.py
 echo

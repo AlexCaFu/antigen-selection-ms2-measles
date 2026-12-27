@@ -1160,3 +1160,48 @@ from the virology pass and the unit comparison was computed here.
 
 Impact: the analysis unit should change, which moves every tile quantity in the
 manuscript. No previously reported value is wrong for the unit it describes.
+
+## D33. The external permutation was one-sided and is now two-sided
+
+The permutation test accepted a permuted area only when it equalled or exceeded
+the observed one, at `if auc(d2, Pp, Np) >= a - 1e-12`, so the test was
+one-sided in the upper tail. The manuscript never said so.
+
+The score orientation is a stated convention, fixed before any area was
+computed but a convention nonetheless, and section 2.4 already reports two
+fusion protein areas close to 0.5 without a directional claim for that reason.
+A one-sided upper-tail test cannot separate a score that carries no information
+from one that carries information with the opposite sign, so areas of 0.3259 and
+0.3786 were described as sitting near chance when under a prespecified direction
+they are evidence against that direction.
+
+The rebuilt arm uses a two-sided test on the distance of the area from 0.5.
+
+Found by the review team of 27 December 2026 and verified at the code line.
+
+Impact: the external p values change. No area changes, and no conclusion
+changes, because nothing reached significance under either form.
+
+## D34. Two ways of selecting the prediction table silently returned the wrong one
+
+Recorded because the deposit should carry the traps as well as the results, and
+because both were hit while rebuilding the external arm.
+
+Selecting the cached class II table as the one with the largest maximum window
+start returns haemagglutinin, which has 603 windows against the fusion
+protein's 536, and scores one protein against the other protein's labels. Done
+once in a container working copy, it produced an apparent collapse of every
+area to chance, which would have reversed the manuscript's central external
+result had it been believed. It was caught by checking the window-unit areas
+against results/external_validity_stratified.json, where all nine mismatched.
+
+Selecting instead every table whose starts end at 536 returns seventeen tables,
+because the ten drawn fusion protein haplotypes are also 550 residues long.
+
+The consensus table is identified by its sequence digest, which is what the
+deposit's other scripts use. iedb_epitopes/external_thinned.py now selects that
+way, asserts the digest is present, asserts the window count, and asserts that
+its window-unit areas reproduce the deposited file exactly before computing
+anything at the new unit.
+
+Impact: none on any reported value. The self-check is now part of the script.
