@@ -1,0 +1,52 @@
+{
+ "assay_rows_contributing_F_labels": 106,
+ "generated": "2026-12-27",
+ "label_molecules_in_prediction_panel": {
+  "HLA-DR1": true,
+  "HLA-DRB1*01:01": true,
+  "HLA-DRB1*11:01": true
+ },
+ "label_sets": {
+  "DRB1_01_01_strict": {
+   "mixed": 0,
+   "neg": 74,
+   "pos": 25,
+   "window_areas": {
+    "DRB1*01:01 percentile rank, matched": 0.7237837837837838,
+    "count of alleles below rank 10": 0.6321621621621621,
+    "median percentile rank": 0.6405405405405405,
+    "min percentile rank": 0.5886486486486486
+   }
+  },
+  "DRB1_01_01_with_DR1_serotype": {
+   "mixed": 0,
+   "neg": 74,
+   "pos": 27,
+   "window_areas": {
+    "DRB1*01:01 percentile rank, matched": 0.7442442442442443,
+    "count of alleles below rank 10": 0.6559059059059059,
+    "median percentile rank": 0.6651651651651652,
+    "min percentile rank": 0.6143643643643644
+   }
+  },
+  "all_class_II_binding_rows": {
+   "mixed": 0,
+   "neg": 74,
+   "pos": 27,
+   "window_areas": {
+    "DRB1*01:01 percentile rank, matched": 0.7442442442442443,
+    "count of alleles below rank 10": 0.6559059059059059,
+    "median percentile rank": 0.6651651651651652,
+    "min percentile rank": 0.6143643643643644
+   }
+  }
+ },
+ "note": "the class II binding labels are a single-molecule panel; the matched comparison uses the percentile rank of the molecule actually assayed",
+ "panel_size": 27,
+ "protein": "F",
+ "rows_by_assayed_molecule": {
+  "HLA-DR1": 6,
+  "HLA-DRB1*01:01": 99,
+  "HLA-DRB1*11:01": 1
+ }
+}

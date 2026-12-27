@@ -1057,3 +1057,47 @@ manuscript. The project note that carried the 1.000 figures has been corrected,
 and the final report should quote the recomputed values.
 
 Deposited: results/iedb_saturation.json, computed by iedb_saturation.py.
+
+## D30. The class II binding benchmark is a single-molecule panel, and the predictions were never matched to it
+
+Predictions are aggregated across a panel of 27 class II molecules by minimum,
+median or a count below a fixed rank. The labels were not measured across that
+panel. Of the 106 assay rows that carry a fusion protein class II binding label,
+99 were measured on HLA-DRB1*01:01, 6 on the HLA-DR1 serotype, which is the
+serological equivalent of DRB1*01, and 1 on HLA-DRB1*11:01. The benchmark is
+therefore 105 of 106 rows on one molecule, and the manuscript compares it
+against a score aggregated over 26 molecules that were never assayed.
+
+Both label molecules are in the prediction panel, so the matched comparison
+needed no new service call. Window-level areas on fusion protein:
+
+| score | labels on DRB1*01:01 alone, 25 pos 74 neg | plus the DR1 serotype rows, 27 pos 74 neg |
+|---|---|---|
+| DRB1*01:01 percentile rank, matched | 0.7238 | 0.7442 |
+| minimum percentile rank, panel | 0.5886 | 0.6144 |
+| median percentile rank, panel | 0.6405 | 0.6652 |
+| count below rank 10, panel | 0.6322 | 0.6559 |
+
+The matched single-molecule score exceeds every panel-aggregated score on the
+same windows, by 0.13 against the minimum rule. Panel aggregation was
+suppressing the agreement it was supposed to measure, which is the same class of
+defect the manuscript identifies in label construction, one level down and on
+the prediction side.
+
+This does not overturn the paper's finding that the pooled detection was an
+artefact of label construction, which rests on the pooled against family
+contrast and is unaffected. It does change what the external arm measures. The
+arm is a test of class II binding prediction for one HLA molecule on one
+protein, not a test against a 27-molecule panel, and it should be reported as
+such.
+
+Found by the Cabrera-Fuentes review team on 27 December 2026, raised
+independently by the virology specialist and by the simulated computational
+immunology referee, and computed here.
+
+Impact: the external arm's framing changes and a matched result is added. No
+previously reported value is wrong; the panel-aggregated areas remain correct
+for what they measure.
+
+Deposited: results/allele_matched_external.json, computed by
+iedb_epitopes/allele_matched_external.py.

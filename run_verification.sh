@@ -88,6 +88,9 @@ echo
 echo "== python which step of the label rebuild moves the estimate"
 python3 iedb_epitopes/label_construction_decomposition.py
 echo
+echo "== python external benchmark matched to the assayed HLA molecule"
+python3 iedb_epitopes/allele_matched_external.py
+echo
 echo "== python manuscript figures"
 python3 figures/src/make_figures.py
 echo
