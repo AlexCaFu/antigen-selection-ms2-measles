@@ -1101,3 +1101,62 @@ for what they measure.
 
 Deposited: results/allele_matched_external.json, computed by
 iedb_epitopes/allele_matched_external.py.
+
+## D31. The class I panel contains no HLA-C, and the class II panel is molecules not alleles
+
+Section 2.2 stated that class I predictions were made over 27 HLA-A, HLA-B and
+HLA-C alleles. Read back from the cached prediction responses themselves, the
+width-9 panel is 16 HLA-A and 11 HLA-B alleles and contains no HLA-C at all. The
+width-15 panel is 11 HLA-DRB1, HLA-DRB3*01:01, HLA-DRB3*02:02, HLA-DRB4*01:01,
+HLA-DRB5*01:01, six HLA-DQ heterodimers and six HLA-DP heterodimers, so twelve
+of the 27 are alpha and beta pairs and "alleles" is the wrong noun for them.
+
+This matters beyond wording. A coverage claim for any population rests on which
+loci are represented, and HLA-C is absent from the class I reference set that
+this work and much of the field use by default.
+
+Found by the review team of 27 December 2026 and verified here against the
+deposited cache rather than against the panel file, so the check is on what was
+actually requested.
+
+Impact: one Methods sentence corrected. No computed value changes, because the
+panel used is the panel described by the cache.
+
+## D32. The labelled set is an offset-five peptide walk, and a better analysis unit follows from that
+
+Section 2.9 motivates the tile unit with the sentence that adjacent labelled
+windows at stride one share fourteen of fifteen residues. The labelled set is
+not at stride one. Consecutive labelled windows of the fusion protein class II
+binding family are five apart in 90 of 100 consecutive pairs, with two gaps of
+20 and the remainder at 2, 3, 4 or 6, and no gap of 1 anywhere. Adjacent
+labelled windows therefore share ten residues, not fourteen. The companion
+statement that 98 of 100 consecutive labelled pairs overlap is correct.
+
+The geometry is a property of the source peptide library, which is one
+laboratory's offset-five scan, and it supplies a mechanical statement of the
+provenance limitation that is sharper than the statistical one: the benchmark is
+one library, with that library's offset, length and coverage.
+
+It also yields a better analysis unit than either option previously considered.
+Keeping labelled windows at least fifteen starts apart gives genuine residue
+disjointness by construction. Measured on fusion protein:
+
+| unit | observations | positives | negatives | phases | residue disjoint |
+|---|---|---|---|---|---|
+| tiles, stride 15 (current) | 34 tiles | 5 to 8 | 25 to 28 | 15 | no, 14 shared |
+| tiles, stride 29 | 17 tiles | 2 to 6 | 10 to 16 | 29 | yes |
+| lattice thinning | 33 to 34 | 9 to 11 | 22 to 25 | 3 | yes |
+
+Thinning dominates both: it is genuinely disjoint, retains more positives than
+either tiling, needs three phases rather than fifteen, and requires no majority
+vote with ties dropped, which removes the prevalence shift that rule introduces.
+The thinning lattice depends on the peptide panel and not on the outcome, so it
+does not repeat the defect for which the maximal-run definition was rejected.
+On the T cell class II family it gives 25 to 26 observations with 5 positives at
+every phase.
+
+Found by the review team of 27 December 2026. The label-spacing measurement came
+from the virology pass and the unit comparison was computed here.
+
+Impact: the analysis unit should change, which moves every tile quantity in the
+manuscript. No previously reported value is wrong for the unit it describes.
