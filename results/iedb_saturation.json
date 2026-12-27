@@ -1,0 +1,58 @@
+{
+ "consensus_lengths": {
+  "F": 550,
+  "H": 617
+ },
+ "generated": "2026-12-27",
+ "note": "saturation of the curated IEDB linear epitope record over the project consensus; a validation substrate measurement for the final report, not a manuscript two result",
+ "proteins": {
+  "F": {
+   "all_curated_linear_epitopes": {
+    "epitopes_mapped": 218,
+    "residue_fraction": 0.9691,
+    "residues_covered": 533,
+    "window_15_covered": 491,
+    "window_15_saturation": 0.916,
+    "window_15_total": 536,
+    "window_9_covered": 509,
+    "window_9_saturation": 0.9391,
+    "window_9_total": 542
+   },
+   "b_cell_assay_subset": {
+    "epitopes_mapped": 107,
+    "residue_fraction": 0.9636,
+    "residues_covered": 530,
+    "window_15_covered": 488,
+    "window_15_saturation": 0.9104,
+    "window_15_total": 536,
+    "window_9_covered": 506,
+    "window_9_saturation": 0.9336,
+    "window_9_total": 542
+   }
+  },
+  "H": {
+   "all_curated_linear_epitopes": {
+    "epitopes_mapped": 165,
+    "residue_fraction": 0.893,
+    "residues_covered": 551,
+    "window_15_covered": 432,
+    "window_15_saturation": 0.7164,
+    "window_15_total": 603,
+    "window_9_covered": 480,
+    "window_9_saturation": 0.7882,
+    "window_9_total": 609
+   },
+   "b_cell_assay_subset": {
+    "epitopes_mapped": 94,
+    "residue_fraction": 0.8606,
+    "residues_covered": 531,
+    "window_15_covered": 412,
+    "window_15_saturation": 0.6833,
+    "window_15_total": 603,
+    "window_9_covered": 460,
+    "window_9_saturation": 0.7553,
+    "window_9_total": 609
+   }
+  }
+ }
+}

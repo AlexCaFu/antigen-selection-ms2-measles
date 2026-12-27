@@ -1018,3 +1018,42 @@ Impact: no reported value changes and no claim changes. The abstract is 221
 words against a stated limit of about 200, which is close enough to the stated
 tolerance to submit and is noted here so that it can be trimmed further if an
 editor asks.
+
+## D29. The IEDB saturation figures were wrong, and are now recomputed
+
+A leakage audit of 25 December 2026 reported that every nine-mer and fifteen-mer
+of measles haemagglutinin and fusion protein lies inside at least one curated
+linear epitope, a saturation of 1.000, with B cell assay saturation of 0.954 for
+haemagglutinin and 0.976 for fusion protein. That audit ran on a fourteen antigen
+subset against UniProt reference records that differ from this project's
+register, in particular AAF85673.1 for haemagglutinin, and its figures were
+flagged at the time as requiring recomputation before being quoted.
+
+Recomputed against the project consensus and the project's own retrieved record,
+over all curated linear epitopes that map by exact substring identity:
+
+| protein | epitopes mapped | residues | 9-mer | 15-mer |
+|---|---|---|---|---|
+| H all curated | 165 | 0.8930 | 0.7882 | 0.7164 |
+| H B cell subset | 94 | 0.8606 | 0.7553 | 0.6833 |
+| F all curated | 218 | 0.9691 | 0.9391 | 0.9160 |
+| F B cell subset | 107 | 0.9636 | 0.9336 | 0.9104 |
+
+No value is 1.000 and haemagglutinin is far from it. The structural point stands
+in weakened form: 0.9160 of fifteen-mer windows on fusion protein and 0.7164 on
+haemagglutinin lie inside a curated epitope, so a selector choosing windows
+without regard to any score would be scored as agreeing with the curated record
+at those rates, and an overlap-based precision figure is largely determined by
+the coverage of the record rather than by the procedure under test. It is not,
+as the earlier figures implied, determined entirely.
+
+This is the fifth occasion in this project on which an external record was
+assumed to match its expected form and produced a wrong value. The recomputation
+was prompted by the project's own standing instruction not to quote the earlier
+figures.
+
+Impact: no manuscript value changes, because these figures appear in no
+manuscript. The project note that carried the 1.000 figures has been corrected,
+and the final report should quote the recomputed values.
+
+Deposited: results/iedb_saturation.json, computed by iedb_saturation.py.
