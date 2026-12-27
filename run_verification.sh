@@ -85,6 +85,9 @@ echo
 echo "== python claim and design audit quantities, gates 1, 3 and 10"
 python3 iedb_epitopes/claim_design_audit.py
 echo
+echo "== python which step of the label rebuild moves the estimate"
+python3 iedb_epitopes/label_construction_decomposition.py
+echo
 echo "== python manuscript figures"
 python3 figures/src/make_figures.py
 echo

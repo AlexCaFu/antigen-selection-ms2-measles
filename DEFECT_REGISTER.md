@@ -940,3 +940,81 @@ construction overlap, the cross-construction label agreement, the per-family
 source reference counts and the leave-one-tile-out range for every
 configuration, computed by iedb_epitopes/claim_design_audit.py, which
 run_verification.sh now runs.
+
+## D27. The contrast behind the title moves three things at once
+
+The title states that external validity estimates depend on assay-family
+pooling. The design contrasts the superseded label set, which required no MHC
+class and restricted to no assay family and was built from the structure-level
+epitope table, against the family sets, which require a recorded class, admit
+one family, and are built from the per-assay tables. Three things change
+together, so the contrast cannot attribute the effect to any one of them.
+
+Separated on fusion protein, with the same unanimity rule throughout:
+
+| construction | pos | neg | mixed | min percentile rank |
+|---|---|---|---|---|
+| A structure level, no class, no family | 64 | 48 | 87 | 0.7656 |
+| B structure level, mhc_classes contains II | 8 | 11 | 85 | 0.7557 |
+| C per assay, no class, three families pooled | 64 | 48 | 87 | 0.7656 |
+| D per assay, class II required, three families pooled | 12 | 12 | 85 | 0.6910 |
+| E per assay, class II required, one family | 27 | 74 | 0 | 0.6144 |
+
+A and C are the same label set: 199 windows, the same window set, and not one
+window carries a different label. The change of source table therefore accounts
+for nothing. Requiring a recorded MHC class while still pooling all three
+families, C to D, takes the unambiguous labels from 112 to 24 and the area from
+0.7656 to 0.6910. Restricting from three pooled families to one, D to E, takes
+it from 0.6910 to 0.6144 on a larger label set.
+
+The operative choice is therefore the requirement that an MHC class be recorded
+at least as much as the pooling of assay families, and the title names only the
+second. A reader who pooled families while requiring the class would not
+reproduce the reported detection.
+
+A second consequence concerns D20. The array fields of epitope_search are
+deduplicated sets and cannot attribute an outcome to a family or a class, which
+remains true, but that defect did not affect the label set: the per-assay
+rebuild reproduces the earlier labels exactly once the class requirement is
+dropped. Section 2.8 presents two defects as both corrected by the rebuild,
+which overstates what the second one changed.
+
+Found by the claim and design audit of 26 December 2026 on version 4, gate 1,
+re-run after the gate 1, 3 and 10 repairs of the same day. The earlier run
+established that pooling changes label membership rather than label value; this
+run establishes which step of the rebuild does it.
+
+Impact: the title's attribution is not supported and the title must change.
+Section 2.8 gains the decomposition and the statement that the source table
+accounts for nothing. No reported value changes.
+
+Consequent: results/label_construction_decomposition.json deposits all five
+constructions with their areas and the A against C identity check, computed by
+iedb_epitopes/label_construction_decomposition.py.
+
+## D28. The abstract exceeded the journal's limit
+
+Successive repairs added material to the abstract without anyone recounting it.
+At the point the claim and design audit was re-run it stood at 534 words. The
+journal's instructions for authors state that the abstract should be about 200
+words maximum and that three to ten keywords are required, read from the
+publisher's instructions page. A submission at 534 words would not pass the
+technical check, and the overlength was a consequence of the repairs rather than
+of the original draft.
+
+Rewritten to 221 words, retaining the resolution result, the aggregation and
+threshold result, the three-step decomposition of the label build, the
+provenance concentration, the statement that haemagglutinin cannot be tested,
+and the scope limitation verbatim. Removed from the abstract: the tile medians
+quoted as point values, which gate 10 of the audit had in any case asked to be
+kept out, the window overlap counts, and the leave-one-tile-out qualifier, all
+of which remain in the Results. Keywords stand at eight, within the stated
+range.
+
+Found by the claim and design audit of 26 December 2026 on version 4, while
+checking the abstract against the design.
+
+Impact: no reported value changes and no claim changes. The abstract is 221
+words against a stated limit of about 200, which is close enough to the stated
+tolerance to submit and is noted here so that it can be trimmed further if an
+editor asks.

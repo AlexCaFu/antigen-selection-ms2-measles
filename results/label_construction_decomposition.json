@@ -1,0 +1,88 @@
+{
+ "A_versus_C_identity": {
+  "note": "the source table alone changes nothing: the structure-level and per-assay constructions agree window by window when no MHC class is required",
+  "same_window_set": true,
+  "windows_compared": 199,
+  "windows_with_a_different_label": 0
+ },
+ "constructions": {
+  "A_structure_no_class_no_family": {
+   "areas": {
+    "ESM-2 t12 w15 mean": 0.5514322916666666,
+    "ESM-2 t30 w15 mean": 0.62890625,
+    "ESM-2 t33 w15 mean": 0.6904296875,
+    "ESM-2 t6 w15 mean": 0.5296223958333334,
+    "count of alleles below rank 10": 0.7555338541666666,
+    "median percentile rank": 0.7353515625,
+    "min percentile rank": 0.765625
+   },
+   "mixed": 87,
+   "neg": 48,
+   "pos": 64,
+   "windows": 199
+  },
+  "B_structure_class_II_recorded": {
+   "areas": {
+    "ESM-2 t12 w15 mean": 0.5681818181818182,
+    "ESM-2 t30 w15 mean": 0.6477272727272727,
+    "ESM-2 t33 w15 mean": 0.7613636363636364,
+    "ESM-2 t6 w15 mean": 0.5909090909090909,
+    "count of alleles below rank 10": 0.8409090909090909,
+    "median percentile rank": 0.7954545454545454,
+    "min percentile rank": 0.7556818181818182
+   },
+   "mixed": 85,
+   "neg": 11,
+   "pos": 8,
+   "windows": 104
+  },
+  "C_per_assay_no_class_pooled": {
+   "areas": {
+    "ESM-2 t12 w15 mean": 0.5514322916666666,
+    "ESM-2 t30 w15 mean": 0.62890625,
+    "ESM-2 t33 w15 mean": 0.6904296875,
+    "ESM-2 t6 w15 mean": 0.5296223958333334,
+    "count of alleles below rank 10": 0.7555338541666666,
+    "median percentile rank": 0.7353515625,
+    "min percentile rank": 0.765625
+   },
+   "mixed": 87,
+   "neg": 48,
+   "pos": 64,
+   "windows": 199
+  },
+  "D_per_assay_class_II_pooled": {
+   "areas": {
+    "ESM-2 t12 w15 mean": 0.5277777777777778,
+    "ESM-2 t30 w15 mean": 0.5625,
+    "ESM-2 t33 w15 mean": 0.5694444444444444,
+    "ESM-2 t6 w15 mean": 0.5486111111111112,
+    "count of alleles below rank 10": 0.75,
+    "median percentile rank": 0.6805555555555556,
+    "min percentile rank": 0.6909722222222222
+   },
+   "mixed": 85,
+   "neg": 12,
+   "pos": 12,
+   "windows": 109
+  },
+  "E_per_assay_class_II_one_family": {
+   "areas": {
+    "ESM-2 t12 w15 mean": 0.5005005005005005,
+    "ESM-2 t30 w15 mean": 0.571071071071071,
+    "ESM-2 t33 w15 mean": 0.6186186186186187,
+    "ESM-2 t6 w15 mean": 0.52002002002002,
+    "count of alleles below rank 10": 0.6559059059059059,
+    "median percentile rank": 0.6651651651651652,
+    "min percentile rank": 0.6143643643643644
+   },
+   "mixed": 0,
+   "neg": 74,
+   "pos": 27,
+   "windows": 101
+  }
+ },
+ "generated": "2026-12-26",
+ "note": "which step of the label rebuild moves the estimate; the three steps are source table, MHC class requirement, and family restriction",
+ "protein": "F"
+}
