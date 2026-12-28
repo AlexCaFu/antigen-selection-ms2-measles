@@ -1,0 +1,104 @@
+{
+ "allele_and_source_overlap": {
+  "distinct_pairs": 4,
+  "note": "rows are counted before the consensus-mapping step of gate 3, so the total runs above the 106 of section 3.5; the question here is only whether the two concentrations coincide",
+  "rows_examined": 115,
+  "top_reference_molecule_pairs": [
+   {
+    "molecule": "HLA-DRB1*01:01",
+    "reference": "8671631",
+    "rows": 108
+   },
+   {
+    "molecule": "HLA-DR1",
+    "reference": "9317122",
+    "rows": 4
+   },
+   {
+    "molecule": "HLA-DR1",
+    "reference": "10222063",
+    "rows": 2
+   },
+   {
+    "molecule": "HLA-DRB1*11:01",
+    "reference": "9822281",
+    "rows": 1
+   }
+  ]
+ },
+ "assay_name_cardinality": {
+  "field_is_effectively_scalar": true,
+  "governing_artefact": [
+   "iedb_epitopes/assays_tcell.json",
+   "iedb_epitopes/assays_bcell.json",
+   "iedb_epitopes/assays_mhc.json"
+  ],
+  "max_assay_names_on_one_row": 1,
+  "read_by": "build_labels_stratified.py lines 14 to 16",
+  "rows_examined": 3598,
+  "rows_with_more_than_one_assay_name": 0,
+  "tables": {
+   "bcell": {
+    "distribution": {
+     "1": 1256
+    },
+    "max_assay_names_on_one_row": 1,
+    "rows": 1256,
+    "rows_with_more_than_one_assay_name": 0
+   },
+   "mhc": {
+    "distribution": {
+     "1": 263
+    },
+    "max_assay_names_on_one_row": 1,
+    "rows": 263,
+    "rows_with_more_than_one_assay_name": 0
+   },
+   "tcell": {
+    "distribution": {
+     "1": 2079
+    },
+    "max_assay_names_on_one_row": 1,
+    "rows": 2079,
+    "rows_with_more_than_one_assay_name": 0
+   }
+  }
+ },
+ "reported_rank_precision": {
+  "class_I": {
+   "column": "percentile_rank",
+   "directory": "cache",
+   "max_decimal_places": 2,
+   "share_with_no_decimal": 0.7622,
+   "values_by_decimal_places": {
+    "0": 402695,
+    "1": 111289,
+    "2": 14325
+   },
+   "values_read": 528309
+  },
+  "class_II": {
+   "column": "rank",
+   "directory": "cache2",
+   "max_decimal_places": 2,
+   "share_with_no_decimal": 0.0,
+   "values_by_decimal_places": {
+    "1": 517780,
+    "2": 5021
+   },
+   "values_read": 522801
+  },
+  "note": "the reported rank is rounded to at most two decimal places, and that rounding, not the percentile transform itself, is what creates the ties"
+ },
+ "softmax_support": {
+  "field_used_by_every_analysis": "per_residue_full33",
+  "note": "the score is read from a log softmax over the model's full 33 token vocabulary, not over the 20 amino acids alone",
+  "per_residue_fields_deposited": [
+   "per_residue_full33",
+   "per_residue_std20"
+  ],
+  "record": "esm2_t12_35M_UR50D|F",
+  "support_of_unused_variant": 20,
+  "support_used": 33
+ }
+}

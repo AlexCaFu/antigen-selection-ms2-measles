@@ -1,0 +1,68 @@
+{
+ "all_bitwise_identical": true,
+ "environment": {
+  "attn_implementation": "eager",
+  "batch": "one sequence, no padding",
+  "device": "cpu",
+  "dtype": "float32",
+  "platform": "x86_64",
+  "python": "3.13.18",
+  "threads": 1,
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1"
+ },
+ "generated": "2026-12-28",
+ "max_absolute_difference": 0.0,
+ "note": "section 2.4 previously stated that these settings were intended to make the vectors reproduce exactly and that no repeat run was deposited. The repeat is deposited here: all eight checkpoint and protein combinations reproduce bitwise.",
+ "records": {
+  "esm2_t12_35M_UR50D|F": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 550,
+   "n_deposited": 550
+  },
+  "esm2_t12_35M_UR50D|H": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 617,
+   "n_deposited": 617
+  },
+  "esm2_t30_150M_UR50D|F": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 550,
+   "n_deposited": 550
+  },
+  "esm2_t30_150M_UR50D|H": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 617,
+   "n_deposited": 617
+  },
+  "esm2_t33_650M_UR50D|F": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 550,
+   "n_deposited": 550
+  },
+  "esm2_t33_650M_UR50D|H": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 617,
+   "n_deposited": 617
+  },
+  "esm2_t6_8M_UR50D|F": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 550,
+   "n_deposited": 550
+  },
+  "esm2_t6_8M_UR50D|H": {
+   "bitwise": true,
+   "maxdiff": 0.0,
+   "n": 617,
+   "n_deposited": 617
+  }
+ },
+ "what": "independent re-run of the per-residue ESM-2 scoring under the settings of section 2.4, compared against the deposited per_residue_full33 vectors"
+}

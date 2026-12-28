@@ -48,7 +48,7 @@ for repo, rev in REV.items():
             logits = mod(**enc).logits[0]
         lp = torch.log_softmax(logits, dim=-1)
         ids = enc["input_ids"][0]
-        # wild-type marginal: log probability of the observed residue at each
+        # mean log probability of the observed residue at each
         # position, excluding the special tokens at either end
         vals = [float(lp[i, ids[i]]) for i in range(1, len(ids) - 1)]
         assert len(vals) == len(seq), "length mismatch %d against %d" % (len(vals), len(seq))

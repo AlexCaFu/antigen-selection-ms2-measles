@@ -32,9 +32,17 @@ def auc(P, N):
 out = {"generated": "2026-12-27", "permutations": PERM, "reps_per_power_point": REPS, "seed": SEED}
 
 # ---- Analysis A, on the real scores and their real tie structure ----
-csv_path = R("..", "audits", "2026-12-27", "classII_binding_labels_and_scores.csv")
+# D60. This input was read from an audit folder outside the repository root, and
+# the branch below was guarded by a bare existence test while the write at the
+# end of the file is unconditional. On a fresh clone the input was absent, the
+# branch was skipped without a message, and a weaker result overwrote the
+# deposited one. The input is now carried inside the deposit and its absence is
+# an error rather than a silent skip.
+csv_path = os.path.join(HERE, "inputs", "classII_binding_labels_and_scores.csv")
+if not os.path.exists(csv_path):
+    raise SystemExit("missing required input: %s" % csv_path)
 A = {}
-if os.path.exists(csv_path):
+if True:
     rows = list(csv.DictReader(io.open(csv_path, encoding="utf8")))
     cfg = [c for c in rows[0] if c not in ("start", "residue_class", "label")]
     cls = sorted({int(r["residue_class"]) for r in rows})

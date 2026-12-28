@@ -1,0 +1,282 @@
+{
+ "families": {
+  "bcell_linear": {
+   "class_sizes": [
+    [
+     23,
+     8
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "holm_worst_case": {
+    "converged_max": 0.7713,
+    "converged_mean": 0.7688,
+    "converged_min": 0.7675,
+    "critical_value_mean": 0.22011,
+    "critical_value_range": [
+     0.21875,
+     0.22283
+    ],
+    "deposited": 0.77,
+    "deposited_minus_converged": 0.0012,
+    "half_width_across_seeds": 0.0019
+   },
+   "uncorrected": {
+    "converged_max": 0.7158,
+    "converged_mean": 0.7152,
+    "converged_min": 0.7149,
+    "critical_value_mean": 0.16018,
+    "critical_value_range": [
+     0.15761,
+     0.16146
+    ],
+    "deposited": 0.717,
+    "deposited_minus_converged": 0.0018,
+    "half_width_across_seeds": 0.0005
+   }
+  },
+  "bcell_linear (H)": {
+   "class_sizes": [
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     13
+    ]
+   ],
+   "holm_worst_case": {
+    "converged_max": 0.8957,
+    "converged_mean": 0.8954,
+    "converged_min": 0.8948,
+    "critical_value_mean": 0.36667,
+    "critical_value_range": [
+     0.36667,
+     0.36667
+    ],
+    "deposited": 0.905,
+    "deposited_minus_converged": 0.0096,
+    "half_width_across_seeds": 0.0005
+   },
+   "uncorrected": {
+    "converged_max": 0.8259,
+    "converged_mean": 0.8252,
+    "converged_min": 0.8249,
+    "critical_value_mean": 0.26667,
+    "critical_value_range": [
+     0.26667,
+     0.26667
+    ],
+    "deposited": 0.83,
+    "deposited_minus_converged": 0.0048,
+    "half_width_across_seeds": 0.0005
+   }
+  },
+  "mhc_classII_binding": {
+   "class_sizes": [
+    [
+     13,
+     19
+    ],
+    [
+     7,
+     26
+    ],
+    [
+     5,
+     27
+    ]
+   ],
+   "holm_worst_case": {
+    "converged_max": 0.778,
+    "converged_mean": 0.7777,
+    "converged_min": 0.7771,
+    "critical_value_mean": 0.22874,
+    "critical_value_range": [
+     0.22874,
+     0.22874
+    ],
+    "deposited": 0.783,
+    "deposited_minus_converged": 0.0053,
+    "half_width_across_seeds": 0.0005
+   },
+   "power_at_observed": {
+    "holm_mean": 0.468,
+    "holm_range": [
+     0.4642,
+     0.4742
+    ],
+    "observed_median_area": 0.7148,
+    "uncorrected_mean": 0.7799,
+    "uncorrected_range": [
+     0.7744,
+     0.7834
+    ]
+   },
+   "uncorrected": {
+    "converged_max": 0.7216,
+    "converged_mean": 0.7196,
+    "converged_min": 0.7187,
+    "critical_value_mean": 0.16426,
+    "critical_value_range": [
+     0.16397,
+     0.16484
+    ],
+    "deposited": 0.726,
+    "deposited_minus_converged": 0.0064,
+    "half_width_across_seeds": 0.0014
+   }
+  },
+  "tcell_classII": {
+   "class_sizes": [
+    [
+     18,
+     13
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     14,
+     17
+    ]
+   ],
+   "holm_worst_case": {
+    "converged_max": 0.7407,
+    "converged_mean": 0.7397,
+    "converged_min": 0.7388,
+    "critical_value_mean": 0.19295,
+    "critical_value_range": [
+     0.19231,
+     0.19328
+    ],
+    "deposited": 0.74,
+    "deposited_minus_converged": 0.0003,
+    "half_width_across_seeds": 0.001
+   },
+   "uncorrected": {
+    "converged_max": 0.69,
+    "converged_mean": 0.69,
+    "converged_min": 0.69,
+    "critical_value_mean": 0.1391,
+    "critical_value_range": [
+     0.1391,
+     0.1391
+    ],
+    "deposited": 0.691,
+    "deposited_minus_converged": 0.001,
+    "half_width_across_seeds": 0.0
+   }
+  }
+ },
+ "gate": {
+  "bcell_linear": {
+   "class_sizes": [
+    [
+     23,
+     8
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "crit_05_deposited": 0.1615,
+   "crit_05_over_8_deposited": 0.2188,
+   "crit_05_over_8_recomputed": 0.2188,
+   "crit_05_recomputed": 0.1615,
+   "reproduced": true
+  },
+  "bcell_linear (H)": {
+   "class_sizes": [
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     13
+    ]
+   ],
+   "crit_05_deposited": 0.2667,
+   "crit_05_over_8_deposited": 0.3718,
+   "crit_05_over_8_recomputed": 0.3718,
+   "crit_05_recomputed": 0.2667,
+   "reproduced": true
+  },
+  "mhc_classII_binding": {
+   "class_sizes": [
+    [
+     13,
+     19
+    ],
+    [
+     7,
+     26
+    ],
+    [
+     5,
+     27
+    ]
+   ],
+   "crit_05_deposited": 0.1648,
+   "crit_05_over_8_deposited": 0.2308,
+   "crit_05_over_8_recomputed": 0.2308,
+   "crit_05_recomputed": 0.1648,
+   "reproduced": true
+  },
+  "tcell_classII": {
+   "class_sizes": [
+    [
+     18,
+     13
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     14,
+     17
+    ]
+   ],
+   "crit_05_deposited": 0.1387,
+   "crit_05_over_8_deposited": 0.1933,
+   "crit_05_over_8_recomputed": 0.1933,
+   "crit_05_recomputed": 0.1387,
+   "reproduced": true
+  }
+ },
+ "settings": {
+  "bisection_tolerance": 0.001,
+  "perm_converged": 200000,
+  "perm_deposited": 20000,
+  "reps_per_power_point_converged": 60000,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ }
+}

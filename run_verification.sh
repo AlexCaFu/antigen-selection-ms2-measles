@@ -27,6 +27,11 @@ GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
              "results/region_level.json",
              "results/holm_external_validity.json",
              "results/detectable_effect.json",
+             "results/detectable_convergence.json",
+             "results/prose_support_counts.json",
+             "results/pooled_provenance.json",
+             "results/interfamily_overlap.json",
+             "results/determinism_independent.json",
              "results/sampling_comparison.json",
              "results/sampling_uncertainty.json",
              "results/model_size_axis.json"}
@@ -56,6 +61,10 @@ echo "== python multiplicity, Holm within each protein family"
 python3 iedb_epitopes/holm_family.py
 echo
 echo "== python detectable effect, from the permutation null"
+# Superseded by iedb_epitopes/detectable_convergence.py below, which locates the
+# same boundary by bisection at a far larger draw count. No value from this file
+# is cited in the manuscript. It is still produced so the deposit keeps the
+# record of what the earlier estimate was (D62).
 python3 iedb_epitopes/detectable_effect.py
 echo
 echo "== python label summary"
@@ -104,6 +113,27 @@ python3 iedb_epitopes/central_claim_controls.py
 python3 iedb_epitopes/design_sensitivity.py
 # separates label construction from sample size in the detection gap (D46)
 REPS=500 python3 iedb_epitopes/construction_vs_power.py
+# D62. The detectable areas above come from a critical value at 20,000 draws and
+# an 80 percent crossing interpolated on a grid 0.05 wide, which sits above the
+# true crossing because the power curve is concave there. This recomputes the
+# boundary by bisection at 200,000 null draws and 60,000 replicates per point,
+# across three seeds, after first reproducing the deposited critical values with
+# a standard library reimplementation as a gate. One family per invocation,
+# accumulated into one file. These are the values section 5 reports.
+rm -f results/detectable_convergence.json
+for fam in mhc_classII_binding tcell_classII bcell_linear "bcell_linear (H)"; do
+  python3 iedb_epitopes/detectable_convergence.py "$fam"
+done
+# D59. The counts behind two Methods sentences: the cardinality of the assay
+# name field, the rounding of the reported percentile rank, and the width of the
+# distribution the per-residue ESM-2 score is read from.
+python3 iedb_epitopes/prose_support_counts.py
+# D71. Source provenance of the pooled arm, which gate 3 never recorded, and the assay
+# composition of the labels the class requirement removes.
+python3 iedb_epitopes/pooled_provenance.py
+# Overlap between the three family label sets, which the decomposition did not measure:
+# it is what makes the separation rule of section 2.8 a measured fact.
+python3 iedb_epitopes/interfamily_overlap.py
 
 echo "== derived deposits: per-locus medians and the low-draw Monte Carlo range"
 python3 locus_summary.py

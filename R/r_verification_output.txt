@@ -1,3 +1,4 @@
+== R version 4.5.3 (2026-03-11) on aarch64-unknown-linux-gnu
 == class I  netmhcpan_el-4.1  w9
    H n_win=609 n_all=27  distinct_pct=0.2397  distinct_raw=0.6305  aggJ=0.2432  thrJ=0.5217
    F n_win=542 n_all=27  distinct_pct=0.2675  distinct_raw=0.6734  aggJ=0.2632  thrJ=0.4897
@@ -10,7 +11,7 @@
 == input sampling axis (class II, min aggregation, k=20)
    H distinct sequences=6  median pairwise J=0.7500  min=0.6800  max=1.0000
    F distinct sequences=7  median pairwise J=1.0000  min=1.0000  max=1.0000
-== ESM-2 wild-type marginal, window 9 mean
+== ESM-2 mean log probability of the observed residue, window 9 mean
    H distinct window-score fraction=1.0000 (all four)  model-size median J=0.4815  min=0.3333  max=0.5385
    F distinct window-score fraction=1.0000 (all four)  model-size median J=0.1943  min=0.0811  max=0.5385
 

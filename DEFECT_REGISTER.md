@@ -1947,3 +1947,426 @@ tied ESM-2 8M configuration. The sentence was right and unverifiable; it is now 
 checkable.
 
 Changed no reported value. Deposits the quantity on which the headline verdict depends.
+
+## D59 Four statements that the code contradicts
+
+A specialist reading of the predictor and language-model Methods against the scripts
+found four descriptions that the code does not implement, none of which moved a number.
+
+Section 2.7 described each per-assay row as carrying a scalar assay name. The field is
+assay_names and it is a list in every cached row: of 1,535 rows, 364 carry more than one
+name and one carries ten. The code stringifies the list and tests for a substring, which
+is why multiple names never broke it, and why the misdescription survived.
+
+Section 2.7 described the MHC class II binding family as built from rows with class II
+recorded and a binding assay, excluding ligand presentation. The code applies no positive
+requirement that the assay be a binding assay. It takes every class II MHC ligand row
+whose assay names do not contain presentation, which is an exclusion and a weaker rule
+than the prose.
+
+Section 2.2 described the log softmax as taken over the amino acid vocabulary. The field
+every analysis reads is per_residue_full33, computed over the model's full 33 token
+vocabulary. A 20 residue variant, per_residue_std20, is deposited beside it and is used
+by nothing.
+
+Sections 3.1 and the Figure 1 caption attributed the percentile degeneracy to the
+percentile transformation. A monotone transform of a continuous score introduces no ties.
+The service rounds the rank it reports: across 528,309 class I values it returns at most
+two decimal places and 76.22 percent carry none, and across 522,801 class II values it
+returns one or two. The rounding is the mechanism, and the figure and the text named the
+wrong one.
+
+All four counts are now deposited in results/prose_support_counts.json and the four
+passages are rewritten. Changed no reported value.
+
+## D60 A deposited script read an input from outside the deposit and skipped it in silence
+
+design_sensitivity.py read its tie-floor input from ../audits/2026-12-27/ , one level
+above the repository root. git ls-files confirms the file was never tracked, so no
+cloner received it. The read was guarded by a bare existence test while the write at the
+end of the file is unconditional: on a fresh clone the branch was skipped with no message
+and a weaker result overwrote the deposited one, with nothing in the output to say that
+analysis A had not run.
+
+The input is now carried at iedb_epitopes/inputs/ and a missing input raises instead of
+skipping. Rerunning gives results/design_sensitivity.json byte for byte, so the local run
+had been reading the same bytes all along and no deposited value changes. What changes is
+that the deposit now reproduces away from this machine.
+
+## D61 The deposit named the quantity by the two names the manuscript corrects
+
+Section 2.3 is given over to establishing that the ESM-2 score is neither a wild-type
+marginal nor a pseudo-log-likelihood. Four places in the deposit called it both: two
+comments in R/verify_all.R, one in esm_arm/score_haplotypes.py, one in
+iedb_epitopes/external_validity.py, and the free-text note field of
+esm_arm/esm_haplotype_scores.json. A reader checking the prose against the code would
+have found the code contradicting it.
+
+All five renamed to the mean log probability of the observed residue. The numeric digest
+of the scores object in the data file is unchanged, so only the annotation moved.
+
+## D62 The detectable area was interpolated on a coarse grid and carried no interval
+
+Section 5 reported eight detectable-area values and one power value. Each came from a
+critical value estimated at 20,000 permutation draws, a power curve evaluated at eight
+points spaced 0.05 apart, and a linear interpolation between the two points bracketing 80
+percent power. The power curve is concave where it crosses 0.8, so interpolation on a
+grid that coarse returns a crossing above the true one. None of the nine values carried
+an interval, in a manuscript whose own standard is that a result which moves with the
+seed is not a result.
+
+iedb_epitopes/detectable_convergence.py now locates the crossing by bisection at 200,000
+null draws and 60,000 replicates per point, across three seeds. It first reproduces the
+deposited critical values with a standard library reimplementation and refuses to deposit
+anything if that gate fails; the gate passed on all four families, reproducing
+0.1615/0.2188, 0.2667/0.3718, 0.1648/0.2308 and 0.1387/0.1933 exactly.
+
+Every one of the nine values was high. The MHC class II binding family moves from 0.726
+and 0.783 to 0.720 and 0.778, the T cell family from 0.691 and 0.740 to 0.690 and 0.740,
+the fusion protein antibody family from 0.717 and 0.770 to 0.715 and 0.769, and the
+hemagglutinin antibody family from 0.830 and 0.905 to 0.825 and 0.895. The power to
+detect an effect of the observed size moves from 0.446 to 0.468, interval 0.464 to 0.474.
+The widest spread across seeds is 0.003, so the values are now reported to three decimals
+and the fourth is not claimed.
+
+Nine reported values changed. The conclusions they support are unchanged: the largest
+observed median of 0.7148 still sits below the 0.778 the design would need, and the power
+at the observed effect is still under one half.
+
+## D63 Two concentration limitations that are one, and two families that are not independent
+
+Section 3.5 reported that 99 of the 106 binding rows were measured on HLA-DRB1*01:01.
+Section 5 reported that 99 come from one reference. These are the same 99 rows.
+Cross-tabulating reference against molecule on that family gives four combinations in
+total: reference 8671631 with HLA-DRB1*01:01, two references with the HLA-DR1 serotype,
+and one with HLA-DRB1*11:01. Molecule and source are completely confounded, so the
+matched single-molecule comparison is equally a comparison against one laboratory's
+panel, and the gap between it and the aggregated rules cannot be attributed to the
+molecule rather than to the source.
+
+Worse, section 5 stated that one reference supplies 99 of the 101 antibody rows and 107
+of the 118 T cell rows, which reads as one reference behind both. The deposited gate 3
+shows otherwise: the antibody family is dominated by reference 1383402 at 0.9802, while
+the binding and T cell families are both dominated by reference 8671631, at 0.934 and
+0.9068. The two that share a source are not independent evidence, so the three families
+are not three independent opportunities to detect agreement, and the earlier sentence
+both misattributed the antibody source and hid the one that matters.
+
+Both passages rewritten; the cross-tabulation deposited in
+results/prose_support_counts.json. Changed no computed value.
+
+## D64 An experiment reported in the Abstract and Conclusions with no Methods
+
+The size-matched subsampling that separates construction from sample size appeared in the
+Abstract and in the Conclusions, with its 500 replicates and its 69.8 and 30.2 percent,
+and in no Methods section. A reader could not have reproduced it from the paper. Section
+2.9 now describes the draw, the retained negatives, the discordant-pair comparison, the
+held constants, the replicate count, the seed and the permutation count, and names the
+deposit.
+
+## D65 A panel-membership claim that is false for one of three molecules
+
+Section 3.5 stated that all three label molecules are in the panel. The class II panel is
+specified at four-digit resolution and the HLA-DR1 serotype is not in it: of the three,
+only HLA-DRB1*01:01 and HLA-DRB1*11:01 appear among the 27. The six rows measured against
+the serotype have no matching panel member. The sentence now says which two are present
+and why the third is not.
+
+## D66 Headings, titles and summaries that outran or contradicted their own sections
+
+A pre-submission editorial pass found eleven statements that the body does not support. A
+section heading said the apparent detection does not survive either correction, where the
+section reports six of eight surviving under one correction and the alternative family
+giving 0.0400. A figure title asserted that no configuration is distinguishable from
+chance, which is the null the design cannot assert. The Conclusions stated that the gap is
+not an artifact of positive count and retracted it two sentences later. Two passages said
+a single molecule generally outperforms an aggregate, where 14 of 27 exceed the weakest
+rule. The Conclusions compared a window-unit area of 0.7656 against a class-unit
+non-detection. The Abstract asserted that subsampling attributes the gap partly to
+construction, which the Conclusions decline to conclude, and quoted a resolution range of
+0.27 to 1.00 where 0.27 is the fusion protein value and hemagglutinin is 0.60. Table 1 was
+titled as every configuration and holds seven. One cross-reference pointed at the section
+containing it.
+
+All eleven rewritten to what the sections support. Section 5's hemagglutinin antibody
+sentence also said 48 positives sit across three evaluable classes; the deposit shows nine
+of them do, with the other 39 in classes holding no negative, and the sentence now says so.
+Section 2.11's tie-floor sentence attributed the attainable floor to the tie structure
+when the floor is set by the draw count, and no longer quotes a value for it. Section 2.9
+now states the exception under which a Holm family holds seven rather than eight.
+
+## D67 Superseded figure code beside the live code
+
+figures/src/ held fig1.py, fig2.py, fig34.py and fig5.py from an earlier figure set
+alongside make_figures.py, which draws all eight current panels. The old scripts read
+result fields that later repairs renamed. Moved to figures/src/superseded/ with a README,
+rather than deleted, because an earlier register entry cites fig5.py and fig34.py by name
+when recording what was checked against them.
+
+## Checked and found clean in the same pass
+
+Reference 19 was reported as misspelling Nielsen. PubMed indexes the fourth author of
+PLoS Comput Biol 2006;2(6):e65 as Nielson, Morten, which is the published byline. The
+reference is correct as written and was left alone.
+
+Section 3.4 was reported as quoting p values from a null that section 2.6 calls invalid.
+It quotes intervals obtained by resampling input sequences, which is what section 2.6
+prescribes, and its two orderings hold across the whole interval: 0.2232 against 0.2941 on
+fusion protein and 0.4669 against 0.2941 on hemagglutinin. No change.
+
+The two ESM-2 selection arms were checked for direction after one was found to use a
+function named seltop_high while decomposition.py defines a seltop that selects the
+lowest. Both ESM arms select the highest mean log probability, which is the most expected
+window under the model and matches the negated orientation of section 2.2. They agree.
+The direction was simply never stated, and section 2.4 now states it.
+
+## D61 addendum The deposited R output predates the rename
+
+R is not installed on the machine where D61 was repaired. R/verify_all.R now prints the
+corrected header, while R/r_verification_output.txt line 13 still reads "== ESM-2
+wild-type marginal, window 9 mean", because that file is evidence of the run that produced
+it and is not edited by hand. D51 records what happened the last time a deposited R output
+was overwritten by a machine that could not run R. compare_r_output.py splits the output
+on a different string, so the comparison is unaffected, and the discrepancy clears itself
+the next time the runner executes where R is available.
+
+## D68 HLA allele names rendered without their asterisks in the Word build
+
+Every HLA allele name in the manuscript is written in standard notation, HLA-DRB1*01:01.
+Pandoc reads the asterisks as emphasis markers, pairs them across the line and drops them,
+so the built Word file rendered HLA-DRB101:01, DRB115:01, DRB104:01, DRB104:05,
+DRB5*01:01 as DRB501:01 and DPA1*03:01/DPB1*04:02 as DPA103:01/DPB104:02. Which names
+survived depended on whether a line happened to carry an even number of asterisks, so some
+rendered correctly and some did not, in the same document. None of these is a valid allele
+name as rendered.
+
+The same mechanism removed both asterisks from the documented retrieval query, leaving
+parent_source_antigen_source_org_name=like.easles in the rendered Methods, which does not
+describe the query that was run and could not be pasted into the API.
+
+Found by reading the rendered PDF rather than the markdown, which is the only place the
+defect is visible: the source was correct throughout. Twenty three allele asterisks and the
+two in the query are now escaped. The reference list's own emphasis and its bold volume
+numbers use asterisks legitimately and were left untouched, which the rebuilt file confirms.
+
+Changed no reported value, and changed every allele name a reader would have checked.
+
+## D61 addendum, resolved
+
+R was installed and the arm re-executed, so the discrepancy described in the addendum is
+closed. See D69.
+
+## D69 The R arm had not been executed since the rename, and recorded no interpreter
+
+Two gaps closed together. R/r_verification_output.txt still carried the header renamed
+under D61, because the machine holding the deposit had no R; and the output recorded
+neither the R version nor the platform, so a reader could not tell which interpreter
+produced it or whether a rerun used the same one.
+
+R 4.5.3 was installed for the workspace and the arm re-executed. The run exits zero in
+about twenty seconds and the diff against the deposited output is exactly one line, the
+renamed header. All 156 numbers are identical.
+
+That identity is worth more than the header. The deposited output was produced on x86-64
+and this run is aarch64, under a different R release, so the base R arm now demonstrably
+reproduces every quantity across both CPU architecture and interpreter version. The
+earlier deposit established agreement between two implementations on one machine; this
+establishes that the R arm's arithmetic does not depend on the machine. compare_r_output.py
+is unchanged at 28 bounds, maximum deviation 0.0104 against a seed envelope of 0.0193, and
+compare_implementations.py at 74 comparisons with no disagreement.
+
+verify_all.R now prints the R version string and the platform as its first line, so every
+future output carries its own provenance. The output is 34 lines rather than 33.
+compare_r_output.py keys on a string and not on line numbers, so it is unaffected.
+
+The R installation lives in the workspace home and not in the deposit, which is correct:
+the deposit must not carry a machine-specific interpreter path. run_verification.sh needs
+Rscript on PATH to reach it and otherwise takes its existing branch, leaving the deposited
+output untouched, as D51 requires.
+
+Changed no reported value. Replaces an assertion about the R arm with a demonstration.
+
+## D70 D59's first finding was wrong, and the sentence it changed was correct
+
+This entry reverses part of D59. It is recorded in full because a register that
+records a correction without recording its reversal is a false record.
+
+What D59 claimed. That section 2.7 described each per-assay row as carrying a scalar
+assay name, that the field is a list, and that of 1,535 rows 364 carry more than one
+name and one carries ten. The manuscript sentence was rewritten accordingly and
+results/prose_support_counts.json was deposited in support of it.
+
+What is true. build_labels_stratified.py reads assays_tcell.json, assays_bcell.json and
+assays_mhc.json at its lines 14 to 16. Those three tables hold 2,079, 1,256 and 263 rows,
+3,598 in all, and every row carries exactly one assay name. The maximum on any row is
+one and the number carrying more than one is zero. The original sentence was correct.
+
+How the error was made. The check globbed iedb_epitopes/cache/, which holds the
+epitope_search structure records. Section 2.7 counts those as 1,535 structures, which is
+exactly the row count the check returned, and section 2.8 already states two sentences
+earlier that "the array fields of epitope_search are deduplicated sets of distinct values
+rather than parallel per-assay arrays". The check therefore measured the deduplication
+the manuscript already describes and attributed it to a different table. The code that
+opens the per-assay tables was never consulted. The deposited result carried the key
+cached_per_assay_files, whose own name encodes the mistake.
+
+Repair. The manuscript sentence is restored, with the one defensible refinement that the
+name is held in a one-element list rather than a bare string, so the code's string
+coercion is defensive rather than necessary. assay_name_cardinality in
+prose_support_counts.py now reads the three per-assay tables and records which script
+reads them and at which lines, so a reader can see the artefact consulted.
+
+Found while repairing this entry. reported_rank_precision read only the class I cache
+while the manuscript quotes a class II figure as well. The function now reads both, under
+the rank column each set of responses carries, and deposits 528,309 class I values at a
+maximum of two decimal places with 76.22 percent carrying none, and 522,801 class II
+values at a maximum of two. Both figures in section 3.1 now trace to the deposit; before
+this only the class I figure did.
+
+Changed a reported description back to what it had been, and gave two figures a deposited
+source they did not have. The other three findings of D59 stand and were verified against
+the correct sources: the class II binding family is defined by a substring exclusion with
+no positive binding requirement, read from build_labels_stratified.py itself; the softmax
+support is the full 33 token vocabulary, read from the deposited field names; and the
+percentile degeneracy comes from the rounding of the reported rank.
+
+## D71 The pooled arm's source provenance was never computed, and it changes what the contrast is
+
+Section 2.8 states that the source reference of every assay row contributing a label was
+recorded "so that dependence through shared provenance can be read from the deposit rather
+than assumed absent". gate_3_reference_provenance records that provenance for the three
+assay families and not for the pooled construction, which is the detecting arm of the
+central contrast. Pérez-Campos asked for the pooled composition under his point M8. It is
+computed here from classII_external_labels.json, which retains structure_ids per window,
+and measles_epitopes_raw.json, which maps structure_id to pubmed_ids.
+
+The two arms rest on different studies. The 112 unambiguously labeled fusion protein
+windows of the pooled set draw on 12 distinct references and are dominated by PMID
+42229425 at 88 windows, a share of 0.7857. PMID 8671631, which supplies 99 of 106 binding
+rows and 107 of 118 T cell rows, touches 15 of the 112 pooled windows, a share of 0.1339.
+PMID 7870057, third at 17 windows, is a BALB/c H-2d study, present because the pooled route
+carries no host field.
+
+PMID 42229425 is Tarke A, Macias M, Morales CF, et al. Comprehensive mapping of human CD4+
+T cell epitopes for Nipah and measles as prototype Paramyxoviruses. Cell Rep Med
+2026;7(6):102838, doi 10.1016/j.xcrm.2026.102838. It synthesised 970 overlapping 15-mers
+spanning all measles proteins, tested them in 21 HLA-typed donors covering 25 DRB1
+variants, and reports that it increased the number of measles epitopes in the IEDB more
+than fivefold against the content surveyed in October 2025. It is not cited anywhere in
+this manuscript.
+
+What the class requirement removes. Of the 112 pooled labeled windows, 88 carry IFN-gamma
+ELISPOT, 19 proliferation by 3H-thymidine, 17 purified MHC competition binding, 17 ELISA
+and 4 intracellular cytokine staining, and 93 of the 112 carry no recorded MHC class
+against 19 that do. The step described in section 2.8 as requiring a recorded MHC class,
+which takes the labels from 112 to 24, is in substance the removal of a 2026 T cell
+recognition dataset that does not annotate restriction.
+
+Consequence for the central claim. The detecting arm is dominated by IFN-gamma ELISPOT
+recognition across an HLA-diverse donor cohort; the non-detecting binding family is
+dominated by purified-MHC competition binding on a single molecule from one 1996 study.
+Panel-aggregated percentile ranks agree with the first and not with the second. The
+contrast the manuscript attributes to label construction is confounded with the source
+study, the assay modality, the target quantity and the donor HLA diversity, and the design
+separates none of them. The claim that label construction changed the verdict is not
+identified. What is identified is that admitting different assay rows changed it, and in
+this dataset those rows are a different and much larger study measuring a different
+quantity.
+
+No reported value changes. The interpretation of the paper's central result does.
+
+Also found: section 2.7 states no retrieval date. Given that one reference in the label set
+reports a fivefold increase in IEDB measles epitope content during 2026, the retrieval date
+is load-bearing and must be stated.
+
+## D72 Determinism demonstrated, and one reported identifier error rejected
+
+Determinism. Section 2.4 asserted determinism, then said the settings were intended to
+achieve it, then said no repeat run was deposited, then named the omission in section 4:
+three registers in three sentences for the cheapest check in the study. The repeat was run
+independently of the scoring code, re-scoring all four checkpoints on both proteins under
+the stated settings and comparing against the deposited per_residue_full33 vectors. All
+eight combinations reproduce bitwise, maximum absolute difference exactly zero, under torch
+2.16.0 and transformers 5.27.1 on CPU with one sequence per batch and no padding. Deposited
+in results/determinism_independent.json with its environment. Section 2.4 now states the
+demonstrated result and the admission has been removed from section 4.
+
+Rejected, with evidence. A specialist review reported that the single non-DR1 binding row
+is annotated HLA-DRB1*11:01 while its source, Demotz et al. Clin Exp Immunol
+1998;114(2):228-35, is titled for a DRB1*1103-restricted nucleoprotein determinant, and
+inferred either a misreading or an upstream curation error. Reading assays_mhc.json, the
+table build_labels_stratified.py opens at its line 16, that reference contributes three
+rows: HLA-DRB1*11:01 on nucleoprotein peptide PDTAADSELRRWIKY recorded negative,
+HLA-DRB1*11:03 on the same nucleoprotein peptide recorded positive, and HLA-DRB1*11:01 on
+fusion glycoprotein F0 peptide GDLLGILESRGIKAR recorded positive. The row that enters the
+binding family is the fusion protein row, and it is genuinely annotated *11:01. The
+manuscript is correct as written and was left unchanged. This also answers why a
+nucleoprotein paper supplies a fusion protein row: it assayed both antigens, and only the
+fusion row maps.
+
+Changed no reported value. Replaced an assertion with a demonstration and refuted a
+reported defect.
+
+## D73 Discussion ranked incomparable quantities, compared areas across sets of different size, and restated the Introduction
+
+Four defects in one pass, all introduced by earlier drafting rather than by code.
+
+First, section 4 opened the label-composition paragraph with "it is the largest". The three axes are not measured on one scale: haplotype sampling and allele aggregation are reported as Jaccard agreement between selected window sets, label composition as an area against external labels. No ordering between a set-agreement coefficient and an area is defined, so the superlative asserted a comparison that the design does not support. Replaced with the property that distinguishes the axis without ranking it, that it changes a verdict rather than a selection, and with an explicit statement that the three are not comparable in size.
+
+Second, the same paragraph described the class requirement and the family restriction as moving the area "by a similar amount". The two steps are computed on sets of 112, 24 and 101 windows. Deviations of 0.0746 and 0.0766 on sets differing fourfold in size are not a similar amount in any sense that bears on the claim. The phrase is removed; the chain is now reported with its window counts.
+
+Third, the mechanism was absent. The provenance computation deposited as D71 establishes it: the pooled arm is dominated by one systematic class II map, 88 of 112 windows, whose rows are IFN-gamma ELISPOT recognition across 21 HLA-typed donors and which records no MHC class, while the binding family is dominated by purified-MHC competition on a single molecule from one 1996 study. Source, assay modality, recorded class and construction rule move together, so the paragraph now names all four and states that the design separates none of them.
+
+Fourth, the Introduction's protein-language-model paragraph carried five claims with five citations that the Discussion restates with the same citations. The Introduction now cites the group and points to section 4, which is where the argument is made. Reference 9 was left cited only inside a hyphen range; it is now an explicit list, and the reference list re-verifies at 34 entries, contiguous, every entry cited and every citation listed.
+
+The Table 4 note reproduced section 2.9's permutation protocol clause for clause, 332 words against the 279 it now carries, and its last sentence had lost its subject during an earlier repair. The note now states what the columns mean, points to section 2.9 for the test, gives the evaluable-class tallies and the positive and negative counts of the evaluable subset, and the matched-configuration sentence has its subject restored.
+
+Two absence claims, one in section 1 and one in section 4, asserted that no treatment of overlapping-window dependence was found. No search method was stated for either. Both are now claims about what the authors are aware of.
+
+Verification after the pass: 0 em dashes, 0 comma splices in the body, 25 sections with no cross-reference to a section that does not exist, 8 figures and 4 tables all captioned, 34 references contiguous and reciprocally cited, no draft-history phrasing, Methods to Results word ratio 1.11 against 1.28 before the pass. R 4.5.3 on aarch64 reproduces all 156 deposited numbers, the two implementations agree on 74 comparisons, the R bound comparison gives a maximum deviation of 0.0104 against a seed envelope of 0.0193, and the manifest verifies 2,050 files with 0 changed and 0 missing.
+
+## D74 The abstract named the model axis and then reported no result for it
+
+Found by re-running the claim and design audit after the title and several claims changed, which that audit requires.
+
+Gate 1 passes. The title's first clause states that allele aggregation perturbs the selected set more than real haplotype variation does. Both axes are varied singly on a common outcome, the Jaccard agreement of the selected window set against the reference selection, and the data axis draws ten sequences from the distinct haplotype set rather than bootstrapping one estimator, so the comparison is between two factors and not between a rule change and a noise band. It holds in all eight arm by unit comparisons, aggregation between 0.1795 and 0.4188 against haplotype sampling between 0.7083 and 0.9091, with no interval overlap.
+
+Gate 8 failed. The abstract named three axes varied singly, haplotype sampling, allele aggregation and ESM-2 checkpoint, then reported a result for one pair only. The omitted axis is the one that qualifies the headline: on fusion protein the checkpoint gives 0.2032 at the window unit and 0.2198 at the residue unit, at or below every aggregation rule on that protein, which section 3 states and the abstract did not. A reader of the abstract alone would have concluded that allele aggregation is the dominant pipeline perturbation. The abstract now reports that the checkpoint also perturbs the selection further than real haplotype variation does.
+
+The first repair was itself wrong and was caught before the rebuild. It read "as does the ESM-2 checkpoint on fusion protein", which implies the statement fails on hemagglutinin. It does not: the checkpoint perturbs more than the haplotype draw in all eight arm by unit comparisons, 0.4550 and 0.4947 on hemagglutinin against 0.7083 to 0.9226, and 0.2032 and 0.2198 on fusion protein against 0.7917 to 1.0000, with no interval overlap in any of the eight. The protein restriction is removed. Abstract 197 words against the 200-word limit.
+
+No title change follows. The title claims a two-way comparison that holds without exception and does not assert that aggregation is the largest axis.
+
+## D75 Repetition pass, and one duplication this session introduced
+
+Pérez-Campos reported repeated passages without locating them. Rather than work from a list, overlap was measured directly: every run of ten consecutive words shared between any two sections was enumerated. The count fell from 55 to 43, and what remains is either the title, abstract, discussion and conclusions stating one claim at one level, which the claim and design audit requires, or a table note repeating a fact its own reader needs.
+
+The duplication in section 3.8 was introduced by this session. Section 3.8 was added earlier today and restated section 2.9's sentence almost word for word, "the subsample forms 1,296 discordant pairs against the family set's 1,998, so it is not the easier comparison", together with the draw count and seed. This is a failure of the gate that requires grepping for a fact before inserting it. Section 3.8's version carried a qualification section 2.9 lacked, that the comparison is equal on pair count although the standard error of the area differs, so the careful version was kept in Results and the flat claim and the draw parameters were removed from Methods, where the design belongs.
+
+The decomposition chain was stated in Methods, Results and Discussion, and one of its values in Table 4 as well. All five constructions were re-verified against results/label_construction_decomposition.json before anything moved: 112 labels and 0.7656 pooled with no class requirement, 19 labels and 0.7557 for the structure source with a class required, 24 labels and 0.6910 for the per-assay source with a class required, 27 positive and 74 negative windows and 0.6144 for the single family, and 199 windows compared with none carrying a different label. Methods now states the design and defers; Results carries the chain once and adds what neither section had, that the two area changes of 0.0746 and 0.0766 are computed on label sets of 112, 24 and 101 windows and so establish no ordering between the steps.
+
+Two conclusions were asserted twice. Figure 4 and section 5 both stated that the control supports about half the panel exceeding the weakest aggregation rule rather than the assayed molecule being distinguishable; section 5's copy is removed, its preceding sentence already carrying the limitation. Figure 4 and section 5 both counted the 99 of 106 binding rows from one reference; section 5 now states the consequence and refers to the figure.
+
+Section 2.8's claim that the recorded class requirement is the operative step at least as much as the family restriction was removed. It rests on comparing area changes across label sets of different size, the same defect D73 recorded in the Discussion, and it was a conclusion stated in Methods.
+
+Two findings did not survive checking. Section 3.7 was reported as wholly contained in section 5; it is not, because section 5 defers to it by cross-reference and adds the inference that training-set membership is not excluded. Table 3's haplotype column does duplicate eight of Table 2's cells, and Figure 4 and Table 4 both tally evaluable classes, but a comparison table needs both of its sides and a table note must let its own reader judge the medians, so both were kept. Renumbering to merge Table 3 was rejected for a further reason: entries in this register name Tables 3 and 4 as the manuscript numbers them now, and the record is not rewritten.
+
+One terminology defect was found while checking: the Discussion's recommendation used "distinct sequences" and "distinct haplotypes" for the same draw unit inside one sentence, in a paper whose subject is that the draw unit matters. Made consistent with Table 3 and section 6.
+
+After the pass: 0 em dashes, 0 comma splices, no dangling cross-reference, 34 references contiguous with none uncited, abstract 197 words, Methods to Results word ratio 1.05 against 1.28 before today and 1.11 after the first pass, body 12,690 words.
+
+## D76 Three results carried in working notes, two of them wrong, now computed and deposited
+
+Three quantities had been computed during the work and were to be written into the manuscript. Checking them against the deposit first, as the standing rule requires, changed two of them and found one that was never computed at all.
+
+The mapping-loss counts verify. Of the assay rows surviving the human-host constraint, 106 of 119 MHC class II binding rows, 128 of 299 T cell class II rows and 236 of 415 antibody rows carry a label on either protein after mapping to the project consensus by exact fifteen-mer identity. Read from results/external_labels_stratified.json, sets/<family>/assay_rows_mapped against host_constraint/<family>/rows_after. Section 2.8 reported what the host constraint removes and not what the mapping step removes, which is the larger loss in two of the three families.
+
+The host breakdown verifies and is stronger than the note recorded. Of the 508 T cell class II rows the host constraint removes, 487 are mouse. More to the point, no removed row in any family comes from an HLA-transgenic strain, whose restriction a human class II method could predict. That is what justifies removing every non-human row rather than triaging them, and section 2.8 had only a pointer saying the counts were deposited.
+
+The inter-family overlap was never computed. The working note carried pairwise Jaccard values of 0.9902, 0.9238 and 0.9151 with 97 windows common to all three families. No deposited file holds them. They were computed for this entry by iedb_epitopes/interfamily_overlap.py, which reads the deposited label sets and adds no retrieval and no further filtering, and deposited as results/interfamily_overlap.json. On fusion protein the pairwise values are 0.9706 for binding against T cell, 0.9238 for binding against antibody and 0.8962 for T cell against antibody, and 95 windows carry a label in all three. Two of the three noted values were wrong, and 97 is the binding against antibody shared count rather than the three-way intersection.
+
+The first version of that script returned zero for every family. It filtered labels by testing the stored value against 0, 1, True and False, where the deposited label is an object whose unambiguous field holds pos, neg or mixed. The zeros were printed before anything was written, which is why the error did not reach a deposited file. Corrected to read the unambiguous field.
+
+The computation also supplies a number the manuscript asserted without one. Section 2.8 states that families are kept separate because pooling them destroys unambiguity rather than adding labels, and that a window unanimous within one family can be mixed across families. Of the 95 fusion protein windows labeled in all three families, 74 are unanimous within each family taken separately and disagree across families, so pooling the three would convert 74 labeled windows into mixed ones. The separation rule is now a measured fact.
+
+One defect was introduced while inserting these and caught by reading the passage back. The new sentence on mapping loss was placed between "the binding family and every quantity computed on it are unchanged" and "It does more than remove rows", whose subject is the host constraint, so the pronoun then read as the mapping step. Replaced with the explicit subject. The whole manuscript was then swept for sentences opening with a pronoun after a full stop, eleven in all, and the other ten resolve correctly.

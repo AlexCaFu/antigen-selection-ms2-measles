@@ -1,0 +1,152 @@
+{
+ "assay_composition": {
+  "F": {
+   "labeled_windows": 112,
+   "mhc_class_recorded": {
+    "class_recorded": 19,
+    "no_class_recorded": 93
+   },
+   "windows_per_assay_name": {
+    "IFNg release|ELISPOT": 88,
+    "IFNg release|ICS": 4,
+    "activation|biological activity": 1,
+    "antibody help|in vivo assay": 1,
+    "dissociation constant KD (~EC50)|purified MHC/direct/fluorescence|nM": 2,
+    "proliferation|3H-thymidine": 19,
+    "qualitative binding|ELISA": 17,
+    "qualitative binding|purified MHC/competitive/fluorescence": 17,
+    "qualitative binding|purified MHC/direct/fluorescence": 1
+   }
+  },
+  "H": {
+   "labeled_windows": 58,
+   "mhc_class_recorded": {
+    "class_recorded": 3,
+    "no_class_recorded": 55
+   },
+   "windows_per_assay_name": {
+    "IFNg release|ELISPOT": 55,
+    "IFNg release|ICS": 2,
+    "proliferation|3H-thymidine": 3,
+    "qualitative binding|ELISA": 8
+   }
+  }
+ },
+ "note": "a window may trace to several structures and a structure to several references, so reference counts sum above the window count and a share is the fraction of windows that any part of that reference contributed to",
+ "proteins": {
+  "F": {
+   "labeled_total": {
+    "distinct_references": 12,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.7857,
+     "windows": 88
+    },
+    "share_touching_8671631": 0.1339,
+    "windows": 112,
+    "windows_per_reference": {
+     "10222063": 2,
+     "10392626": 1,
+     "10506658": 1,
+     "1383402": 16,
+     "16122851": 1,
+     "39979288": 4,
+     "42229425": 88,
+     "7870057": 17,
+     "8671631": 15,
+     "9317122": 2,
+     "9822281": 1,
+     "9881686": 1
+    },
+    "windows_touching_8671631": 15
+   },
+   "neg": {
+    "distinct_references": 4,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.7708,
+     "windows": 37
+    },
+    "structures": 48,
+    "windows": 48,
+    "windows_per_reference": {
+     "1383402": 8,
+     "42229425": 37,
+     "7870057": 11,
+     "8671631": 9
+    }
+   },
+   "pos": {
+    "distinct_references": 12,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.7969,
+     "windows": 51
+    },
+    "structures": 64,
+    "windows": 64,
+    "windows_per_reference": {
+     "10222063": 2,
+     "10392626": 1,
+     "10506658": 1,
+     "1383402": 8,
+     "16122851": 1,
+     "39979288": 4,
+     "42229425": 51,
+     "7870057": 6,
+     "8671631": 6,
+     "9317122": 2,
+     "9822281": 1,
+     "9881686": 1
+    }
+   }
+  },
+  "H": {
+   "labeled_total": {
+    "distinct_references": 3,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.9483,
+     "windows": 55
+    },
+    "share_touching_8671631": 0.0,
+    "windows": 58,
+    "windows_per_reference": {
+     "39979288": 2,
+     "42229425": 55,
+     "7694357": 8
+    },
+    "windows_touching_8671631": 0
+   },
+   "neg": {
+    "distinct_references": 2,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.9375,
+     "windows": 15
+    },
+    "structures": 16,
+    "windows": 16,
+    "windows_per_reference": {
+     "42229425": 15,
+     "7694357": 8
+    }
+   },
+   "pos": {
+    "distinct_references": 2,
+    "largest_reference": {
+     "id": "42229425",
+     "share": 0.9524,
+     "windows": 40
+    },
+    "structures": 42,
+    "windows": 42,
+    "windows_per_reference": {
+     "39979288": 2,
+     "42229425": 40
+    }
+   }
+  }
+ },
+ "unit": "labeled window"
+}

@@ -83,7 +83,7 @@ for prot in ("H", "F"):
         m, p = mname.split("|")
         if p != prot: continue
         x = vv["per_residue_full33"]
-        # ESM pseudo-likelihood: higher means more expected, so negate to put it
+        # ESM mean log probability: higher means more expected, so negate to put it
         # on the same "lower is better" orientation as a percentile rank.
         agg["ESM-2 " + m.split("_")[1] + " w15 mean"] = {
             st: -sum(x[st-1:st-1+15]) / 15.0 for st in starts if st - 1 + 15 <= len(x)}

@@ -11,6 +11,10 @@ ROOT <- local({
 })
 fpath <- function(...) file.path(ROOT, ...)
 
+## D69. The deposited output recorded no R version or platform, so a reader could not
+## tell which interpreter produced it, nor whether a later rerun used the same one.
+cat(sprintf("== %s on %s\n", R.version.string, R.version$platform))
+
 read_rec <- function(path) {
   s <- paste(readLines(path, warn = FALSE), collapse = "")
   k <- '"response_body": "'; i <- regexpr(k, s, fixed = TRUE)
@@ -102,7 +106,13 @@ for (pr in c("H","F")) {
 }
 
 ## ESM-2 arm
-cat("== ESM-2 wild-type marginal, window 9 mean\n")
+## D61. This header was renamed from "wild-type marginal", which section 2.3 of the
+## manuscript establishes the quantity is not. R is not installed on the machine where
+## the repair was made, so R/r_verification_output.txt still carries the old header on
+## its line 13. The deposited output is evidence of the run that produced it and is not
+## edited by hand (see D51); it will carry the new header the next time this script is
+## run where R is available. No value is affected: the header is a label.
+cat("== ESM-2 mean log probability of the observed residue, window 9 mean\n")
 es <- paste(readLines(fpath("esm_arm","esm_scores.json"),warn=FALSE),collapse="")
 ORDER <- c("esm2_t6_8M_UR50D","esm2_t12_35M_UR50D","esm2_t30_150M_UR50D","esm2_t33_650M_UR50D")
 for (pr in c("H","F")) {
@@ -131,7 +141,7 @@ for (pr in c("H","F")) {
 ## experimentally positive window outranks an experimentally negative one, with
 ## ties taking half credit, so a score that ties every window returns 0.5.
 ## Orientation: lower is better for a percentile rank; the ESM-2 arm is negated
-## so that a higher pseudo-likelihood counts as selected, matching the
+## so that a higher mean log probability counts as selected, matching the
 ## convention used by the model-size axis above.
 cat("\n== external validity, class II, tie-aware AUC\n")
 lab <- read.delim(fpath("iedb_epitopes","classII_external_labels.tsv"), stringsAsFactors = FALSE)
