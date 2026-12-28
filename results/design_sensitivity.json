@@ -1,0 +1,304 @@
+{
+ "detectable_effect": {
+  "families": {
+   "bcell_linear": {
+    "class_sizes": [
+     [
+      23,
+      8
+     ],
+     [
+      24,
+      8
+     ],
+     [
+      24,
+      8
+     ]
+    ],
+    "crit_05": 0.1615,
+    "crit_05_over_8": 0.2188,
+    "detectable_auc_80pct": {
+     "holm_worst_case": 0.77,
+     "uncorrected": 0.717
+    },
+    "power": {
+     "0.6": {
+      "alpha_05": 0.25125,
+      "alpha_05_over_8": 0.07975
+     },
+     "0.65": {
+      "alpha_05": 0.48725,
+      "alpha_05_over_8": 0.21825
+     },
+     "0.7": {
+      "alpha_05": 0.7425,
+      "alpha_05_over_8": 0.45175
+     },
+     "0.75": {
+      "alpha_05": 0.9125,
+      "alpha_05_over_8": 0.7205
+     },
+     "0.8": {
+      "alpha_05": 0.98425,
+      "alpha_05_over_8": 0.91675
+     },
+     "0.85": {
+      "alpha_05": 0.998,
+      "alpha_05_over_8": 0.988
+     },
+     "0.9": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 0.99975
+     },
+     "0.95": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 1.0
+     }
+    }
+   },
+   "bcell_linear (H)": {
+    "class_sizes": [
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      3,
+      13
+     ]
+    ],
+    "crit_05": 0.2667,
+    "crit_05_over_8": 0.3718,
+    "detectable_auc_80pct": {
+     "holm_worst_case": 0.905,
+     "uncorrected": 0.83
+    },
+    "power": {
+     "0.6": {
+      "alpha_05": 0.125,
+      "alpha_05_over_8": 0.01875
+     },
+     "0.65": {
+      "alpha_05": 0.22425,
+      "alpha_05_over_8": 0.0445
+     },
+     "0.7": {
+      "alpha_05": 0.35525,
+      "alpha_05_over_8": 0.10225
+     },
+     "0.75": {
+      "alpha_05": 0.52325,
+      "alpha_05_over_8": 0.18875
+     },
+     "0.8": {
+      "alpha_05": 0.70175,
+      "alpha_05_over_8": 0.334
+     },
+     "0.85": {
+      "alpha_05": 0.8635,
+      "alpha_05_over_8": 0.54675
+     },
+     "0.9": {
+      "alpha_05": 0.9615,
+      "alpha_05_over_8": 0.7815
+     },
+     "0.95": {
+      "alpha_05": 0.997,
+      "alpha_05_over_8": 0.9615
+     }
+    }
+   },
+   "mhc_classII_binding": {
+    "class_sizes": [
+     [
+      13,
+      19
+     ],
+     [
+      7,
+      26
+     ],
+     [
+      5,
+      27
+     ]
+    ],
+    "crit_05": 0.1648,
+    "crit_05_over_8": 0.2308,
+    "detectable_auc_80pct": {
+     "holm_worst_case": 0.783,
+     "uncorrected": 0.726
+    },
+    "power": {
+     "0.6": {
+      "alpha_05": 0.23175,
+      "alpha_05_over_8": 0.06025
+     },
+     "0.65": {
+      "alpha_05": 0.4435,
+      "alpha_05_over_8": 0.17825
+     },
+     "0.7": {
+      "alpha_05": 0.698,
+      "alpha_05_over_8": 0.38075
+     },
+     "0.75": {
+      "alpha_05": 0.8955,
+      "alpha_05_over_8": 0.64625
+     },
+     "0.8": {
+      "alpha_05": 0.9825,
+      "alpha_05_over_8": 0.87725
+     },
+     "0.85": {
+      "alpha_05": 0.99825,
+      "alpha_05_over_8": 0.9815
+     },
+     "0.9": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 0.999
+     },
+     "0.95": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 1.0
+     }
+    }
+   },
+   "tcell_classII": {
+    "class_sizes": [
+     [
+      18,
+      13
+     ],
+     [
+      19,
+      14
+     ],
+     [
+      14,
+      17
+     ]
+    ],
+    "crit_05": 0.1387,
+    "crit_05_over_8": 0.1933,
+    "detectable_auc_80pct": {
+     "holm_worst_case": 0.74,
+     "uncorrected": 0.691
+    },
+    "power": {
+     "0.6": {
+      "alpha_05": 0.31275,
+      "alpha_05_over_8": 0.0905
+     },
+     "0.65": {
+      "alpha_05": 0.596,
+      "alpha_05_over_8": 0.2915
+     },
+     "0.7": {
+      "alpha_05": 0.846,
+      "alpha_05_over_8": 0.58325
+     },
+     "0.75": {
+      "alpha_05": 0.9675,
+      "alpha_05_over_8": 0.8525
+     },
+     "0.8": {
+      "alpha_05": 0.9975,
+      "alpha_05_over_8": 0.973
+     },
+     "0.85": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 0.99875
+     },
+     "0.9": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 1.0
+     },
+     "0.95": {
+      "alpha_05": 1.0,
+      "alpha_05_over_8": 1.0
+     }
+    }
+   }
+  },
+  "note": "untied scores, so this is the best case sensitivity of the design at the observed class sizes",
+  "power_at_observed_median": {
+   "alpha_05": 0.7771,
+   "alpha_05_over_8": 0.4462,
+   "family": "mhc_classII_binding",
+   "note": "power to detect an effect of exactly the size observed for the matched configuration",
+   "observed_median_area": 0.7148,
+   "reps": 20000
+  }
+ },
+ "generated": "2026-12-27",
+ "permutations": 20000,
+ "reps_per_power_point": 4000,
+ "seed": 42,
+ "tie_floor": {
+  "configurations": {
+   "DRB1_01_01_matched": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.337,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.7148
+   },
+   "ESM2_t12": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.3583,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.4593
+   },
+   "ESM2_t30": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.3421,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.5304
+   },
+   "ESM2_t33": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.3421,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.6374
+   },
+   "ESM2_t6": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.3296,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.4963
+   },
+   "count_below_rank_10": {
+    "draws_at_max": 2,
+    "max_abs_dev": 0.3333,
+    "min_attainable_holm": 0.0012,
+    "min_attainable_p": 0.00015,
+    "observed_median": 0.6333
+   },
+   "median_percentile_rank": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.332,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.6889
+   },
+   "min_percentile_rank": {
+    "draws_at_max": 1,
+    "max_abs_dev": 0.3709,
+    "min_attainable_holm": 0.0008,
+    "min_attainable_p": 0.0001,
+    "observed_median": 0.5607
+   }
+  },
+  "note": "smallest p the permutation distribution can return, given each score's own tie structure; a value above 0.05 after correction would make that configuration's non detection uninformative"
+ }
+}

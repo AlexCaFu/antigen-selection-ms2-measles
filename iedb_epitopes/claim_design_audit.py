@@ -30,10 +30,14 @@ POOL = json.load(io.open(os.path.join(HERE, "classII_external_labels.json"), enc
 esm = json.load(io.open(os.path.join(ROOT, "esm_arm", "esm_scores.json"), encoding="utf8"))
 TAB = {n: json.load(io.open(os.path.join(HERE, "assays_%s.json" % n), encoding="utf8"))
        for n in ("mhc", "tcell", "bcell")}
-FAM = {"mhc_classII_binding": ("mhc", lambda r: r.get("mhc_class") == "II"
+def human_host(r):
+    """Same host constraint the label build applies (D47); provenance must match it."""
+    return str(r.get("host_organism_name", "")).startswith("Homo sapiens")
+
+FAM = {"mhc_classII_binding": ("mhc", lambda r: human_host(r) and r.get("mhc_class") == "II"
                                and "presentation" not in str(r.get("assay_names", ""))),
-       "tcell_classII":       ("tcell", lambda r: r.get("mhc_class") == "II"),
-       "bcell_linear":        ("bcell", lambda r: True)}
+       "tcell_classII":       ("tcell", lambda r: human_host(r) and r.get("mhc_class") == "II"),
+       "bcell_linear":        ("bcell", lambda r: human_host(r))}
 
 def parse(body, want_len="15", rank_col="rank"):
     lines = [l for l in body.split("\n") if l.strip()]; hdr = lines[0].split("\t")

@@ -14,7 +14,12 @@ import glob, io, json, os, random, statistics
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 L = json.load(io.open(os.path.join(HERE, "classII_external_labels.json"), encoding="utf8"))
 esm = json.load(io.open(os.path.join(ROOT, "esm_arm", "esm_scores.json"), encoding="utf8"))
-B = 10000
+import os as _os
+# Raised from 10,000 for the reason in D41. At that count the p values here sat on the
+# draw floor, one and two draws in ten thousand, and were quoted to four decimals in a
+# manuscript that states three sentences earlier that the fourth decimal at that count is
+# noise. See D50.
+B = int(_os.environ.get("PERM_HOLM", "200000"))
 SEED = 42
 
 def parse(body):

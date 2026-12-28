@@ -30,7 +30,7 @@ COL = {"analyst": "#1f4e79", "data": "#8c3b00", "model": "#4a6741"}
 MK = {"window": "o", "residue": "s"}
 
 fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.5), sharey=True)
-for ax, rows, title in zip(axes, (ROWS, ROWS_F), ("Haemagglutinin", "Fusion protein")):
+for ax, rows, title in zip(axes, (ROWS, ROWS_F), ("Hemagglutinin", "Fusion protein")):
     ys = range(len(rows))
     for y, (label, w, r, wci, rci, kind) in zip(ys, rows):
         c = COL[kind]

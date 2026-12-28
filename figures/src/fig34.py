@@ -6,7 +6,7 @@ D=json.load(open("/mnt/user-data/uploads/A SARAMPION/ms2_measles_pilot/results/f
 
 # Figure 3: threshold moves the size of the selected set
 fig,axes=plt.subplots(1,2,figsize=(6.8,3.0))
-for ax,prot,title,nw in zip(axes,("H","F"),("Haemagglutinin","Fusion protein"),
+for ax,prot,title,nw in zip(axes,("H","F"),("Hemagglutinin","Fusion protein"),
                             (D["classI"]["H"]["n_windows"],D["classI"]["F"]["n_windows"])):
     for arm,col,mk,lab in (("classI","#1f4e79","o","Class I, NetMHCpan-4.1"),
                            ("classII","#2e75b6","s","Class II, NetMHCIIpan-4.3")):
@@ -31,7 +31,7 @@ SHORT=["ESM-2 8M","ESM-2 35M","ESM-2 150M","ESM-2 650M"]
 def jac(a,b):
     a,b=set(a),set(b); return len(a&b)/len(a|b) if (a|b) else 1.0
 fig,axes=plt.subplots(2,1,figsize=(7.0,3.8))
-for ax,prot,title in zip(axes,("H","F"),("Haemagglutinin, 609 windows","Fusion protein, 542 windows")):
+for ax,prot,title in zip(axes,("H","F"),("Hemagglutinin, 609 windows","Fusion protein, 542 windows")):
     sels=[]
     for rp in ORDER:
         x=E[f"{rp}|{prot}"]["per_residue_full33"]

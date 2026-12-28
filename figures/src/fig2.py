@@ -5,7 +5,7 @@ plt.rcParams.update({"font.family":"Liberation Sans","font.size":9,"axes.linewid
 D=json.load(open("/mnt/user-data/uploads/A SARAMPION/ms2_measles_pilot/results/figure_inputs.json"))
 C=D["conservation"]
 fig,axes=plt.subplots(1,2,figsize=(7.2,3.4),sharey=True)
-for ax,prot,title in zip(axes,("H","F"),("Haemagglutinin","Fusion protein")):
+for ax,prot,title in zip(axes,("H","F"),("Hemagglutinin","Fusion protein")):
     labs,vals,cols=[],[],[]
     for k in ("modal","shannon","relent","jsd","blosum"):
         labs.append({"modal":"Modal frequency","shannon":"Shannon entropy","relent":"Relative entropy",

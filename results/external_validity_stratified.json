@@ -6,73 +6,73 @@
  "sets": {
   "bcell_linear|F": {
    "n_neg_windows": 25,
-   "n_pos_windows": 78,
+   "n_pos_windows": 76,
    "rows": [
     {
      "auc_tile_max": 0.7211538461538461,
      "auc_tile_median": 0.5925925925925926,
      "auc_tile_min": 0.4403292181069959,
-     "auc_window": 0.46717948717948715,
+     "auc_window": 0.4557894736842105,
      "configuration": "min percentile rank",
      "p_holm_tile": 1.0,
-     "p_tile_median": 0.268973102689731,
+     "p_tile_median": 0.2675732426757324,
      "phases": 15
     },
     {
      "auc_tile_max": 0.8605769230769231,
-     "auc_tile_median": 0.5357142857142857,
-     "auc_tile_min": 0.4547325102880658,
-     "auc_window": 0.4835897435897436,
+     "auc_tile_median": 0.5267857142857143,
+     "auc_tile_min": 0.448559670781893,
+     "auc_window": 0.47289473684210526,
      "configuration": "count of alleles below rank 10",
      "p_holm_tile": 1.0,
-     "p_tile_median": 0.41075892410758924,
+     "p_tile_median": 0.43575642435756423,
      "phases": 15
     },
     {
-     "auc_tile_max": 0.6923076923076923,
-     "auc_tile_median": 0.5020576131687243,
-     "auc_tile_min": 0.49702380952380953,
-     "auc_window": 0.44564102564102565,
+     "auc_tile_max": 0.6826923076923077,
+     "auc_tile_median": 0.4897119341563786,
+     "auc_tile_min": 0.4851190476190476,
+     "auc_window": 0.43315789473684213,
      "configuration": "median percentile rank",
      "p_holm_tile": 1.0,
-     "p_tile_median": 0.49175082491750827,
+     "p_tile_median": 0.5335466453354665,
      "phases": 15
     },
     {
-     "auc_tile_max": 0.654320987654321,
-     "auc_tile_median": 0.47619047619047616,
-     "auc_tile_min": 0.33653846153846156,
-     "auc_window": 0.5112820512820513,
-     "configuration": "ESM-2 t12 w15 mean",
-     "p_holm_tile": 1.0,
-     "p_tile_median": 0.5795420457954205,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.691358024691358,
+     "auc_tile_max": 0.6872427983539094,
      "auc_tile_median": 0.47023809523809523,
-     "auc_tile_min": 0.34074074074074073,
-     "auc_window": 0.5261538461538462,
+     "auc_tile_min": 0.32592592592592595,
+     "auc_window": 0.5263157894736842,
      "configuration": "ESM-2 t6 w15 mean",
      "p_holm_tile": 1.0,
      "p_tile_median": 0.5897410258974103,
      "phases": 15
     },
     {
-     "auc_tile_max": 0.3925925925925926,
-     "auc_tile_median": 0.3786008230452675,
+     "auc_tile_max": 0.6460905349794238,
+     "auc_tile_median": 0.47023809523809523,
+     "auc_tile_min": 0.33653846153846156,
+     "auc_window": 0.5147368421052632,
+     "configuration": "ESM-2 t12 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.5945405459454055,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.40329218106995884,
+     "auc_tile_median": 0.3851851851851852,
      "auc_tile_min": 0.20714285714285716,
-     "auc_window": 0.35384615384615387,
+     "auc_window": 0.36,
      "configuration": "ESM-2 t33 w15 mean",
      "p_holm_tile": 1.0,
-     "p_tile_median": 0.8621137886211379,
+     "p_tile_median": 0.8363163683631637,
      "phases": 15
     },
     {
      "auc_tile_max": 0.5473251028806584,
      "auc_tile_median": 0.32592592592592595,
      "auc_tile_min": 0.30714285714285716,
-     "auc_window": 0.43025641025641026,
+     "auc_window": 0.43526315789473685,
      "configuration": "ESM-2 t30 w15 mean",
      "p_holm_tile": 1.0,
      "p_tile_median": 0.8897110288971103,
@@ -82,9 +82,81 @@
    "status": "tested"
   },
   "bcell_linear|H": {
-   "n_neg_windows": 29,
-   "n_pos_windows": 1,
-   "status": "not testable"
+   "n_neg_windows": 31,
+   "n_pos_windows": 48,
+   "rows": [
+    {
+     "auc_tile_max": 0.8035714285714286,
+     "auc_tile_median": 0.6923076923076923,
+     "auc_tile_min": 0.445,
+     "auc_window": 0.5168010752688172,
+     "configuration": "ESM-2 t6 w15 mean",
+     "p_holm_tile": 0.814018598140186,
+     "p_tile_median": 0.11628837116288371,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.6785714285714286,
+     "auc_tile_median": 0.6153846153846154,
+     "auc_tile_min": 0.39,
+     "auc_window": 0.49260752688172044,
+     "configuration": "ESM-2 t12 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.25407459254074594,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5638888888888889,
+     "auc_tile_median": 0.5535714285714286,
+     "auc_tile_min": 0.40476190476190477,
+     "auc_window": 0.4754704301075269,
+     "configuration": "median percentile rank",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.39546045395460455,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.6,
+     "auc_tile_median": 0.5384615384615384,
+     "auc_tile_min": 0.375,
+     "auc_window": 0.4986559139784946,
+     "configuration": "ESM-2 t30 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.42375762423757624,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5722222222222222,
+     "auc_tile_median": 0.5,
+     "auc_tile_min": 0.405,
+     "auc_window": 0.48588709677419356,
+     "configuration": "ESM-2 t33 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.5098490150984901,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5472222222222223,
+     "auc_tile_median": 0.45,
+     "auc_tile_min": 0.4166666666666667,
+     "auc_window": 0.5033602150537635,
+     "configuration": "count of alleles below rank 10",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.6515348465153484,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.4861111111111111,
+     "auc_tile_median": 0.4230769230769231,
+     "auc_tile_min": 0.35714285714285715,
+     "auc_window": 0.4526209677419355,
+     "configuration": "min percentile rank",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.6864313568643136,
+     "phases": 15
+    }
+   ],
+   "status": "tested"
   },
   "mhc_classII_binding|F": {
    "n_neg_windows": 74,
@@ -169,84 +241,84 @@
    "status": "not testable"
   },
   "tcell_classII|F": {
-   "n_neg_windows": 38,
-   "n_pos_windows": 13,
+   "n_neg_windows": 45,
+   "n_pos_windows": 55,
    "rows": [
     {
-     "auc_tile_max": 0.876984126984127,
-     "auc_tile_median": 0.7824074074074074,
-     "auc_tile_min": 0.746031746031746,
-     "auc_window": 0.6538461538461539,
-     "configuration": "median percentile rank",
-     "p_holm_tile": 0.13998600139986003,
-     "p_tile_median": 0.019998000199980003,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.8134920634920635,
-     "auc_tile_median": 0.7546296296296297,
-     "auc_tile_min": 0.7103174603174603,
-     "auc_window": 0.645748987854251,
-     "configuration": "count of alleles below rank 10",
-     "p_holm_tile": 0.19438056194380565,
-     "p_tile_median": 0.032396760323967606,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.7698412698412699,
-     "auc_tile_median": 0.7222222222222222,
-     "auc_tile_min": 0.7129629629629629,
-     "auc_window": 0.5961538461538461,
-     "configuration": "min percentile rank",
-     "p_holm_tile": 0.27047295270472954,
-     "p_tile_median": 0.054094590540945904,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.6947368421052632,
-     "auc_tile_median": 0.6666666666666666,
-     "auc_tile_min": 0.46825396825396826,
-     "auc_window": 0.5303643724696356,
-     "configuration": "ESM-2 t33 w15 mean",
-     "p_holm_tile": 0.49595040495950404,
-     "p_tile_median": 0.12398760123987601,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.6031746031746031,
-     "auc_tile_median": 0.5185185185185185,
-     "auc_tile_min": 0.5,
-     "auc_window": 0.47368421052631576,
-     "configuration": "ESM-2 t30 w15 mean",
-     "p_holm_tile": 1.0,
-     "p_tile_median": 0.4490550944905509,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.47619047619047616,
-     "auc_tile_median": 0.4444444444444444,
-     "auc_tile_min": 0.4166666666666667,
-     "auc_window": 0.4777327935222672,
-     "configuration": "ESM-2 t12 w15 mean",
-     "p_holm_tile": 1.0,
-     "p_tile_median": 0.655034496550345,
-     "phases": 15
-    },
-    {
-     "auc_tile_max": 0.47619047619047616,
-     "auc_tile_median": 0.4365079365079365,
-     "auc_tile_min": 0.3894736842105263,
-     "auc_window": 0.451417004048583,
+     "auc_tile_max": 0.6076388888888888,
+     "auc_tile_median": 0.5753968253968254,
+     "auc_tile_min": 0.5141700404858299,
+     "auc_window": 0.5175757575757576,
      "configuration": "ESM-2 t6 w15 mean",
      "p_holm_tile": 1.0,
-     "p_tile_median": 0.68003199680032,
+     "p_tile_median": 0.24797520247975202,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.6710526315789473,
+     "auc_tile_median": 0.5714285714285714,
+     "auc_tile_min": 0.5181159420289855,
+     "auc_window": 0.5143434343434343,
+     "configuration": "ESM-2 t12 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.2586741325867413,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.6134868421052632,
+     "auc_tile_median": 0.5307971014492754,
+     "auc_tile_min": 0.42857142857142855,
+     "auc_window": 0.47373737373737373,
+     "configuration": "median percentile rank",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.38776122387761225,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5740131578947368,
+     "auc_tile_median": 0.5,
+     "auc_tile_min": 0.38825757575757575,
+     "auc_window": 0.48484848484848486,
+     "configuration": "count of alleles below rank 10",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.5084491550844915,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5543478260869565,
+     "auc_tile_median": 0.4801587301587302,
+     "auc_tile_min": 0.46381578947368424,
+     "auc_window": 0.4808080808080808,
+     "configuration": "ESM-2 t33 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.5862413758624138,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.5659722222222222,
+     "auc_tile_median": 0.4722222222222222,
+     "auc_tile_min": 0.43162393162393164,
+     "auc_window": 0.45454545454545453,
+     "configuration": "ESM-2 t30 w15 mean",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.6177382261773823,
+     "phases": 15
+    },
+    {
+     "auc_tile_max": 0.506578947368421,
+     "auc_tile_median": 0.44565217391304346,
+     "auc_tile_min": 0.3412698412698413,
+     "auc_window": 0.45454545454545453,
+     "configuration": "min percentile rank",
+     "p_holm_tile": 1.0,
+     "p_tile_median": 0.700929907009299,
      "phases": 15
     }
    ],
    "status": "tested"
   },
   "tcell_classII|H": {
-   "n_neg_windows": 13,
+   "n_neg_windows": 8,
    "n_pos_windows": 2,
    "status": "not testable"
   }

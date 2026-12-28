@@ -1,0 +1,22 @@
+{
+ "by_locus": {
+  "DP": {
+   "median_area_residue_class": 0.5819,
+   "median_area_window": 0.5825,
+   "n_molecules": 6
+  },
+  "DQ": {
+   "median_area_residue_class": 0.504,
+   "median_area_window": 0.4988,
+   "n_molecules": 6
+  },
+  "DR": {
+   "median_area_residue_class": 0.6478,
+   "median_area_window": 0.6582,
+   "n_molecules": 15
+  }
+ },
+ "note": "median tie-aware area by HLA class II locus, over the single-molecule control panel, at both units; derived from central_claim_controls.json",
+ "panel_size": 27,
+ "source": "results/central_claim_controls.json"
+}

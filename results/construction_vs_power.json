@@ -1,0 +1,26 @@
+{
+ "evaluable_classes_median": 3.0,
+ "fraction_detecting": 0.698,
+ "generated": "2026-12-27",
+ "kept_negatives": 48,
+ "median_smallest_adjusted_p": 0.0232,
+ "median_survivors": 1.0,
+ "permutations": 20000,
+ "pooled_full": {
+  "neg": 48,
+  "pos": 64
+ },
+ "replicates": 500,
+ "replicates_with_at_least_one_survivor": 349,
+ "seed": 42,
+ "survivors_distribution": {
+  "0": 151,
+  "1": 130,
+  "2": 80,
+  "3": 50,
+  "4": 55,
+  "5": 30,
+  "6": 4
+ },
+ "target_positives": 27
+}

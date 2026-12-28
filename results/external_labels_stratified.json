@@ -1,20 +1,117 @@
 {
- "generated": "2026-12-26",
- "note": "one label set per assay family, families never pooled",
+ "generated": "2026-12-28",
+ "host_constraint": {
+  "bcell_linear": {
+   "non_human_hosts": {
+    "Bos taurus (bovine)": 2,
+    "Macaca (macaque)": 1,
+    "Mus musculus (mouse)": 86,
+    "Mus musculus A/J": 10,
+    "Mus musculus BALB/c": 392,
+    "Mus musculus C3H": 1,
+    "Mus musculus C57BL/6": 83,
+    "Mus musculus CBA": 18,
+    "Mus musculus SJL": 1,
+    "Mus musculus Swiss": 7,
+    "Mus musculus TO": 50,
+    "Oryctolagus cuniculus (rabbit)": 94,
+    "Oryctolagus cuniculus New Zealand White": 93,
+    "Rattus norvegicus Lewis": 3
+   },
+   "non_human_rows": 841,
+   "outcome_by_host": {
+    "human": {
+     "neg": 77,
+     "negative_share_of_scored": 0.1855,
+     "other": 0,
+     "pos": 338,
+     "scored": 415
+    },
+    "non_human": {
+     "neg": 366,
+     "negative_share_of_scored": 0.4352,
+     "other": 0,
+     "pos": 475,
+     "scored": 841
+    }
+   },
+   "rows_after": 415,
+   "rows_before_host_filter": 1256
+  },
+  "mhc_classII_binding": {
+   "non_human_hosts": {},
+   "non_human_rows": 0,
+   "outcome_by_host": {
+    "human": {
+     "neg": 81,
+     "negative_share_of_scored": 0.6807,
+     "other": 0,
+     "pos": 38,
+     "scored": 119
+    },
+    "non_human": {
+     "neg": 0,
+     "negative_share_of_scored": null,
+     "other": 0,
+     "pos": 0,
+     "scored": 0
+    }
+   },
+   "rows_after": 119,
+   "rows_before_host_filter": 119
+  },
+  "tcell_classII": {
+   "non_human_hosts": {
+    "Bos taurus Holstein-Friesian": 10,
+    "Capra hircus (domestic goat)": 6,
+    "Mus musculus A/J": 3,
+    "Mus musculus B10.S": 4,
+    "Mus musculus BALB/c": 278,
+    "Mus musculus C3H": 2,
+    "Mus musculus C3H/He": 1,
+    "Mus musculus C57BL/6": 11,
+    "Mus musculus CBA": 59,
+    "Mus musculus SJL": 5,
+    "Mus musculus Swiss": 5,
+    "Mus musculus TO": 119,
+    "Sigmodon (cotton rat)": 5
+   },
+   "non_human_rows": 508,
+   "outcome_by_host": {
+    "human": {
+     "neg": 111,
+     "negative_share_of_scored": 0.3712,
+     "other": 0,
+     "pos": 188,
+     "scored": 299
+    },
+    "non_human": {
+     "neg": 327,
+     "negative_share_of_scored": 0.6437,
+     "other": 0,
+     "pos": 181,
+     "scored": 508
+    }
+   },
+   "rows_after": 299,
+   "rows_before_host_filter": 807
+  }
+ },
+ "note": "one label set per assay family, families never pooled, assay host restricted to human (D47)",
  "sets": {
   "bcell_linear": {
-   "assay_rows_mapped": 491,
+   "assay_rows_mapped": 236,
    "counts": {
     "F": {
      "mixed": 0,
      "neg": 25,
-     "pos": 78,
-     "windows": 103
+     "pos": 76,
+     "windows": 101
     },
     "H": {
-     "mixed": 49,
-     "neg": 29,
-     "pos": 1,
+     "mixed": 0,
+     "neg": 31,
+     "pos": 48,
      "windows": 79
     }
    },
@@ -187,7 +284,7 @@
      },
      "256": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "26": {
@@ -201,7 +298,7 @@
       "unambiguous": "neg"
      },
      "278": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
@@ -213,11 +310,6 @@
      "286": {
       "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "pos"
-     },
-     "288": {
-      "n_neg_assays": 0,
-      "n_pos_assays": 9,
       "unambiguous": "pos"
      },
      "291": {
@@ -332,7 +424,7 @@
      },
      "388": {
       "n_neg_assays": 0,
-      "n_pos_assays": 5,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "391": {
@@ -343,11 +435,6 @@
      "396": {
       "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "pos"
-     },
-     "400": {
-      "n_neg_assays": 0,
-      "n_pos_assays": 3,
       "unambiguous": "pos"
      },
      "401": {
@@ -362,7 +449,7 @@
      },
      "421": {
       "n_neg_assays": 0,
-      "n_pos_assays": 4,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "426": {
@@ -538,399 +625,399 @@
     },
     "H": {
      "1": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "101": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "103": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "11": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "111": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "113": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 5,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "121": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "123": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 30,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 29,
+      "unambiguous": "pos"
      },
      "131": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "133": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "141": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "143": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "151": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "153": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 4,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "181": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "183": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "191": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "193": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 29,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "21": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "213": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "223": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "253": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "261": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "303": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "31": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "311": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "313": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "323": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "333": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "341": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "343": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "351": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "353": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "361": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "363": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "371": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "373": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "381": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "383": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "401": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "403": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "41": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "411": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "413": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "421": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "423": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "431": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "433": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "453": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "461": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "463": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "491": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "493": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "501": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "503": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "51": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "511": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "513": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "521": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "523": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "531": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "533": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "543": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "551": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "553": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "561": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "563": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 4,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "571": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "573": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 4,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "581": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "583": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "591": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "61": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "71": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "73": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "81": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "83": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "91": {
-      "n_neg_assays": 4,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "93": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      }
     }
    }
@@ -1463,187 +1550,187 @@
    }
   },
   "tcell_classII": {
-   "assay_rows_mapped": 465,
+   "assay_rows_mapped": 128,
    "counts": {
     "F": {
-     "mixed": 53,
-     "neg": 38,
-     "pos": 13,
-     "windows": 104
+     "mixed": 2,
+     "neg": 45,
+     "pos": 55,
+     "windows": 102
     },
     "H": {
-     "mixed": 33,
-     "neg": 13,
+     "mixed": 0,
+     "neg": 8,
      "pos": 2,
-     "windows": 48
+     "windows": 10
     }
    },
    "labels": {
     "F": {
      "101": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "106": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "111": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "116": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "121": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "126": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "131": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "136": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "141": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "146": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "151": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "156": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "16": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "161": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "166": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "171": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "176": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "181": {
       "n_neg_assays": 0,
-      "n_pos_assays": 2,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "186": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "191": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "196": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "201": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "206": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "21": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "211": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "216": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "221": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "226": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "231": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "236": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "241": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "246": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "251": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "254": {
       "n_neg_assays": 0,
@@ -1652,61 +1739,61 @@
      },
      "256": {
       "n_neg_assays": 0,
-      "n_pos_assays": 4,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "26": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "261": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "281": {
       "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "286": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "288": {
-      "n_neg_assays": 10,
-      "n_pos_assays": 24,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "291": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "296": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "301": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "306": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "31": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "311": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
@@ -1716,132 +1803,132 @@
       "unambiguous": "pos"
      },
      "316": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "321": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "326": {
       "n_neg_assays": 1,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "331": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "336": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "341": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "346": {
       "n_neg_assays": 1,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "351": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "356": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "36": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 2,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "361": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "366": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "371": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "376": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "381": {
       "n_neg_assays": 0,
-      "n_pos_assays": 2,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "386": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "391": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "396": {
       "n_neg_assays": 0,
-      "n_pos_assays": 2,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "401": {
       "n_neg_assays": 0,
-      "n_pos_assays": 2,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "41": {
-      "n_neg_assays": 3,
+      "n_neg_assays": 2,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "421": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 4,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "426": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "n_neg_assays": 1,
+      "n_pos_assays": 0,
+      "unambiguous": "neg"
      },
      "431": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
+      "n_neg_assays": 0,
+      "n_pos_assays": 1,
+      "unambiguous": "pos"
      },
      "436": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "441": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "446": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
@@ -1851,132 +1938,127 @@
       "unambiguous": "neg"
      },
      "451": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "456": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "46": {
       "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "461": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "466": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "471": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "476": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "481": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "486": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "491": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "496": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "501": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "506": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "51": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 4,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "511": {
       "n_neg_assays": 0,
-      "n_pos_assays": 2,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "516": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "521": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "526": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "531": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "536": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "56": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 1,
       "unambiguous": "mixed"
      },
      "61": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 1,
       "unambiguous": "mixed"
      },
      "66": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
      "71": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "76": {
-      "n_neg_assays": 1,
+      "n_neg_assays": 0,
       "n_pos_assays": 1,
-      "unambiguous": "mixed"
+      "unambiguous": "pos"
      },
      "81": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
@@ -1985,18 +2067,13 @@
       "n_pos_assays": 1,
       "unambiguous": "pos"
      },
-     "86": {
-      "n_neg_assays": 1,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
      "91": {
       "n_neg_assays": 0,
-      "n_pos_assays": 3,
+      "n_pos_assays": 1,
       "unambiguous": "pos"
      },
      "96": {
-      "n_neg_assays": 2,
+      "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      }
@@ -2007,208 +2084,28 @@
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
-     "103": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
      "11": {
       "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
-     },
-     "113": {
-      "n_neg_assays": 5,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "123": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 5,
-      "unambiguous": "mixed"
-     },
-     "133": {
-      "n_neg_assays": 7,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "143": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "153": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "183": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "193": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
      },
      "21": {
       "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
-     "213": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "223": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "253": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "303": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
      "31": {
       "n_neg_assays": 0,
       "n_pos_assays": 1,
       "unambiguous": "pos"
-     },
-     "313": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "323": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "333": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "343": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "353": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "363": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "373": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
-     },
-     "383": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "403": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
      },
      "41": {
       "n_neg_assays": 0,
       "n_pos_assays": 1,
       "unambiguous": "pos"
      },
-     "413": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "423": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "433": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "453": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
-     },
-     "463": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "493": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "503": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
      "51": {
       "n_neg_assays": 1,
-      "n_pos_assays": 0,
-      "unambiguous": "neg"
-     },
-     "513": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "523": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
-     },
-     "533": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "543": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 3,
-      "unambiguous": "mixed"
-     },
-     "553": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 4,
-      "unambiguous": "mixed"
-     },
-     "563": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "573": {
-      "n_neg_assays": 4,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
-     "583": {
-      "n_neg_assays": 4,
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
@@ -2227,20 +2124,10 @@
       "n_pos_assays": 0,
       "unambiguous": "neg"
      },
-     "83": {
-      "n_neg_assays": 2,
-      "n_pos_assays": 2,
-      "unambiguous": "mixed"
-     },
      "91": {
       "n_neg_assays": 1,
       "n_pos_assays": 0,
       "unambiguous": "neg"
-     },
-     "93": {
-      "n_neg_assays": 3,
-      "n_pos_assays": 1,
-      "unambiguous": "mixed"
      }
     }
    }

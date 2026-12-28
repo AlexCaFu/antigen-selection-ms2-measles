@@ -5,7 +5,7 @@ L=json.load(open("leak_positions.json"))
 COL={"el_pos":"#b22222","ba":"#1f4e79","el_dec":"#999999"}
 LAB={"el_pos":"Eluted-ligand positive","ba":"Binding-affinity row","el_dec":"Eluted-ligand decoy"}
 fig,axes=plt.subplots(2,1,figsize=(7.0,2.9))
-for ax,prot,title in zip(axes,("H","F"),("Haemagglutinin","Fusion protein")):
+for ax,prot,title in zip(axes,("H","F"),("Hemagglutinin","Fusion protein")):
     d=L[prot]; n=d["n_windows"]; hits=d["hits"]
     ax.hlines(0,1,n,color="#dddddd",lw=5,zorder=1)
     for k in ("el_dec","ba","el_pos"):

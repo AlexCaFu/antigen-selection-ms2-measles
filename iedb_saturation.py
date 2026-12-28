@@ -1,11 +1,11 @@
 # Saturation of the curated IEDB linear epitope record over the project's own
-# haemagglutinin and fusion protein consensus.
+# hemagglutinin and fusion protein consensus.
 #
 # This is a measurement of the validation substrate, made for the 2026 project's
 # final report against protocol objective 5. It is not a manuscript two result.
 # An earlier measurement of the same quantity was made on a fourteen antigen
 # subset against UniProt reference records that differ from this project's
-# register, in particular AAF85673.1 for measles haemagglutinin, so its figures
+# register, in particular AAF85673.1 for measles hemagglutinin, so its figures
 # were not quotable. This recomputation uses the project consensus and the
 # project's own retrieved record.
 #

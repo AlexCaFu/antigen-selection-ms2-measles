@@ -93,22 +93,70 @@ python3 iedb_epitopes/allele_matched_external.py
 echo
 echo "== python external arm at the residue-disjoint unit"
 python3 iedb_epitopes/external_thinned.py
+# the same arm on hemagglutinin, testable in the antibody family once the assay host
+# is restricted to human (D48)
+PROT=H python3 iedb_epitopes/external_thinned.py
+# controls for the central claim: the pooled set at the residue class unit, and every
+# panel molecule scored alone. Added after the v5 review found both were missing.
+python3 iedb_epitopes/central_claim_controls.py
+# what the design can and cannot detect: the tie floor on the attainable p value, and
+# the detectable area at 80 percent power at the observed class sizes.
+python3 iedb_epitopes/design_sensitivity.py
+# separates label construction from sample size in the detection gap (D46)
+REPS=500 python3 iedb_epitopes/construction_vs_power.py
+
+echo "== derived deposits: per-locus medians and the low-draw Monte Carlo range"
+python3 locus_summary.py
+python3 iedb_epitopes/mc_error_check.py
+
+echo "== control: the pooled arm under the same host rule as the family arms"
+python3 iedb_epitopes/pooled_host_control.py   # 500 is the replicate count the manuscript cites; the script's own default is lower
 echo
 echo "== python manuscript figures"
 python3 figures/src/make_figures.py
+
+# The manuscript references ../figures_v4/, not figures/. Copying is not optional:
+# a figure left behind there lags the labels it was drawn from, silently.
+echo "== syncing the manuscript figure copies"
+python3 - <<'SYNC'
+import hashlib, os, shutil
+src, dst = "figures", os.path.join("..", "figures_v4")
+if not os.path.isdir(dst):
+    print("   no ../figures_v4 beside the deposit, nothing to sync"); raise SystemExit(0)
+def h(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
+changed = []
+for f in sorted(os.listdir(src)):
+    if not (f.startswith("fig") and f.endswith(".png")): continue
+    a, b = os.path.join(src, f), os.path.join(dst, f)
+    if not os.path.exists(b) or h(a) != h(b):
+        shutil.copy2(a, b); changed.append(f)
+print("   %d figure(s) refreshed in ../figures_v4" % len(changed))
+for f in changed: print("     " + f)
+SYNC
 echo
 echo "== base R reimplementation"
 # The output is written to a temporary file and copied into place once. Streaming
 # it into the folder with tee fails on a cloud-synced directory, where each
 # incremental write can time out.
-rout=$(mktemp "${TMPDIR:-/tmp}/rverify.XXXXXX")
-Rscript R/verify_all.R > "$rout" 2>&1 || rstatus=$?
-cat "$rout"
-cp "$rout" R/r_verification_output.txt
-rm -f "$rout"
-if [ -n "${rstatus:-}" ]; then
-  echo "   base R exited with status $rstatus, see above"
-  exit "$rstatus"
+# The deposited R output is evidence. It is replaced only by a successful run: a
+# machine without R previously overwrote a real 33 line verification with the single
+# line "Rscript: not found", and that failure was committed. See D51.
+if ! command -v Rscript >/dev/null 2>&1; then
+  echo "   Rscript not found on this machine."
+  echo "   The deposited R/r_verification_output.txt is left untouched, and"
+  echo "   compare_r_output.py below checks python against it."
+  echo "   To regenerate it, run this script where R is installed."
+else
+  rout=$(mktemp "${TMPDIR:-/tmp}/rverify.XXXXXX")
+  Rscript R/verify_all.R > "$rout" 2>&1 || rstatus=$?
+  cat "$rout"
+  if [ -n "${rstatus:-}" ]; then
+    echo "   base R exited with status $rstatus, see above"
+    rm -f "$rout"
+    exit "$rstatus"
+  fi
+  cp "$rout" R/r_verification_output.txt
+  rm -f "$rout"
 fi
 echo
 echo "== implementation comparison, python against stored artefacts"

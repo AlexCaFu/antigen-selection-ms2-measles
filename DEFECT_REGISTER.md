@@ -1205,3 +1205,745 @@ its window-unit areas reproduce the deposited file exactly before computing
 anything at the new unit.
 
 Impact: none on any reported value. The self-check is now part of the script.
+
+## D35. The percentile threshold axis is definitional at both units
+
+Windows are selected strictly below a cut on one monotone aggregated score, so
+four increasing cuts give four nested sets. For nested A inside B the Jaccard
+index is exactly the ratio of their sizes, and the tabulated axis value is the
+median of the six pairwise ratios. The axis therefore carries no information
+beyond selection size, which section 3.2 already reports separately.
+
+Verified by recomputation at both units. Class II haemagglutinin selects 116,
+189, 447 and 533 windows at cuts of 1, 2, 10 and 20, whose median pairwise ratio
+is 0.3887 against the reported 0.3887; those selections cover 397, 526, 613 and
+616 residues, whose median pairwise ratio is 0.8043 against the reported 0.8043.
+Class II fusion protein selects 106, 157, 357 and 439 windows, median ratio
+0.3987 against the reported 0.3987, covering 386, 430, 518 and 550 residues,
+median ratio 0.8060 against the reported 0.8060. All four match exactly.
+
+The nesting argument holds identically for class I, whose tabulated values are
+0.5217 and 0.4897 at window level; the class I cache is keyed differently and
+the direct recomputation was not run.
+
+The reported reversal between units is therefore the difference between a window
+count ratio and a residue coverage ratio, where coverage saturates at 616 of 617
+and 550 of 550 residues. It is not a finding about which regions a pipeline
+returns. The cut changes content in one direction only, by admitting more
+windows.
+
+Found by the review team of 27 December 2026 and reproduced here.
+
+Impact: the threshold axis is removed from the cross-axis comparison in Table 2
+and Figure 2 and reported as a size axis. The reversal claim is withdrawn from
+the abstract, section 3.2, the discussion and the conclusions. One of the four
+axes is lost, which is the correct outcome: it was never an axis.
+
+## D36. An interpretation that the choice of analysis unit reverses
+
+Found by: inspection of the regenerated Figure 5, which prompted depositing the
+window-unit area for the matched configuration in every family.
+
+Section 3.5 reported that in the T cell class II family the matched single-molecule
+rank falls near the bottom of the eight configurations, and explained this by noting
+that those labels were not measured on HLA-DRB1*01:01. The explanation was attached
+to a value that the choice of unit reverses. At the residue-class unit the matched
+rank is sixth of eight at 0.4318; at the window unit it is first of eight at 0.6761.
+That family has two evaluable classes carrying five and three positive observations.
+
+Changed a reported description, and added a reported value. The text now states the
+disagreement between the units, contrasts it with the MHC class II binding family,
+where three classes and 27 positive windows give almost the same ordering at both
+units, and offers no interpretation of the ordering. No previously reported number
+was wrong.
+
+Deposited: results/external_thinned.json now carries area_window for every
+configuration in every family. The 21 values that external_validity_stratified.json
+also holds reproduce it exactly.
+
+## D37. Sentences and a table left stale by the residue-class rebuild
+
+Found by: correspondence audit of the rebuilt manuscript against the deposited code
+and result files, run after the rebuild rather than before it.
+
+Four defects, none of which changed a computed value.
+
+The Introduction still said the grid varies four axes. The percentile cut had been
+withdrawn as an axis under D35, and the Abstract and the Limitations had both been
+updated to three. Corrected to three.
+
+Table 1 was titled "Resolution for every scoring configuration" and did not contain
+the matched single-molecule configuration, which by then appeared in Figures 5, 6 and
+8 and in the external table. The caption therefore claimed more than the table held.
+The row was added at 0.2444.
+
+Table 1 was never cited anywhere in the body. A citation was added in section 3.1,
+where resolution is reported.
+
+The table of record and haplotype draws in section 3.3 carried no number, no caption
+and no citation. It is now Table 3, with a caption, cited from section 3.3. The
+external agreement table became Table 4, and the two references to it, one in the body
+and one in the caption of Figure 5, were repointed.
+
+A units error of my own was caught before it reached the manuscript. The resolution
+first deposited for the matched configuration was computed over the 101 labelled
+windows, while Table 1's other values are computed over every scored window. Tabulating
+0.6436 beside 0.3619 would have compared two different denominators. The deposited
+quantity is now over every scored window, and the three values Table 1 already carried
+reproduce from it exactly at 0.3619, 0.1847 and 0.0336.
+
+Deposited: results/external_thinned.json now carries resolution for every configuration.
+
+## D38. An undisclosed p value combination rule, replaced rather than disclosed
+
+Found by: the v5 review team, statistician pass, reading the deposited code against
+Methods 2.9.
+
+external_thinned.py passed the median of the per class permutation p values to Holm.
+That quantity is not a p value, it is severely conservative on three classes, and the
+Methods never stated it. The manuscript's own thesis is that undisclosed analytic
+choices change what a benchmark appears to show, and this undisclosed choice was the
+one most favourable to the manuscript's headline of non detection.
+
+It is replaced, not merely disclosed. Family significance is now a stratified label
+permutation: labels are permuted within every evaluable residue class simultaneously in
+each of 10,000 draws, the median area across classes is recomputed, and the observed
+median is compared with its own permutation distribution. One set of draws is shared by
+every configuration in a family so that Holm is applied to comparable tests. No
+combination rule is needed and no independence between classes is assumed, which matters
+because 99 of the 106 assay rows that carry a label come from one reference.
+
+The fast path uses midranks and was verified two ways: the recomputed median statistic
+reproduces the deposited area_median for all 24 rows, and the headline p was recomputed
+with the original pairwise routine, giving 0.0094 against the deposited 0.0094.
+
+Changed reported values. On the MHC class II binding family the smallest Holm adjusted
+value moves from 1.0000 to 0.0752, for the matched configuration, whose uncorrected
+stratified p is 0.0094. The substantive conclusion is unchanged: nothing reaches 0.05
+after correction in any family. A second defect was found while fixing this: area_median
+was the median of class areas already rounded to four places, which moved the last digit
+on one configuration. Medians are now taken at full precision.
+
+## D39. Two controls the central claim needed, neither previously run
+
+Found by: the v5 review team, biomedical and statistician passes.
+
+Control 1. The reported detection was a window unit result and the reported non
+detection a class unit result, so the contrast carrying the paper's central claim
+crossed two units. The pooled construction is now analysed at the residue class unit
+under the same stratified test. Six of eight configurations survive Holm, the smallest
+being 0.0024, against a smallest of 0.0752 for the per family labels at the same unit
+and the same test. The claim that label construction changes the verdict is therefore
+demonstrated at one unit rather than across two. The pooled set is better balanced, 64
+positive against 48 negative where the family set is 27 against 74, so part of the gap
+is power and the text says so.
+
+Control 2. The matched comparison set one molecule against statistics taken over a panel
+of 27 without scoring the other 26 alone, so the design could not separate a molecule
+that matches the assay from any single molecule beating an extreme value statistic over
+27. Every panel molecule is now scored alone. HLA-DRB1*01:01, the molecule the labels
+were measured on, ranks 1 of 27 at the window unit but 6 of 27 at the class unit, and
+four molecules it was never measured on have lower stratified p values: DRB5*01:01 at
+0.0046, DRB1*04:01 at 0.0047, DRB1*15:01 at 0.0072 and DRB1*04:05 at 0.0088, against
+0.0094 for the assayed molecule. DR molecules have a higher median area than DQ, 0.6582
+against 0.4988, with DP intermediate at 0.5825, but the distributions overlap and no
+clean separation by locus exists.
+
+Changes a reported claim. The matched molecule result is not supported at the unit used
+for inference. What the data support is that single molecules generally outperform panel
+aggregates and that the assayed molecule is among the better ones without being
+distinguishable from several it was never measured on.
+
+Deposited: results/central_claim_controls.json, from iedb_epitopes/central_claim_controls.py.
+
+## D40. Whether the test is valid, which no reimplementation can establish
+
+Found by: the author, asking what would strengthen the two implementation claim of
+section 2.11.
+
+Section 2.11 states correctly that the Python and R implementations are independent in
+code path and language only, and that agreement between them verifies transcription and
+arithmetic rather than design. Two analyses were added that test the inference instead,
+neither of which a third implementation would have provided.
+
+The tie floor. Scores in this grid differ in resolution by more than an order of
+magnitude, from 0.0336 to 1.0000. A heavily tied score gives a lumpy permutation
+distribution, and a two-sided test on such a distribution can be conservative enough that
+no arrangement of the labels would reject, which would make the reported non detection
+uninformative. Computed for every configuration: the smallest attainable Holm adjusted
+value is 0.0008 for seven configurations and 0.0012 for the count of alleles below rank
+10, the most degenerate score in the grid. Every configuration can therefore reach
+significance, and the non detections are informative rather than artefacts of the test.
+
+The detectable effect. Section 5 asserted that a design of this size can detect a large
+discrimination effect and not a weak one without saying where the boundary lies. At the
+observed class sizes, with untied scores, the area detectable at 80 percent power is
+0.726 uncorrected and 0.783 after Holm for the MHC class II binding family, 0.824 and
+0.886 for the T cell class II family, and 0.717 and 0.770 for the antibody family. The
+largest observed median in the binding family is 0.7148 for the matched configuration,
+which lies below the 0.783 the design would need. The non detection is therefore
+quantified rather than asserted.
+
+Changed a reported claim: section 5 now states the boundary instead of asserting that one
+exists. No previously reported value changed.
+
+Deposited: results/design_sensitivity.json from iedb_epitopes/design_sensitivity.py. The
+runner was also corrected, since it did not invoke central_claim_controls.py and so did
+not reproduce two quantities the manuscript reports. That was audit finding A2.
+
+## D41. Reported p values were Monte Carlo noise in their last two digits
+
+Found by: an independent reimplementation written from the Methods text alone, with every
+existing implementation of this analysis withheld from it.
+
+That reimplementation reproduced every deterministic quantity exactly: three evaluable
+residue classes on the MHC class II binding family, class areas 0.7510, 0.6154 and 0.7148,
+and a median of 0.7148. It returned 0.0082 for the matched configuration where this
+analysis reported 0.0094, and attributed the difference to the random generator rather
+than to the code.
+
+Checked and confirmed. At 10,000 draws the matched configuration returns 0.0093 under
+random.Random, 0.0087 under numpy default_rng and 0.0106 under numpy RandomState, all at
+seed 42, and 0.0086 to 0.0112 across four further seeds. The Monte Carlo 95 percent
+interval on 0.0094 at that draw count is 0.0075 to 0.0113, so the fourth decimal and part
+of the third carried no information. Four decimal places on such a value is false
+precision, and this project's own standard is that a result which moves with the seed is
+not a result. The two implementation agreement of section 2.11 could not detect this,
+because Python and R were both run at the same draw count and both inherited the same
+error.
+
+Repaired by raising the draw count to 1,000,000 in external_thinned.py and
+central_claim_controls.py, and by depositing the 95 percent Monte Carlo half width beside
+every p value so that the reported precision can be checked rather than assumed. At that
+count two independent generators agree to within 0.0002 on every configuration. Making
+this affordable required two changes that are also more faithful to the stated design:
+class midranks are computed once rather than per draw, which is exact and was verified
+against the pairwise form, and the draws are generated once per family and scored against
+every configuration in a single pass, which is what sharing the draws means.
+
+Changed reported values. Every area is unchanged, as it must be, since areas are
+deterministic. Every p value moved in the third or fourth digit, and every ordering and
+every Holm verdict was preserved except one: ESM-2 650M and the count of alleles below
+rank 10 exchange positions, and at the new draw count they differ by 0.0008 with a half
+width of 0.0006 each, so they are reported as not separable rather than ordered. The
+matched configuration moves from 0.0094 to 0.0100 and its adjusted value from 0.0752 to
+0.0799; the pooled control's smallest adjusted value moves from 0.0024 to 0.0011 and its
+attribution from the largest checkpoint to the matched rank, because several
+configurations had been pinned at the old floor of one draw in ten thousand and their
+ordering there was arbitrary. Nothing crosses 0.05 that did not before.
+
+Deposited: results/external_thinned.json and results/central_claim_controls.json, both at
+1,000,000 draws with half widths.
+
+## D42. The multiplicity family is itself a specification choice
+
+Found by: the same reimplementation, which observed that the Methods never define what
+makes a family.
+
+Correcting across the eight configurations as one family gives the matched configuration
+an adjusted value of 0.0799. Correcting within two families of four, separating the
+language model checkpoints from the rules derived from binding predictions, gives 0.0400.
+The verdict at the conventional threshold turns on a grouping that no prespecification
+fixed in print, which is the effect this manuscript documents elsewhere, now appearing in
+its own analysis.
+
+The family of eight is retained because it is the grouping used throughout, and because
+selecting the grouping after seeing which one yields significance is precisely the
+behaviour under study. The sensitivity is now computed inside external_thinned.py and
+deposited as holm_under_two_families_of_four, so it is a value read from a file rather
+than an assertion, and it is stated in the limitations.
+
+Changed a reported claim, not a reported value.
+
+## D43. Locus medians were window-unit values in a class-unit passage
+
+Found by: recomputation of the single-molecule control while repairing D41.
+
+Section 3.6 moves to the residue-class unit, then gives locus medians of 0.6582 for DR,
+0.4988 for DQ and 0.5825 for DP with no unit named. Those are window-unit values. At the
+residue-class unit the same comparison gives 0.6478, 0.5040 and 0.5819. A reader would
+have taken the first set as class-unit values, because the preceding sentence is at that
+unit. This is the same defect class as the resolution denominator caught in D37.
+
+Repaired by naming the unit and reporting both sets, with the class-unit ranges. The
+conclusion is unchanged: the three distributions overlap at either unit and no separation
+by locus holds.
+
+Changed a reported description. The values themselves were correct for the unit they were
+computed at.
+
+## D44. The single-molecule control listed four molecules where its own rank implied five
+
+Found by: recomputation while repairing D41.
+
+Section 3.6 stated that the assayed molecule ranks sixth of 27 at the residue-class unit
+and then listed four molecules with smaller stratified p values. Sixth of 27 means five
+molecules stand ahead of it. The omitted molecule is the DPA1*03:01/DPB1*04:02
+heterodimer at 0.0088, and its omission mattered beyond arithmetic, because it is the only
+non-DR molecule among the five and therefore bears directly on the claim in the next
+sentence that no separation by locus holds.
+
+Repaired by listing all five. Changed a reported value, since the count was wrong.
+
+## D45. The manifest was built by hand and had drifted from the deposit
+
+Found by: the integrated audit, findings A1 and A2.
+
+MANIFEST.sha256 listed 1,952 files where the deposit held 2,030 tracked ones. Two files
+were absent from it, four digests no longer matched, and seven entries named figures that
+had been renamed and no longer existed, so run_verification.sh reported CHANGED on every
+run and the report was ignored because it was always wrong. A manifest that always fails
+verifies nothing. Separately, the runner never invoked central_claim_controls.py, so two
+quantities the manuscript reports were not reproduced by the verification script.
+
+Repaired by make_manifest.py, which takes the deposit from git rather than from a
+directory walk, so ignored caches and stray files cannot enter it and renames cannot leave
+stale entries, and which reports what was added, removed or changed on every run. The
+runner now invokes central_claim_controls.py and design_sensitivity.py. The manifest check
+passes on 2,034 files with none changed and none missing, and results/external_thinned.json
+reproduces byte for byte at 1,000,000 draws, which is what makes the manifest worth
+checking.
+
+Seven tracked figure files remain pending a staged deletion; they are renames that have
+not been committed, and make_manifest.py names them on every run until they are.
+
+Changed no reported value.
+
+## D46. The detection gap was attributed to label construction without separating it from size
+
+Found by: the mandatory claim and design audit, gate 1, run on the retitled version.
+
+The manuscript contrasts two label constructions at one unit under one test. The pooled
+construction leaves six of eight configurations surviving correction and the single family
+construction leaves none, and section 3.5 attributes the change to which assay rows are
+allowed to supply a label. That section already concedes that the pooled set is larger in
+positives and differently balanced, 64 against 48 where the family set is 27 against 74,
+and that part of the gap is therefore power. The concession was a sentence, not a
+measurement, and the title and conclusions did not carry it.
+
+The two explanations were separated by holding the construction fixed and removing the
+size advantage. Positives were drawn at random from the pooled set down to 27, the count
+the family set carries, with all 48 pooled negatives kept, and the whole pipeline rerun:
+the same eight configurations, the same residue class unit, the same evaluability rule,
+the same stratified permutation and the same Holm family. The subsample matches the family
+set on evaluable class count, median three, and is at a power disadvantage to it, forming
+1,296 discordant pairs against 1,998.
+
+Across 500 subsamples, at least one configuration survives correction in 349, which is
+69.8 per cent, with a median of one survivor and a median smallest adjusted value of
+0.0232. Equalising the positive count therefore does not erase the pooled construction's
+detection, and the gap is not an artefact of how many positives each construction carries.
+
+The same run bounds the claim in the other direction. Zero survivors occurs in 151 of the
+500 size-matched subsamples, 30.2 per cent. The family set's zero therefore lies near the
+thirtieth percentile of what the pooled construction itself returns at matched size, so a
+single observation of non detection is not by itself evidence that construction rather
+than sampling produced it. The design demonstrates that a change of construction can
+reverse the verdict, and does not establish that construction decides it.
+
+Changed a reported claim. No reported value changed. The title verb and the corresponding
+sentences in the abstract and conclusions overstate what this design separates, and are
+listed for repair in the audit register rather than altered during the audit.
+
+Each configuration's p value in this control carries Monte Carlo error at 20,000 draws, so
+individual replicates near the corrected threshold can flip; the reported fraction is an
+aggregate over 500 replicates and is not sensitive to that.
+
+Deposited: results/construction_vs_power.json from iedb_epitopes/construction_vs_power.py.
+
+## D47. The T cell class II family is majority murine and is scored against a human HLA panel
+
+Found by: the gap-rule virology and computational immunology pass of the review team,
+from the source references; confirmed here at row level from this deposit's own cached
+IEDB responses.
+
+The retrieval constraint binds the antigen's source organism and nothing else. No filter
+restricts the assay host or the MHC to human, and the words host, species, mouse, murine
+and H-2 appear nowhere in the Methods or Results. Every labelled window is then scored by
+percentile ranks aggregated over a 27 molecule human HLA panel, and by HLA-DRB1*01:01 in
+particular.
+
+Joining the rows that supply fusion protein labels to host_organism_name through
+pubmed_id, in iedb_epitopes/assays_tcell.json, assays_bcell.json and assays_mhc.json:
+
+| family | rows supplying F labels | non-human share |
+|---|---|---|
+| MHC class II binding | 106 | 0.0 per cent |
+| antibody binding | 123 | 17.3 per cent |
+| T cell class II | 277 | 57.4 per cent |
+
+The T cell class II family's largest contributor, reference 7870057, supplies 123 of 277
+rows and is a BALB/c H-2d mouse immunisation over 108 overlapping pentadecapeptides of the
+fusion protein. Reference 1710646 adds 7 rows in CBA mice and 2212993 adds 12 rows that
+are 92 per cent murine. The same assay file carries 274 rows whose MHC restriction string
+is H2-d class II and 62 whose string is H2-k class II. A murine H-2 restricted T cell
+outcome is not predictable by a human HLA class II method, so for the majority of that
+family the predictor and the label describe different restriction systems.
+
+The headline family is unaffected. All 106 rows supplying the MHC class II binding labels
+are human, so the central claim and every number in section 3.5's binding paragraph stand
+as reported. The antibody family is 17.3 per cent non-human, which matters less because
+antibody epitopes carry no MHC restriction, but the host is still not what the manuscript
+implies.
+
+Changes a reported result. The T cell class II block of Table 4, the T cell paragraph of
+section 3.5 and the training-overlap speculation in section 5 rest on a family that is
+majority murine. The arm needs a host constraint and a rerun, or it needs to be reported
+as what it is. A simpler explanation for the T cell ordering than the one section 5 offers
+is now available.
+
+Deposited: the join is reproducible from iedb_epitopes/assays_*.json and
+results/claim_design_audit.json. The per-row host field was present in the cache
+throughout and was never read.
+
+## D48. Repair of D47, and what restricting the assay host changed
+
+The host constraint of D47 was applied at the point where labels are formed, in
+build_labels_stratified.py, and to the provenance audit so that the two agree. Rows are
+kept only where host_organism_name begins Homo sapiens.
+
+What it removes: 508 of 807 T cell class II rows, 841 of 1,256 antibody rows, and none of
+the 119 MHC class II binding rows.
+
+The MHC class II binding family is unchanged in every respect. It carries the same 101
+labeled windows, 27 positive and 74 negative, the same three evaluable classes at (13,19),
+(7,26) and (5,27), and every area, p value and adjusted value in it reproduces to the last
+digit, including the matched configuration at 0.7148 with p 0.0100 and Holm 0.0799. The
+central claim of the paper rests on that family and is untouched.
+
+The constraint does more than remove rows, and this was not anticipated. Non-human rows
+return a negative outcome in 43.5 per cent of the antibody table against 18.6 per cent for
+human rows, and 61.5 per cent against 44 per cent in the T cell table. They therefore
+disagreed with human rows on the same window and forced it into the excluded mixed
+category. Removing them resolves those windows:
+
+| set | before | after |
+|---|---|---|
+| fusion protein, T cell class II | 13 pos, 38 neg, 51 windows | 55 pos, 45 neg, 100 windows |
+| fusion protein, antibody | 78 pos, 25 neg | 76 pos, 25 neg |
+| hemagglutinin, antibody | 1 pos, 29 neg, 49 mixed | 48 pos, 31 neg, 0 mixed |
+
+Two reported results change as a consequence. The T cell class II family moves from two
+evaluable classes with as few as three positive observations to three classes at (18,13),
+(19,14) and (14,17), and its detectable area at 80 per cent power improves from 0.886 to
+0.740 after correction. It still detects nothing, which the larger and balanced set makes
+a more informative non detection than the earlier one.
+
+Hemagglutinin becomes testable in the antibody family, 48 positive against 31 negative
+across three evaluable classes, and is reported in Table 4. Every one of those classes
+holds exactly three positive observations, the evaluability minimum, so the arm is thin
+and is reported with its range. The statements that hemagglutinin carries at most two
+positive labels in any family and that the external arm rests on fusion protein alone were
+true of the unfiltered label set and are false of this one. Both have been removed.
+
+Provenance concentration rises, because the references the constraint removes are the
+non-human ones. The T cell family now draws on five references with the largest supplying
+107 of 118 rows, and the antibody family on three with the largest supplying 99 of 101.
+That is reported in section 3.5.
+
+external_thinned.py was parameterised by protein so the hemagglutinin arm uses the same
+code path, the same unit, the same test and the same correction as the fusion protein
+arms, and its window-unit self-check was made protein-aware, which caught the first
+attempt comparing hemagglutinin areas against fusion protein's deposited values.
+design_sensitivity.py now reads evaluable class sizes from the deposit rather than from
+written-in constants, which had become wrong the moment the class sizes changed.
+
+Deposited: results/external_thinned_H.json, and the host_constraint block of
+results/external_labels_stratified.json recording what was removed and from which hosts.
+
+## D49. An import silently overwrote a results file with degenerate values
+
+Found by: a numeric traceability sweep over the manuscript after the D48 repairs, which
+reported four control p values as untraceable. They were untraceable because the file no
+longer held them.
+
+construction_vs_power.py imports central_claim_controls.py to reuse strat_test_many, and
+forces the draw count to one for the duration of the import so that the import does not
+pay for a million-draw analysis it never uses. Importing a script executes it, including
+its final write, so the import replaced results/central_claim_controls.json with a run at
+one draw. Every p value in it became 0.5 and every adjusted value 1.0. The file carried
+those values while the manuscript continued to cite the correct ones, and nothing failed:
+the runner reported no error, because no error occurred.
+
+This is the defect class the register calls silent coercion, arriving through module
+import rather than through arithmetic. It was introduced by the D46 work on the same day.
+
+Repaired on both sides. central_claim_controls.py now exits before its write when
+CCC_IMPORT_ONLY is set, and construction_vs_power.py sets that flag for the duration of
+the import and catches the resulting SystemExit, which otherwise terminated the caller
+without output. The file was regenerated and reproduces the hash it held before the
+overwrite, 8ab401f54451a2b0.
+
+Changed no reported value, because the manuscript was never updated from the corrupted
+file. Had the sweep run a day later, it would have been.
+
+## D50. The window-unit multiplicity family ran at the draw floor and its size was never stated
+
+Found by: the review team's numeric pass, confirmed here.
+
+Section 3.5 reported four adjusted values of 0.0007, 0.0007, 0.0010 and 0.0028 for the
+pooled window-unit comparison. Those came from holm_external_validity.json at 10,000
+draws, where the two smallest raw p values were one and two draws in ten thousand, which
+is the floor the count permits. A value at the floor is a statement that the test could
+not resolve it, not a measurement, and it was quoted to four decimals in a manuscript that
+states three sentences earlier that the fourth decimal at that count is noise. D41 raised
+the count for two other result files and left this one.
+
+The family size was also undisclosed. This correction runs over seven configurations,
+because the matched single-molecule configuration is not in the window-unit set, while
+every other correction in the paper runs over eight. Section 5 identifies the family
+definition as a specification choice that moves the verdict, so leaving one family size
+unstated was the defect that section warns about.
+
+Repaired by raising the count to 200,000, which puts the floor at five in a million rather
+than one in ten thousand, and by stating both the family size and the count in the text.
+The four values become below 0.0001, below 0.0001, 0.0001 and 0.0019. The verdict is
+unchanged: the same four survive and the same three do not. The count differs from the
+1,000,000 used for the stratified test because this is a separate analysis and a million
+draws here costs twelve minutes for no gain in the reported digits.
+
+Also repaired in the same pass: the span of class medians, the median range width and the
+maximum range width that section 3.5 and Figure 6 report were computed in prose from
+deposited rows but were not themselves deposited. external_thinned.py now deposits them
+per family as class_spread, so a reader can check them against a file.
+
+## D51. A failed R run was committed over a successful one, and the runner caused it
+
+Found by: running the deposit end to end on a machine without R, while repairing the
+review findings.
+
+run_verification.sh ran Rscript, copied whatever it produced into
+R/r_verification_output.txt, and only then checked the exit status. On a machine with no
+R, the copy therefore replaced the deposited verification with the single line
+"Rscript: not found", and that replacement was committed. The deposit has carried a
+failure message in place of its R evidence since commit d6ffdf8; the real 33 line output
+is in dade477. Section 2.11 claims two independent implementations, and for a reader
+checking that claim the file supporting half of it was an error message.
+
+Two repairs. The real output was restored from the earlier commit and verified rather than
+assumed: compare_r_output.py reports 76 deterministic quantities compared with 0
+disagreements, and 28 bootstrap bounds with a maximum deviation of 0.0104 against a seed
+envelope of 0.0193. The restored output remains valid because every quantity R checks
+comes from the consensus, the sampled sequences and the ESM scores, none of which the
+host constraint of D48 touched.
+
+The runner now treats the deposited output as evidence. It checks for Rscript first, says
+so and leaves the file alone when R is absent, and replaces the file only after a run that
+exits zero. A machine without R therefore verifies python against the deposited R output
+instead of destroying it.
+
+Changed no reported value.
+
+## D52 Manuscript text narrated its own correction history
+
+Eleven passages of the manuscript described what an earlier draft had done before
+stating what this analysis does: the estimator misnamed in section 2.4, the label route
+of section 2.8, two rejected unit definitions and a retired combining rule in section
+2.9, the percentile axis in section 3.2, the withdrawn overlap analysis in section 3.7,
+the resolved mixed windows in section 5, a superseded draw count in section 3.5, and a
+claim narrowed in section 3.6. A reader of the published article cannot check a draft
+they have never seen, and a methods section that argues with its own history reads as
+provisional.
+
+The passages were rewritten to state the method and its justification directly. Nothing
+substantive was dropped: the reason consecutive window starts are not the unit, the
+reason label runs are not the unit, the reason no combining rule is applied, the reason
+the percentile cut is not an axis, and the reason no class II overlap statistic exists
+all remain, now as statements about this design rather than about a former one. Two
+passages were reclassified rather than removed, because they were never draft history:
+the mixed windows that the host constraint resolves are a property of the pipeline, and
+the 10,000 draw floor is a property of Monte Carlo resolution. Both are now in the
+present tense.
+
+This register and the cover letter carry the correction history. The register is
+deposited and public, so the record is not lost by removing it from the article.
+
+Changed no reported value.
+
+## D53 Two manuscript figures lagged the labels they were drawn from
+
+make_figures.py writes into the deposit at figures/. The manuscript references
+../figures_v4/ in the parent folder, and nothing copied between the two. The host
+constraint of D48 changed the label counts, make_figures.py was rerun and wrote correct
+figures into figures/, and the copies the manuscript actually compiles were left at their
+pre-constraint state.
+
+Two of the eight had drifted. Figure 4 panel c and Figure 5 carry label counts in their
+panel headers, so both showed the unconstrained numbers: Figure 5 read 13 positive and 38
+negative for the fusion protein T cell family against 55 and 45 in the text, and 78
+against 76 positive in the antibody family. The remaining six are byte-identical between
+the two folders, because they are drawn from scores and the consensus rather than from
+labels, and the host constraint touched neither.
+
+This was found by rendering the built Word file and reading the figure page against the
+text, not by any check that compares numbers, because no check compares a number in the
+manuscript with a number drawn inside an image.
+
+Two repairs. The current figures were copied into figures_v4 and verified by checksum
+against the deposit, and the submission TIFFs were regenerated at 1200 dpi from the same
+drawing code. run_verification.sh now copies figures/ into ../figures_v4/ after
+make_figures.py and names every file it refreshes, so a stale copy is reported rather
+than compiled.
+
+Changed no reported value. Two figures now agree with the text that describes them.
+
+## D54 Section 5 reported provenance concentration with pre-constraint row counts
+
+Section 5 stated that one reference supplies 99 of 123 rows in the antibody family and
+123 of 277 in the T cell class II family. Those are row counts from before the host
+constraint of D48. The deposit records 99 of 101 antibody rows and 107 of 118 T cell
+rows after it, and section 3.5 carried those correct figures, so the manuscript
+contradicted itself between two sections.
+
+The error was not only numerical. The sentence ranked the families, calling the antibody
+family a weaker case of provenance concentration and the T cell family the weakest. After
+the constraint the antibody family is the most concentrated of the three, at a share of
+0.980 against 0.934 for the binding family and 0.907 for the T cell family. The sentence
+therefore reassured the reader in the wrong direction about the family that most needed
+the caveat.
+
+Found by comparing two sentences that report the same quantity, which is the
+one-quantity-two-descriptions check. The host constraint changed every row count in the
+paper, and this sentence sat in a section that was reviewed for its argument rather than
+recomputed.
+
+Repair. Section 5 now states 99 of the 101 antibody rows and 107 of the 118 T cell class
+II rows, and no longer ranks the families, because all three are concentrated to a
+similar degree.
+
+Changed two reported values, both in section 5.
+
+## D55 The runner overwrote a cited result with a lower-powered run
+
+The Conclusions and section 3.5 report that detection survives in 69.8 percent of 500
+size-matched subsamples and that zero survivors occur in 30.2 percent. Those values come
+from a run of construction_vs_power.py at 500 replicates. The script's own default is
+200, run_verification.sh invoked it without setting the replicate count, and the
+verification run therefore replaced the deposited result with a 200 replicate run giving
+68.5 percent and 31.5 percent.
+
+The manuscript was correct and the deposit was not, which is the reverse of the usual
+direction and is why a check that compares prose against the deposit would have reported
+the prose as wrong. Re-running at 500 replicates reproduces 349 of 500, which is 69.8
+percent, and 151 of 500, which is 30.2 percent, so both cited values are confirmed.
+
+This is the same class as D51: the runner replaced deposited evidence with the output of
+a weaker configuration rather than reproducing the configuration that was cited. A
+verification script that silently lowers a parameter does not verify the result, it
+replaces it.
+
+Repair. run_verification.sh now sets REPS=500 explicitly, with a comment saying that this
+is the replicate count the manuscript cites and that the script default is lower.
+
+Changed no reported value. The deposit now matches the manuscript.
+
+## D56 Correct numbers that no deposited file established
+
+An exhaustive sweep extracted 879 quantitative claims from the manuscript and tried to
+match each against the deposit. Bare numeric matching cleared 839 of them, but that test
+is nearly worthless: a value matches any field that happens to hold it, and several
+"matches" resolved to unrelated fields such as a timing in seconds. Checking the
+remainder by meaning rather than by value left four groups of numbers that no deposited
+file established.
+
+Section 3.2 states that the class II hemagglutinin selections at cuts of 1, 2, 10 and 20
+cover 397, 526, 613 and 616 residues, and the fusion protein selections 386, 430, 518 and
+550. region_level.py computed those sets and used them for the median ratios it deposits,
+but discarded the per-cut counts.
+
+Section 2.8 states that non-human rows return a negative outcome in 43.5 percent of the
+antibody table against 18.6 percent for human rows. That contrast is the mechanism behind
+D48, and nothing deposited it.
+
+Section 3.5 compares DR, DQ and DP molecules at both units with six medians. They were
+derived from the single-molecule control rows and never written down.
+
+Section 2.9 justified the draw count by a range of 0.0086 to 0.0112 observed at 10,000
+draws across generators and seeds. That was a development observation. The seed was
+hardcoded, so it could not be reproduced from the deposit at all.
+
+Every one of these numbers proved correct on recomputation, which is the point worth
+recording: the defect was traceability, not accuracy, and a reader could not have told
+the difference. The first three now have deposits, and all values reproduce exactly:
+residue coverage from region_level.py, the outcome split by host class from
+build_labels_stratified.py, and per-locus medians from a new locus_summary.py. Adding
+the host deposit left the label sets byte-identical, checked by hash, so no result moved.
+
+The fourth was repaired differently. external_thinned.py now takes its seed and its
+output path from the environment, so a short exploratory run cannot overwrite the
+deposited result, which is the failure of D51 and D55. A new mc_error_check.py reruns the
+deposited code at 10,000 draws across seeds through that scratch path. Six seeds give
+0.0079 to 0.0113, a spread of 0.0034. The deposited range is wider than the one the
+manuscript claimed and moves the third decimal rather than the fourth, so section 2.9
+understated the instability it was describing. That sentence now cites the deposited
+range and rests its precision claim on the deposited Monte Carlo half-width of 0.00019
+rather than on an undeposited comparison between generators.
+
+run_verification.sh builds both derived deposits.
+
+Changed one reported value, the low-draw range in section 2.9, from an unverifiable
+figure to a deposited one.
+
+## D57 The central contrast moved the host rule as well as the label construction
+
+Section 2.8 states that rows are restricted to assays in human hosts before any label is
+formed. That is true of the three per-family label sets. It is not true of the pooled
+arm. The pooled side of the headline comparison is construction A of
+label_construction_decomposition.py, the epitope_search structure-level route, which has
+no per-row host field and so cannot carry the restriction; its per-assay twin,
+construction C, does not apply it either. human_host appears in only two scripts of the
+deposit, and the decomposition is not one of them.
+
+So the comparison that carries the paper moved two things: which assay families supply
+the labels, and whether non-human rows are included. Section 2.8 sets the standard the
+comparison failed, saying that a contrast which moves three things cannot attribute an
+effect to any one of them.
+
+One fact limits the damage. The restriction removes none of the 119 MHC class II binding
+rows, so the per-family arm is identical with or without it and only the pooled side can
+move. The question is therefore whether the pooled detection survives when the pooled
+side is restricted too.
+
+A new control, pooled_host_control.py, rebuilds the per-assay pooled construction with
+and without human_host and reruns the same residue-class test at 200,000 draws. The
+unrestricted arm reproduces the deposited result, six of eight configurations surviving
+Holm with a smallest adjusted value of 0.0012 against the deposited 0.0011 at 1,000,000
+draws, which validates the control. The restricted arm gives 69 positive and 48 negative
+windows across six evaluable classes, and five of eight configurations survive, smallest
+adjusted value 0.0162.
+
+The contrast holds. Under one host rule applied to both arms the pooled construction
+still detects and the single-family construction still does not. The confound weakens the
+pooled side, from six survivors to five and from 0.0012 to 0.0162, and it does not
+reverse the comparison.
+
+This was found by a reviewer reading the code rather than the prose, because no number in
+the manuscript is wrong: the defect was that two arms of one comparison were built under
+different rules and the paper said they were not.
+
+Changed no reported value. Adds a control that the comparison needed and did not have.
+
+## D58 The tail convention was described rather than deposited, and the headline rested on it
+
+Section 2.9 states that the inclusive and exclusive tails are not interchangeable and
+that the exclusive tail moves one configuration by 0.02. Neither value was deposited. The
+convention is not a detail here: the matched configuration has an inclusive p of 0.00999
+and a Holm value of 0.0799 across eight, so an exclusive p below 0.00625 would carry the
+family-of-eight verdict from non-detection to detection. The paper's central negative
+result rested on a number that no file held.
+
+external_thinned.py now counts both tails in the same pass and deposits
+p_stratified_exclusive beside p_stratified, together with the number of draws landing
+exactly on the observed deviation, which is what makes the two differ.
+
+At 1,000,000 draws the matched configuration gives 0.00999 inclusive and 0.00954
+exclusive, with 446 draws on the observed deviation. Holm across eight is 0.0799 and
+0.0763. The gap is 0.0004 where 0.0037 would have been needed, so the verdict holds under
+either convention, and it now holds against a deposited number rather than an assertion.
+
+The described 0.02 is confirmed as the largest move across the family, not a typical one:
+the eight configurations move between 0.0004 and 0.0199, with the largest on the fully
+tied ESM-2 8M configuration. The sentence was right and unverifiable; it is now right and
+checkable.
+
+Changed no reported value. Deposits the quantity on which the headline verdict depends.

@@ -50,13 +50,58 @@ def strat(tab, want):
         out[p] = d
     return out, used
 
+def human_host(r):
+    """The assay host must be human.
+
+    The retrieval constrains the antigen's source organism and nothing else, so these
+    tables carry rows assayed in mice, rabbits and cattle. Every labelled window is then
+    scored by percentile ranks over a 27 molecule human HLA panel. For the T cell class
+    II family the non-human rows were the majority, 57.4 per cent of those supplying
+    fusion protein labels, and 274 rows in that table carry the restriction string
+    H2-d class II. A murine H-2 restricted outcome is not predictable by a human HLA
+    class II method, so those rows were measuring something the predictor cannot
+    address. The host field was present in the cached responses throughout. See D47.
+    """
+    return str(r.get("host_organism_name", "")).startswith("Homo sapiens")
+
 SETS = {
- "mhc_classII_binding": (M, lambda r: r.get("mhc_class") == "II" and "presentation" not in str(r.get("assay_names", ""))),
- "tcell_classII":       (T, lambda r: r.get("mhc_class") == "II"),
- "bcell_linear":        (B, lambda r: True),
+ "mhc_classII_binding": (M, lambda r: human_host(r) and r.get("mhc_class") == "II" and "presentation" not in str(r.get("assay_names", ""))),
+ "tcell_classII":       (T, lambda r: human_host(r) and r.get("mhc_class") == "II"),
+ "bcell_linear":        (B, lambda r: human_host(r)),
 }
-res = {"generated": "2026-12-26",
-       "note": "one label set per assay family, families never pooled",
+# what the host constraint removes, deposited so the change is auditable
+HOST_DROP = {}
+for _n, (_tab, _w) in (("mhc_classII_binding", (M, lambda r: r.get("mhc_class") == "II" and "presentation" not in str(r.get("assay_names", "")))),
+                       ("tcell_classII", (T, lambda r: r.get("mhc_class") == "II")),
+                       ("bcell_linear", (B, lambda r: True))):
+    _all = [r for r in _tab if _w(r)]
+    _hum = [r for r in _all if human_host(r)]
+    _hosts = {}
+    for r in _all:
+        if not human_host(r):
+            _hosts[str(r.get("host_organism_name"))] = _hosts.get(str(r.get("host_organism_name")), 0) + 1
+    HOST_DROP[_n] = {"rows_before_host_filter": len(_all), "rows_after": len(_hum),
+                     "non_human_rows": len(_all) - len(_hum),
+                     "non_human_hosts": dict(sorted(_hosts.items(), key=lambda x: -x[1]))}
+    # The constraint does more than remove rows: non-human rows carry a different
+    # outcome mix, so they disagreed with human rows on the same window and forced it
+    # into the excluded mixed category. Deposited so that claim is checkable. See D56.
+    def _qm(r):
+        q = str(r.get("qualitative_measure") or "")
+        return "pos" if q.startswith("Positive") else ("neg" if q == "Negative" else "other")
+    def _tally(rows):
+        t = {"pos": 0, "neg": 0, "other": 0}
+        for r in rows: t[_qm(r)] += 1
+        scored = t["pos"] + t["neg"]
+        t["scored"] = scored
+        t["negative_share_of_scored"] = round(t["neg"] / scored, 4) if scored else None
+        return t
+    _non = [r for r in _all if not human_host(r)]
+    HOST_DROP[_n]["outcome_by_host"] = {"human": _tally(_hum), "non_human": _tally(_non)}
+res = {"generated": "2026-12-28",
+       "note": "one label set per assay family, families never pooled, assay host "
+               "restricted to human (D47)",
+       "host_constraint": HOST_DROP,
        "sets": {}}
 for name, (tab, want) in SETS.items():
     o, used = strat(tab, want)

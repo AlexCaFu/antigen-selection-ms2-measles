@@ -1,0 +1,349 @@
+{
+ "families": {
+  "bcell_linear": {
+   "class_spread": {
+    "range_width_max": 0.6987,
+    "range_width_median": 0.3558,
+    "span_of_class_medians": 0.2917
+   },
+   "classes": [
+    {
+     "class": 1,
+     "evaluable": true,
+     "n": 11,
+     "n_neg": 8,
+     "n_pos": 3
+    },
+    {
+     "class": 3,
+     "evaluable": false,
+     "n": 13,
+     "n_neg": 0,
+     "n_pos": 13
+    },
+    {
+     "class": 6,
+     "evaluable": true,
+     "n": 13,
+     "n_neg": 10,
+     "n_pos": 3
+    },
+    {
+     "class": 8,
+     "evaluable": false,
+     "n": 10,
+     "n_neg": 0,
+     "n_pos": 10
+    },
+    {
+     "class": 11,
+     "evaluable": true,
+     "n": 16,
+     "n_neg": 13,
+     "n_pos": 3
+    },
+    {
+     "class": 13,
+     "evaluable": false,
+     "n": 16,
+     "n_neg": 0,
+     "n_pos": 16
+    }
+   ],
+   "holm_under_two_families_of_four": {
+    "DRB1*01:01 percentile rank, matched": 1.0,
+    "ESM-2 t12 w15 mean": 1.0,
+    "ESM-2 t30 w15 mean": 1.0,
+    "ESM-2 t33 w15 mean": 1.0,
+    "ESM-2 t6 w15 mean": 1.0,
+    "count of alleles below rank 10": 1.0,
+    "median percentile rank": 1.0,
+    "min percentile rank": 1.0
+   },
+   "labelled_windows": 79,
+   "neg": 31,
+   "pos": 48,
+   "rows": [
+    {
+     "area_max": 0.5417,
+     "area_median": 0.45,
+     "area_min": 0.3846,
+     "area_window": 0.5017,
+     "configuration": "DRB1*01:01 percentile rank, matched",
+     "draws_on_the_observed_deviation": 26682,
+     "median_statistic": 0.45,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.842,
+     "p_stratified": 0.7122,
+     "p_stratified_exclusive": 0.6855,
+     "p_stratified_exclusive_full": 0.6855353144646855,
+     "p_stratified_full": 0.7122172877827122,
+     "p_stratified_mc_half_width_95": 0.00089,
+     "per_class": [
+      {
+       "area": 0.5417,
+       "class": 1,
+       "p": 0.9263
+      },
+      {
+       "area": 0.45,
+       "class": 6,
+       "p": 0.842
+      },
+      {
+       "area": 0.3846,
+       "class": 11,
+       "p": 0.6088
+      }
+     ],
+     "resolution": 0.205638
+    },
+    {
+     "area_max": 0.3667,
+     "area_median": 0.3333,
+     "area_min": 0.2564,
+     "area_window": 0.4526,
+     "configuration": "min percentile rank",
+     "draws_on_the_observed_deviation": 88479,
+     "median_statistic": 0.3333,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.4951,
+     "p_stratified": 0.2725,
+     "p_stratified_exclusive": 0.1841,
+     "p_stratified_exclusive_full": 0.18405481594518405,
+     "p_stratified_full": 0.2725337274662725,
+     "p_stratified_mc_half_width_95": 0.00087,
+     "per_class": [
+      {
+       "area": 0.3333,
+       "class": 1,
+       "p": 0.4951
+      },
+      {
+       "area": 0.3667,
+       "class": 6,
+       "p": 0.5668
+      },
+      {
+       "area": 0.2564,
+       "class": 11,
+       "p": 0.2315
+      }
+     ],
+     "resolution": 0.321725
+    },
+    {
+     "area_max": 0.45,
+     "area_median": 0.3333,
+     "area_min": 0.2179,
+     "area_window": 0.4755,
+     "configuration": "median percentile rank",
+     "draws_on_the_observed_deviation": 59225,
+     "median_statistic": 0.3333,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.4643,
+     "p_stratified": 0.255,
+     "p_stratified_exclusive": 0.1958,
+     "p_stratified_exclusive_full": 0.19576480423519577,
+     "p_stratified_full": 0.254989745010255,
+     "p_stratified_mc_half_width_95": 0.00085,
+     "per_class": [
+      {
+       "area": 0.3333,
+       "class": 1,
+       "p": 0.4643
+      },
+      {
+       "area": 0.45,
+       "class": 6,
+       "p": 0.8322
+      },
+      {
+       "area": 0.2179,
+       "class": 11,
+       "p": 0.1572
+      }
+     ],
+     "resolution": 0.155887
+    },
+    {
+     "area_max": 0.5167,
+     "area_median": 0.4359,
+     "area_min": 0.3333,
+     "area_window": 0.5034,
+     "configuration": "count of alleles below rank 10",
+     "draws_on_the_observed_deviation": 52401,
+     "median_statistic": 0.4359,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.8097,
+     "p_stratified": 0.6572,
+     "p_stratified_exclusive": 0.6048,
+     "p_stratified_exclusive_full": 0.6048103951896048,
+     "p_stratified_full": 0.6572113427886572,
+     "p_stratified_mc_half_width_95": 0.00093,
+     "per_class": [
+      {
+       "area": 0.3333,
+       "class": 1,
+       "p": 0.4224
+      },
+      {
+       "area": 0.5167,
+       "class": 6,
+       "p": 1.0
+      },
+      {
+       "area": 0.4359,
+       "class": 11,
+       "p": 0.8097
+      }
+     ],
+     "resolution": 0.029851
+    },
+    {
+     "area_max": 0.8462,
+     "area_median": 0.625,
+     "area_min": 0.3667,
+     "area_window": 0.5168,
+     "configuration": "ESM-2 t6 w15 mean",
+     "draws_on_the_observed_deviation": 52898,
+     "median_statistic": 0.625,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.576,
+     "p_stratified": 0.4004,
+     "p_stratified_exclusive": 0.3475,
+     "p_stratified_exclusive_full": 0.34752465247534753,
+     "p_stratified_full": 0.4004225995774004,
+     "p_stratified_mc_half_width_95": 0.00096,
+     "per_class": [
+      {
+       "area": 0.625,
+       "class": 1,
+       "p": 0.6243
+      },
+      {
+       "area": 0.3667,
+       "class": 6,
+       "p": 0.576
+      },
+      {
+       "area": 0.8462,
+       "class": 11,
+       "p": 0.0843
+      }
+     ],
+     "resolution": 1.0
+    },
+    {
+     "area_max": 0.8462,
+     "area_median": 0.3667,
+     "area_min": 0.2917,
+     "area_window": 0.4926,
+     "configuration": "ESM-2 t12 w15 mean",
+     "draws_on_the_observed_deviation": 40034,
+     "median_statistic": 0.3667,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.3749,
+     "p_stratified": 0.3479,
+     "p_stratified_exclusive": 0.3078,
+     "p_stratified_exclusive_full": 0.30782169217830785,
+     "p_stratified_full": 0.3478556521443479,
+     "p_stratified_mc_half_width_95": 0.00093,
+     "per_class": [
+      {
+       "area": 0.2917,
+       "class": 1,
+       "p": 0.3749
+      },
+      {
+       "area": 0.3667,
+       "class": 6,
+       "p": 0.5734
+      },
+      {
+       "area": 0.8462,
+       "class": 11,
+       "p": 0.0838
+      }
+     ],
+     "resolution": 1.0
+    },
+    {
+     "area_max": 0.9487,
+     "area_median": 0.3333,
+     "area_min": 0.25,
+     "area_window": 0.4987,
+     "configuration": "ESM-2 t30 w15 mean",
+     "draws_on_the_observed_deviation": 97540,
+     "median_statistic": 0.3333,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.2776,
+     "p_stratified": 0.2776,
+     "p_stratified_exclusive": 0.1801,
+     "p_stratified_exclusive_full": 0.18007081992918006,
+     "p_stratified_full": 0.2776107223892776,
+     "p_stratified_mc_half_width_95": 0.00088,
+     "per_class": [
+      {
+       "area": 0.25,
+       "class": 1,
+       "p": 0.2776
+      },
+      {
+       "area": 0.3333,
+       "class": 6,
+       "p": 0.4678
+      },
+      {
+       "area": 0.9487,
+       "class": 11,
+       "p": 0.015
+      }
+     ],
+     "resolution": 1.0
+    },
+    {
+     "area_max": 0.8462,
+     "area_median": 0.3667,
+     "area_min": 0.3333,
+     "area_window": 0.4859,
+     "configuration": "ESM-2 t33 w15 mean",
+     "draws_on_the_observed_deviation": 40163,
+     "median_statistic": 0.3667,
+     "p_holm": 1.0,
+     "p_median_of_per_class": 0.4949,
+     "p_stratified": 0.3478,
+     "p_stratified_exclusive": 0.3076,
+     "p_stratified_exclusive_full": 0.3076236923763076,
+     "p_stratified_full": 0.3477866522133478,
+     "p_stratified_mc_half_width_95": 0.00093,
+     "per_class": [
+      {
+       "area": 0.3333,
+       "class": 1,
+       "p": 0.4949
+      },
+      {
+       "area": 0.3667,
+       "class": 6,
+       "p": 0.5704
+      },
+      {
+       "area": 0.8462,
+       "class": 11,
+       "p": 0.0836
+      }
+     ],
+     "resolution": 1.0
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-28",
+ "note": "classes partition the labelled set; each is residue-disjoint by construction; two-sided permutation; Holm within each family",
+ "permutations": 1000000,
+ "protein": "H",
+ "seed": 42,
+ "unit": "residue class of the labelled start modulo the window width",
+ "window_width": 15
+}

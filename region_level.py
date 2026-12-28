@@ -55,7 +55,11 @@ def arm_region(cachedir, want_len, rank_col, cnt_thr, thrs, seq_sha, width):
     return {"agg_window_median": statistics.median(aw), "agg_residue_median": statistics.median(ar),
             "thr_window_median": statistics.median(tw), "thr_residue_median": statistics.median(tr),
             "selected_window_counts": {k: len(v) for k, v in sel.items()},
-            "residues_covered_by_top20": cov}
+            "residues_covered_by_top20": cov,
+            # per-cut sizes and coverage, so the percentile-cut arithmetic in the text
+            # rests on deposited counts rather than on the medians alone. See D56.
+            "threshold_selected_sizes": {str(t): len(v) for t, v in sorted(ts.items())},
+            "threshold_residues_covered": {str(t): len(residues(v, width)) for t, v in sorted(ts.items())}}
 
 def sampling_region(cachedir, want_len, rank_col, prot, width):
     samp = json.load(io.open(os.path.join(ROOT, "sampled_sequences.json"), encoding="utf8"))

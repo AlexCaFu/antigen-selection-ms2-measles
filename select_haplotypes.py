@@ -1,6 +1,6 @@
 # Draw the input sampling axis from DISTINCT haplotypes rather than from records.
 #
-# The record collections are heavily redundant: haemagglutinin holds 1,023
+# The record collections are heavily redundant: hemagglutinin holds 1,023
 # distinct sequences among 4,185 records with the commonest haplotype appearing
 # 1,209 times, and fusion protein holds 287 among 3,066 with the commonest at
 # 690. Drawing records therefore draws the same sequence repeatedly and

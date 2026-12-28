@@ -1,4 +1,4 @@
-# Learned epitope prediction on measles haemagglutinin and fusion protein: specification-grid analysis
+# Learned epitope prediction on measles hemagglutinin and fusion protein: specification-grid analysis
 
 Analysis deposit for manuscript two of a three-manuscript sequence on the
 reproducibility of computational antigen selection. It contains the data, the
