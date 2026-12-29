@@ -1,0 +1,70 @@
+{
+ "baseline": {
+  "class_median": {
+   "DRB1*01:01 percentile rank, matched": 0.7148,
+   "ESM-2 t12 w15 mean": 0.4593,
+   "ESM-2 t30 w15 mean": 0.5304,
+   "ESM-2 t33 w15 mean": 0.6374,
+   "ESM-2 t6 w15 mean": 0.4963,
+   "count of alleles below rank 10": 0.6333,
+   "median percentile rank": 0.6889,
+   "min percentile rank": 0.5607
+  },
+  "evaluable_classes": [
+   1,
+   6,
+   11
+  ],
+  "neg": 74,
+  "pos": 27,
+  "rows": 119
+ },
+ "note": "the MHC class II binding family on fusion protein under two alternative label rules, rebuilt and re-tested with the deposited machinery",
+ "positive_low_as_negative": {
+  "class_median": {
+   "DRB1*01:01 percentile rank, matched": 0.7148,
+   "ESM-2 t12 w15 mean": 0.4593,
+   "ESM-2 t30 w15 mean": 0.5304,
+   "ESM-2 t33 w15 mean": 0.6374,
+   "ESM-2 t6 w15 mean": 0.4963,
+   "count of alleles below rank 10": 0.6333,
+   "median percentile rank": 0.6889,
+   "min percentile rank": 0.5607
+  },
+  "evaluable_classes": [
+   1,
+   6,
+   11
+  ],
+  "largest_shift": 0.0,
+  "neg": 74,
+  "pos": 27,
+  "rows_affected": 0
+ },
+ "quantitative_threshold_1000nM": {
+  "class_median": {
+   "DRB1*01:01 percentile rank, matched": 0.7148,
+   "ESM-2 t12 w15 mean": 0.4593,
+   "ESM-2 t30 w15 mean": 0.5304,
+   "ESM-2 t33 w15 mean": 0.6374,
+   "ESM-2 t6 w15 mean": 0.4963,
+   "count of alleles below rank 10": 0.6333,
+   "median percentile rank": 0.6889,
+   "min percentile rank": 0.5607
+  },
+  "evaluable_classes": [
+   1,
+   6,
+   11
+  ],
+  "largest_shift": 0.0,
+  "neg": 74,
+  "pos": 25,
+  "rows_whose_call_changes": 4,
+  "rows_with_a_unit": 4,
+  "windows_changed": [
+   254,
+   314
+  ]
+ }
+}

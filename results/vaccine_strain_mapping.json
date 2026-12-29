@@ -1,0 +1,69 @@
+{
+ "note": "fifteen-mer agreement between the project consensus and the vaccine strain, overall and on the windows that carry a label",
+ "organism": "Measles virus (strain Edmonston), vaccine lineage, genotype A",
+ "proteins": {
+  "F": {
+   "by_family": {
+    "bcell_linear": {
+     "identical_in_vaccine_strain": 101,
+     "labeled_windows": 101,
+     "lost_if_mapped_to_the_vaccine_strain": 0,
+     "percent_retained": 100.0
+    },
+    "mhc_classII_binding": {
+     "identical_in_vaccine_strain": 101,
+     "labeled_windows": 101,
+     "lost_if_mapped_to_the_vaccine_strain": 0,
+     "percent_retained": 100.0
+    },
+    "tcell_classII": {
+     "identical_in_vaccine_strain": 100,
+     "labeled_windows": 100,
+     "lost_if_mapped_to_the_vaccine_strain": 0,
+     "percent_retained": 100.0
+    }
+   },
+   "consensus_length": 550,
+   "identical_residues": 546,
+   "percent_identity": 99.27,
+   "percent_windows_identical": 92.35,
+   "windows_identical": 495,
+   "windows_total": 536
+  },
+  "H": {
+   "by_family": {
+    "bcell_linear": {
+     "identical_in_vaccine_strain": 78,
+     "labeled_windows": 79,
+     "lost_if_mapped_to_the_vaccine_strain": 1,
+     "percent_retained": 98.73
+    },
+    "tcell_classII": {
+     "identical_in_vaccine_strain": 10,
+     "labeled_windows": 10,
+     "lost_if_mapped_to_the_vaccine_strain": 0,
+     "percent_retained": 100.0
+    }
+   },
+   "consensus_length": 617,
+   "identical_residues": 602,
+   "percent_identity": 97.57,
+   "percent_windows_identical": 72.97,
+   "windows_identical": 440,
+   "windows_total": 603
+  }
+ },
+ "vaccine_source": "UniProt (CC BY 4.0)",
+ "vaccine_strain": {
+  "F": {
+   "accession": "P69353",
+   "length": 550,
+   "sha256": "266d180ddf851778e3a5c7dc4b3d1f924d02c70c1330310dc8a8aab0ace236fb"
+  },
+  "H": {
+   "accession": "P08362",
+   "length": 617,
+   "sha256": "f8597bcddc48cdc625b256821dfbcbbd19581c117c6f38470b277a8f47cdb535"
+  }
+ }
+}

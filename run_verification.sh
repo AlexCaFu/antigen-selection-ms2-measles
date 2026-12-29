@@ -31,6 +31,12 @@ GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
              "results/prose_support_counts.json",
              "results/pooled_provenance.json",
              "results/interfamily_overlap.json",
+             "results/review_sensitivities.json",
+             "results/m5_label_sensitivity.json",
+             "results/vaccine_strain_mapping.json",
+             "results/dependence_and_resampling.json",
+             "results/estimator_sensitivity.json",
+             "results/estimator_pooled_arm.json",
              "results/determinism_independent.json",
              "results/sampling_comparison.json",
              "results/sampling_uncertainty.json",
@@ -134,6 +140,17 @@ python3 iedb_epitopes/pooled_provenance.py
 # Overlap between the three family label sets, which the decomposition did not measure:
 # it is what makes the separation rule of section 2.8 a measured fact.
 python3 iedb_epitopes/interfamily_overlap.py
+# Review checks (M5, M6, M8, M9): the positive inclusion list and two alternative label
+# rules, the vaccine strain mapping, leave one reference out, and class resampling.
+python3 iedb_epitopes/review_sensitivities.py
+python3 iedb_epitopes/m5_label_sensitivity.py
+python3 iedb_epitopes/vaccine_strain_mapping.py
+python3 iedb_epitopes/dependence_and_resampling.py
+# The two language model estimators compared (M7): selection agreement and class medians
+# against the families, and the pooled arm where the largest checkpoint reaches a
+# surviving value. The percentile rank configurations are the control: they must not move.
+python3 iedb_epitopes/estimator_sensitivity.py
+python3 iedb_epitopes/estimator_pooled_arm.py
 
 echo "== derived deposits: per-locus medians and the low-draw Monte Carlo range"
 python3 locus_summary.py

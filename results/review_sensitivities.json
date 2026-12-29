@@ -1,0 +1,316 @@
+{
+ "M5_inclusion_list": {
+  "bcell_linear": {
+   "assay_names": {
+    "1/s": 5,
+    "3D structure": 6,
+    "ELISA": 242,
+    "M^-1s^-1": 5,
+    "antibody-dependent cellular cytotoxicity": 5,
+    "biological activity": 29,
+    "cross blocking": 9,
+    "dissociation constant KD": 5,
+    "electron microscopy": 11,
+    "in vivo assay": 5,
+    "microarray": 103,
+    "nM": 5,
+    "neutralization": 18,
+    "off rate": 5,
+    "on rate": 5,
+    "opsonization": 5,
+    "pathogen burden after challenge after adoptive transfer": 5,
+    "qualitative binding": 360,
+    "secondary in vitro activity": 1,
+    "surface plasmon resonance (SPR)": 15,
+    "western blot": 1
+   },
+   "distinct_assay_names": 21,
+   "rows": 415
+  },
+  "mhc_classII_binding": {
+   "assay_names": {
+    "dissociation constant KD (~EC50)": 2,
+    "half maximal inhibitory concentration (IC50)": 2,
+    "nM": 4,
+    "purified MHC/competitive/fluorescence": 114,
+    "purified MHC/direct/fluorescence": 5,
+    "qualitative binding": 115
+   },
+   "distinct_assay_names": 6,
+   "rows": 119
+  },
+  "tcell_classII": {
+   "assay_names": {
+    "3H-thymidine": 264,
+    "51 chromium": 3,
+    "ELISA": 16,
+    "ELISPOT": 1,
+    "ICS": 5,
+    "IFNg release": 13,
+    "IL-4 release": 9,
+    "activation": 10,
+    "biological activity": 10,
+    "cytotoxicity": 3,
+    "proliferation": 264
+   },
+   "distinct_assay_names": 11,
+   "rows": 299
+  }
+ },
+ "M5_positive_low": {
+  "bcell_linear": {
+   "positive_low_references": [
+    "40009215",
+    "42102820"
+   ],
+   "positive_low_rows": 83,
+   "qualitative_measures": {
+    "Negative": 77,
+    "Positive": 229,
+    "Positive-High": 9,
+    "Positive-Intermediate": 17,
+    "Positive-Low": 83
+   },
+   "rows": 415
+  },
+  "mhc_classII_binding": {
+   "positive_low_references": [],
+   "positive_low_rows": 0,
+   "qualitative_measures": {
+    "Negative": 81,
+    "Positive": 38
+   },
+   "rows": 119
+  },
+  "tcell_classII": {
+   "positive_low_references": [
+    "39979288",
+    "9822281"
+   ],
+   "positive_low_rows": 5,
+   "qualitative_measures": {
+    "Negative": 111,
+    "Positive": 183,
+    "Positive-Low": 5
+   },
+   "rows": 299
+  }
+ },
+ "M5_quantitative": {
+  "bcell_linear": {
+   "label_changes_if_thresholded_at_1000_nM_where_the_unit_is_nM": 0,
+   "note": "a threshold can only be applied where a unit is recorded; values with no unit are not interpretable as nM",
+   "rows": 415,
+   "rows_with_a_quantitative_value": 0,
+   "rows_with_a_recorded_unit": 0,
+   "values_without_a_unit": []
+  },
+  "mhc_classII_binding": {
+   "label_changes_if_thresholded_at_1000_nM_where_the_unit_is_nM": 4,
+   "note": "a threshold can only be applied where a unit is recorded; values with no unit are not interpretable as nM",
+   "rows": 119,
+   "rows_with_a_quantitative_value": 4,
+   "rows_with_a_recorded_unit": 4,
+   "values_without_a_unit": []
+  },
+  "tcell_classII": {
+   "label_changes_if_thresholded_at_1000_nM_where_the_unit_is_nM": 0,
+   "note": "a threshold can only be applied where a unit is recorded; values with no unit are not interpretable as nM",
+   "rows": 299,
+   "rows_with_a_quantitative_value": 0,
+   "rows_with_a_recorded_unit": 0,
+   "values_without_a_unit": []
+  }
+ },
+ "M8_leave_one_reference_out": {
+  "bcell_linear": {
+   "evaluability_rule": "a residue class needs at least three labeled windows of each sign; the test needs at least one evaluable class",
+   "on_dropping_each": {
+    "10491006": {
+     "rows_contributed": 1,
+     "rows_remaining": 414
+    },
+    "1383402": {
+     "rows_contributed": 108,
+     "rows_remaining": 307
+    },
+    "16944047": {
+     "rows_contributed": 2,
+     "rows_remaining": 413
+    },
+    "17130301": {
+     "rows_contributed": 2,
+     "rows_remaining": 413
+    },
+    "23300970": {
+     "rows_contributed": 2,
+     "rows_remaining": 413
+    },
+    "28465158": {
+     "rows_contributed": 11,
+     "rows_remaining": 404
+    },
+    "40009215": {
+     "rows_contributed": 111,
+     "rows_remaining": 304
+    },
+    "42102820": {
+     "rows_contributed": 58,
+     "rows_remaining": 357
+    },
+    "7518172": {
+     "rows_contributed": 55,
+     "rows_remaining": 360
+    },
+    "7694357": {
+     "rows_contributed": 61,
+     "rows_remaining": 354
+    },
+    "8887481": {
+     "rows_contributed": 2,
+     "rows_remaining": 413
+    },
+    "9311797": {
+     "rows_contributed": 2,
+     "rows_remaining": 413
+    }
+   },
+   "references": 12,
+   "rows": 415,
+   "rows_by_reference": {
+    "10491006": 1,
+    "1383402": 108,
+    "16944047": 2,
+    "17130301": 2,
+    "23300970": 2,
+    "28465158": 11,
+    "40009215": 111,
+    "42102820": 58,
+    "7518172": 55,
+    "7694357": 61,
+    "8887481": 2,
+    "9311797": 2
+   }
+  },
+  "mhc_classII_binding": {
+   "evaluability_rule": "a residue class needs at least three labeled windows of each sign; the test needs at least one evaluable class",
+   "on_dropping_each": {
+    "10222063": {
+     "rows_contributed": 2,
+     "rows_remaining": 117
+    },
+    "25942574": {
+     "rows_contributed": 2,
+     "rows_remaining": 117
+    },
+    "8671631": {
+     "rows_contributed": 108,
+     "rows_remaining": 11
+    },
+    "9317122": {
+     "rows_contributed": 4,
+     "rows_remaining": 115
+    },
+    "9822281": {
+     "rows_contributed": 3,
+     "rows_remaining": 116
+    }
+   },
+   "references": 5,
+   "rows": 119,
+   "rows_by_reference": {
+    "10222063": 2,
+    "25942574": 2,
+    "8671631": 108,
+    "9317122": 4,
+    "9822281": 3
+   }
+  },
+  "tcell_classII": {
+   "evaluability_rule": "a residue class needs at least three labeled windows of each sign; the test needs at least one evaluable class",
+   "on_dropping_each": {
+    "10222063": {
+     "rows_contributed": 6,
+     "rows_remaining": 293
+    },
+    "10423128": {
+     "rows_contributed": 52,
+     "rows_remaining": 247
+    },
+    "12919753": {
+     "rows_contributed": 2,
+     "rows_remaining": 297
+    },
+    "14671086": {
+     "rows_contributed": 8,
+     "rows_remaining": 291
+    },
+    "16714073": {
+     "rows_contributed": 8,
+     "rows_remaining": 291
+    },
+    "2212993": {
+     "rows_contributed": 1,
+     "rows_remaining": 298
+    },
+    "25942574": {
+     "rows_contributed": 1,
+     "rows_remaining": 298
+    },
+    "39979288": {
+     "rows_contributed": 15,
+     "rows_remaining": 284
+    },
+    "7533085": {
+     "rows_contributed": 1,
+     "rows_remaining": 298
+    },
+    "7680390": {
+     "rows_contributed": 10,
+     "rows_remaining": 289
+    },
+    "7694357": {
+     "rows_contributed": 10,
+     "rows_remaining": 289
+    },
+    "8671631": {
+     "rows_contributed": 116,
+     "rows_remaining": 183
+    },
+    "9281519": {
+     "rows_contributed": 64,
+     "rows_remaining": 235
+    },
+    "9317122": {
+     "rows_contributed": 2,
+     "rows_remaining": 297
+    },
+    "9822281": {
+     "rows_contributed": 3,
+     "rows_remaining": 296
+    }
+   },
+   "references": 15,
+   "rows": 299,
+   "rows_by_reference": {
+    "10222063": 6,
+    "10423128": 52,
+    "12919753": 2,
+    "14671086": 8,
+    "16714073": 8,
+    "2212993": 1,
+    "25942574": 1,
+    "39979288": 15,
+    "7533085": 1,
+    "7680390": 10,
+    "7694357": 10,
+    "8671631": 116,
+    "9281519": 64,
+    "9317122": 2,
+    "9822281": 3
+   }
+  }
+ },
+ "M9_class_resampling": {},
+ "note": "sensitivity analyses and dependence checks requested in review; reads deposited tables and label sets only"
+}

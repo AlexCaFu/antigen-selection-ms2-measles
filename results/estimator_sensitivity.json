@@ -1,0 +1,407 @@
+{
+ "checkpoints": {
+  "t12_35M|F": {
+   "L": 550,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.5833,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.31398
+     },
+     "shift": -0.0091,
+     "unmasked": {
+      "class_median": 0.5924,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.26489
+     }
+    },
+    "mhc_classII_binding": {
+     "masked": {
+      "class_median": 0.511,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.91115
+     },
+     "shift": 0.0517,
+     "unmasked": {
+      "class_median": 0.4593,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.64022
+     }
+    },
+    "tcell_classII": {
+     "masked": {
+      "class_median": 0.521,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.78321
+     },
+     "shift": 0.0126,
+     "unmasked": {
+      "class_median": 0.5084,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.9153
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 4e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.3333,
+   "top20_shared": 10
+  },
+  "t12_35M|H": {
+   "L": 617,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.4333,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.65367
+     },
+     "shift": 0.0666,
+     "unmasked": {
+      "class_median": 0.3667,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.35478
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 3e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.6667,
+   "top20_shared": 16
+  },
+  "t30_150M|F": {
+   "L": 550,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.4792,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.82651
+     },
+     "shift": 0.0261,
+     "unmasked": {
+      "class_median": 0.4531,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.57892
+     }
+    },
+    "mhc_classII_binding": {
+     "masked": {
+      "class_median": 0.5385,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.66082
+     },
+     "shift": 0.0081,
+     "unmasked": {
+      "class_median": 0.5304,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.72676
+     }
+    },
+    "tcell_classII": {
+     "masked": {
+      "class_median": 0.4748,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.74666
+     },
+     "shift": 0.0175,
+     "unmasked": {
+      "class_median": 0.4573,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.54857
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 5e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.4286,
+   "top20_shared": 12
+  },
+  "t30_150M|H": {
+   "L": 617,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.5,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 1.0
+     },
+     "shift": 0.1667,
+     "unmasked": {
+      "class_median": 0.3333,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.28659
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 4e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.6667,
+   "top20_shared": 16
+  },
+  "t33_650M|F": {
+   "L": 550,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.3854,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.15959
+     },
+     "shift": -0.0005,
+     "unmasked": {
+      "class_median": 0.3859,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.16744
+     }
+    },
+    "mhc_classII_binding": {
+     "masked": {
+      "class_median": 0.6032,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.22239
+     },
+     "shift": -0.0342,
+     "unmasked": {
+      "class_median": 0.6374,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.0986
+     }
+    },
+    "tcell_classII": {
+     "masked": {
+      "class_median": 0.5188,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.79576
+     },
+     "shift": 0.0744,
+     "unmasked": {
+      "class_median": 0.4444,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.43968
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 1.1e-05,
+   "top20_jaccard_unmasked_vs_masked": 0.4815,
+   "top20_shared": 13
+  },
+  "t33_650M|H": {
+   "L": 617,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.5333,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.88016
+     },
+     "shift": 0.1666,
+     "unmasked": {
+      "class_median": 0.3667,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.34873
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 6e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.6667,
+   "top20_shared": 16
+  },
+  "t6_8M|F": {
+   "L": 550,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.5521,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.54042
+     },
+     "shift": -0.0208,
+     "unmasked": {
+      "class_median": 0.5729,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.38608
+     }
+    },
+    "mhc_classII_binding": {
+     "masked": {
+      "class_median": 0.4667,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.69832
+     },
+     "shift": -0.0296,
+     "unmasked": {
+      "class_median": 0.4963,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.97695
+     }
+    },
+    "tcell_classII": {
+     "masked": {
+      "class_median": 0.563,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.38738
+     },
+     "shift": 0.063,
+     "unmasked": {
+      "class_median": 0.5,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 1.0
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 3e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.6667,
+   "top20_shared": 16
+  },
+  "t6_8M|H": {
+   "L": 617,
+   "by_family": {
+    "bcell_linear": {
+     "masked": {
+      "class_median": 0.5,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 1.0
+     },
+     "shift": -0.125,
+     "unmasked": {
+      "class_median": 0.625,
+      "evaluable_classes": [
+       1,
+       6,
+       11
+      ],
+      "p": 0.39743
+     }
+    }
+   },
+   "max_abs_difference_against_deposited_unmasked": 3e-06,
+   "top20_jaccard_unmasked_vs_masked": 0.7391,
+   "top20_shared": 17
+  }
+ },
+ "note": "window scores, selection agreement and class medians under the deposited unmasked estimator and under the masked marginal, on the consensus",
+ "top_k": 20,
+ "window_width": 15
+}

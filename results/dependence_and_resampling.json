@@ -1,0 +1,261 @@
+{
+ "M8_leave_one_reference_out": {
+  "10222063": {
+   "class_median_by_configuration": {
+    "DRB1*01:01 percentile rank, matched": 0.7148,
+    "ESM-2 t12 w15 mean": 0.4593,
+    "ESM-2 t30 w15 mean": 0.5304,
+    "ESM-2 t33 w15 mean": 0.6374,
+    "ESM-2 t6 w15 mean": 0.4963,
+    "count of alleles below rank 10": 0.6333,
+    "median percentile rank": 0.6889,
+    "min percentile rank": 0.5607
+   },
+   "defined": true,
+   "evaluable_classes": [
+    1,
+    6,
+    11
+   ],
+   "largest_shift_against_full_set": 0.0,
+   "neg_windows": 74,
+   "pos_windows": 27,
+   "reference_dropped": "10222063",
+   "rows_contributed": 2,
+   "rows_remaining": 117
+  },
+  "25942574": {
+   "class_median_by_configuration": {
+    "DRB1*01:01 percentile rank, matched": 0.7148,
+    "ESM-2 t12 w15 mean": 0.4593,
+    "ESM-2 t30 w15 mean": 0.5304,
+    "ESM-2 t33 w15 mean": 0.6374,
+    "ESM-2 t6 w15 mean": 0.4963,
+    "count of alleles below rank 10": 0.6333,
+    "median percentile rank": 0.6889,
+    "min percentile rank": 0.5607
+   },
+   "defined": true,
+   "evaluable_classes": [
+    1,
+    6,
+    11
+   ],
+   "largest_shift_against_full_set": 0.0,
+   "neg_windows": 74,
+   "pos_windows": 27,
+   "reference_dropped": "25942574",
+   "rows_contributed": 2,
+   "rows_remaining": 117
+  },
+  "8671631": {
+   "defined": false,
+   "evaluable_classes": [],
+   "neg_windows": 0,
+   "pos_windows": 2,
+   "reference_dropped": "8671631",
+   "rows_contributed": 108,
+   "rows_remaining": 11
+  },
+  "9317122": {
+   "class_median_by_configuration": {
+    "DRB1*01:01 percentile rank, matched": 0.7148,
+    "ESM-2 t12 w15 mean": 0.4593,
+    "ESM-2 t30 w15 mean": 0.5304,
+    "ESM-2 t33 w15 mean": 0.6374,
+    "ESM-2 t6 w15 mean": 0.4963,
+    "count of alleles below rank 10": 0.6333,
+    "median percentile rank": 0.6889,
+    "min percentile rank": 0.5607
+   },
+   "defined": true,
+   "evaluable_classes": [
+    1,
+    6,
+    11
+   ],
+   "largest_shift_against_full_set": 0.0,
+   "neg_windows": 74,
+   "pos_windows": 27,
+   "reference_dropped": "9317122",
+   "rows_contributed": 4,
+   "rows_remaining": 115
+  },
+  "9822281": {
+   "class_median_by_configuration": {
+    "DRB1*01:01 percentile rank, matched": 0.7148,
+    "ESM-2 t12 w15 mean": 0.4593,
+    "ESM-2 t30 w15 mean": 0.5304,
+    "ESM-2 t33 w15 mean": 0.6374,
+    "ESM-2 t6 w15 mean": 0.4963,
+    "count of alleles below rank 10": 0.6333,
+    "median percentile rank": 0.6889,
+    "min percentile rank": 0.5607
+   },
+   "defined": true,
+   "evaluable_classes": [
+    1,
+    6,
+    11
+   ],
+   "largest_shift_against_full_set": 0.0,
+   "neg_windows": 74,
+   "pos_windows": 27,
+   "reference_dropped": "9822281",
+   "rows_contributed": 3,
+   "rows_remaining": 116
+  }
+ },
+ "M9_class_resampling": {
+  "DRB1*01:01 percentile rank, matched": {
+   "ci95": [
+    0.6154,
+    0.751
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.7148,
+   "per_class_area": {
+    "1": 0.751,
+    "11": 0.7148,
+    "6": 0.6154
+   },
+   "share_of_draws_at_or_below_one_half": 0.0,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "ESM-2 t12 w15 mean": {
+   "ci95": [
+    0.3297,
+    0.587
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.4593,
+   "per_class_area": {
+    "1": 0.587,
+    "11": 0.4593,
+    "6": 0.3297
+   },
+   "share_of_draws_at_or_below_one_half": 0.7445,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "ESM-2 t30 w15 mean": {
+   "ci95": [
+    0.4815,
+    0.5659
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.5304,
+   "per_class_area": {
+    "1": 0.5304,
+    "11": 0.4815,
+    "6": 0.5659
+   },
+   "share_of_draws_at_or_below_one_half": 0.2535,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "ESM-2 t33 w15 mean": {
+   "ci95": [
+    0.4963,
+    0.6883
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.6374,
+   "per_class_area": {
+    "1": 0.6883,
+    "11": 0.4963,
+    "6": 0.6374
+   },
+   "share_of_draws_at_or_below_one_half": 0.253,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "ESM-2 t6 w15 mean": {
+   "ci95": [
+    0.3846,
+    0.6235
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.4963,
+   "per_class_area": {
+    "1": 0.6235,
+    "11": 0.4963,
+    "6": 0.3846
+   },
+   "share_of_draws_at_or_below_one_half": 0.7235,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "count of alleles below rank 10": {
+   "ci95": [
+    0.5495,
+    0.6538
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.6333,
+   "per_class_area": {
+    "1": 0.6538,
+    "11": 0.6333,
+    "6": 0.5495
+   },
+   "share_of_draws_at_or_below_one_half": 0.0,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "median percentile rank": {
+   "ci95": [
+    0.4505,
+    0.7348
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.6889,
+   "per_class_area": {
+    "1": 0.7348,
+    "11": 0.6889,
+    "6": 0.4505
+   },
+   "share_of_draws_at_or_below_one_half": 0.2595,
+   "smallest_reachable_two_sided_tail": 0.3333
+  },
+  "min percentile rank": {
+   "ci95": [
+    0.489,
+    0.6667
+   ],
+   "classes_resampled": 3,
+   "distinct_medians_reachable": 3,
+   "observed_median": 0.5607,
+   "per_class_area": {
+    "1": 0.5607,
+    "11": 0.6667,
+    "6": 0.489
+   },
+   "share_of_draws_at_or_below_one_half": 0.273,
+   "smallest_reachable_two_sided_tail": 0.3333
+  }
+ },
+ "full_set": {
+  "class_median_by_configuration": {
+   "DRB1*01:01 percentile rank, matched": 0.7148,
+   "ESM-2 t12 w15 mean": 0.4593,
+   "ESM-2 t30 w15 mean": 0.5304,
+   "ESM-2 t33 w15 mean": 0.6374,
+   "ESM-2 t6 w15 mean": 0.4963,
+   "count of alleles below rank 10": 0.6333,
+   "median percentile rank": 0.6889,
+   "min percentile rank": 0.5607
+  },
+  "evaluable_classes": [
+   1,
+   6,
+   11
+  ],
+  "neg_windows": 74,
+  "pos_windows": 27,
+  "rows": 119
+ },
+ "note": "leave-one-reference-out and cluster (residue class) resampling for the MHC class II binding family on fusion protein",
+ "unit": "residue class, labelled starts modulo 15"
+}
