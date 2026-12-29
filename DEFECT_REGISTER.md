@@ -2613,3 +2613,32 @@ that literature", which is a hedge rather than an assertion that none exists, an
 honest as it stands. Closing the item properly requires running a documented search and
 depositing it. Writing a search string that was never run would convert an honest hedge into
 a fabricated citation, which is the one repair that must not be made.
+
+## D91 Reference verification, and a false finding it produced
+
+All 34 references were checked against Crossref, doi.org and PubMed. Every one of the 32
+cited DOIs resolves. Twenty-eight are indexed in PubMed, and the DOI stored in PubMed equals
+the Crossref DOI in every case. No reference is retracted, carries an expression of concern,
+or has a published erratum. No title fell below 0.90 similarity when matched by DOI. Author
+lists, journals, years, volumes and page ranges all agree with the registries. Two items are
+not verifiable against any registry and are listed as such rather than given a constructed
+DOI: Holm 1979, for which no DOI is registered, and the Westfall and Young book.
+
+The pass reported one defect that does not exist. Reference 29 was flagged as citing the
+NeurIPS 2021 proceedings while carrying the bioRxiv DOI, which would have been a venue and
+identifier mismatch. The entry in fact reads "pp. 29287-29303. Preprint:
+https://doi.org/10.1101/2021.07.09.450648". It cites the proceedings and labels the DOI as a
+preprint pointer, which is correct practice. Its page range matches the publisher's own
+BibTeX at proceedings.neurips.cc exactly. The finding came from an extractor that pulled the
+DOI out of the entry without reading the word in front of it, and the flag was corrected
+before anything in the manuscript was changed.
+
+Five checks in this verification and the consistency pass before it reported true statements
+as defects: the four result files outside the runner's GENERATED set, the README's 76 and 28,
+the runner's package requirements, the absence of British spelling in the manuscript, and
+this reference. Two further checks misfired on collective authors, reporting Greenbaum and
+Harrow as missing from references 5 and 19 when both are correctly the seventh author under
+"et al", because the check removed the collective author from the list before counting to
+six. Nothing was changed on the strength of any of them. The pattern is worth recording:
+across this work the automated checks have raised more false findings than true ones, so a
+flag is a reason to open the governing artefact and not a reason to edit.
