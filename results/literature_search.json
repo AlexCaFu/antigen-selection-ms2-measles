@@ -1,0 +1,671 @@
+{
+ "generated": "2026-12-29",
+ "purpose": "Documented search behind the absence claim in the Introduction, requested in review.",
+ "claim_under_test": "No treatment exists, in the epitope-prediction benchmarking literature, of the dependence between overlapping windows of the same protein, either in the variance of a within-protein area under the curve or in the null distribution that area is judged against.",
+ "scope_note": "The claim is about the APPLICATION of dependence handling to overlapping sliding windows within one protein in epitope-prediction evaluation. It is not a claim that clustered-ROC or restricted-permutation methods do not exist in general statistics: the manuscript cites both (refs 26, 27).",
+ "sources": [
+  "PubMed via NCBI E-utilities",
+  "Europe PMC REST API",
+  "Semantic Scholar citation graph"
+ ],
+ "search_date": "2026-12-29",
+ "queries": [
+  {
+   "id": "P1",
+   "source": "PubMed",
+   "query": "(epitope[Title/Abstract] AND prediction[Title/Abstract]) AND (overlapping[Title/Abstract] AND window*[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 0,
+   "retrieved": 0
+  },
+  {
+   "id": "P2",
+   "source": "PubMed",
+   "query": "(\"epitope prediction\"[Title/Abstract]) AND (ROC[Title/Abstract] OR AUC[Title/Abstract] OR \"area under\"[Title/Abstract]) AND (clustered[Title/Abstract] OR dependence[Title/Abstract] OR non-independence[Title/Abstract] OR correlated[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 1,
+   "retrieved": 1
+  },
+  {
+   "id": "P3",
+   "source": "PubMed",
+   "query": "(immunoinformatics[Title/Abstract] OR \"epitope prediction\"[Title/Abstract]) AND permutation[Title/Abstract] AND (null[Title/Abstract] OR benchmark*[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 1,
+   "retrieved": 1
+  },
+  {
+   "id": "P4",
+   "source": "PubMed",
+   "query": "\"sliding window\"[Title/Abstract] AND (epitope[Title/Abstract] OR antigen[Title/Abstract]) AND (autocorrelation[Title/Abstract] OR dependence[Title/Abstract] OR overlap*[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 1,
+   "retrieved": 1
+  },
+  {
+   "id": "P5",
+   "source": "PubMed",
+   "query": "(benchmark*[Title/Abstract] AND \"epitope prediction\"[Title/Abstract]) AND (independence[Title/Abstract] OR dependence[Title/Abstract] OR \"effective sample size\"[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 0,
+   "retrieved": 0
+  },
+  {
+   "id": "P6",
+   "source": "PubMed",
+   "query": "\"overlapping peptides\"[Title/Abstract] AND (AUC[Title/Abstract] OR ROC[Title/Abstract] OR \"area under\"[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 5,
+   "retrieved": 5
+  },
+  {
+   "id": "P7",
+   "source": "PubMed",
+   "query": "\"clustered ROC\"[Title/Abstract] OR (\"clustered data\"[Title/Abstract] AND ROC[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 34,
+   "retrieved": 34
+  },
+  {
+   "id": "P8",
+   "source": "PubMed",
+   "query": "\"restricted permutation\"[Title/Abstract] AND (protein[Title/Abstract] OR peptide[Title/Abstract] OR sequence[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 2,
+   "retrieved": 2
+  },
+  {
+   "id": "P9",
+   "source": "PubMed",
+   "query": "(\"MHC binding prediction\"[Title/Abstract] OR \"epitope benchmark\"[Title/Abstract]) AND (statistical[Title/Abstract] AND (unit[Title/Abstract] OR independence[Title/Abstract]))",
+   "date": "2026-12-29",
+   "records": 0,
+   "retrieved": 0
+  },
+  {
+   "id": "P10",
+   "source": "PubMed",
+   "query": "(epitope[Title/Abstract] OR antigen[Title/Abstract]) AND (\"residue level\"[Title/Abstract] OR \"per-residue\"[Title/Abstract]) AND (evaluation[Title/Abstract] OR benchmark*[Title/Abstract]) AND (overlap*[Title/Abstract] OR dependen*[Title/Abstract])",
+   "date": "2026-12-29",
+   "records": 5,
+   "retrieved": 5
+  },
+  {
+   "id": "E1",
+   "source": "Europe PMC",
+   "query": "(\"epitope prediction\") AND (\"overlapping windows\" OR \"overlapping peptides\") AND (AUC OR ROC)",
+   "date": "2026-12-29",
+   "records": 98,
+   "retrieved": 98
+  },
+  {
+   "id": "E2",
+   "source": "Europe PMC",
+   "query": "(\"epitope prediction\" OR immunoinformatics) AND (\"null distribution\" OR permutation) AND (overlap* OR dependen*)",
+   "date": "2026-12-29",
+   "records": 159,
+   "retrieved": 100
+  },
+  {
+   "id": "E3",
+   "source": "Europe PMC",
+   "query": "\"sliding window\" AND epitope AND (dependence OR non-independence OR autocorrelation)",
+   "date": "2026-12-29",
+   "records": 286,
+   "retrieved": 100
+  },
+  {
+   "id": "E4",
+   "source": "Europe PMC",
+   "query": "(benchmark OR evaluation) AND \"epitope prediction\" AND (\"effective sample size\" OR \"statistical unit\" OR clustered)",
+   "date": "2026-12-29",
+   "records": 657,
+   "retrieved": 100
+  },
+  {
+   "id": "E5",
+   "source": "Europe PMC",
+   "query": "\"within-protein\" AND (AUC OR ROC OR \"area under the curve\")",
+   "date": "2026-12-29",
+   "records": 889,
+   "retrieved": 100
+  }
+ ],
+ "pubmed": {
+  "distinct_records": 49,
+  "records_screened_title_and_abstract": 49,
+  "records_matching_all_three_concept_groups": 14,
+  "records_treating_the_claim": 0,
+  "screened": [
+   {
+    "pmid": "40268665",
+    "year": "2026",
+    "journal": "Zeitschrift fur medizinische Physik",
+    "title": "Can multiparametric FDG-PET/MRI analysis really enhance the prediction of myocardial recovery after CTO revascularization? A machine learning study.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "41402973",
+    "year": "2026",
+    "journal": "BMC medical research methodology",
+    "title": "A clustering-stratified cross-validation framework for validating omics survival models: application to head and neck cancer.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "41681401",
+    "year": "2026",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Preoperative Clinical Predictors of Histologic Malignancy and Carcinoma Grade in 286 Canine Mammary Nodules from 92 Bitches: A Retrospective Study.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "41993534",
+    "year": "2026",
+    "journal": "bioRxiv : the preprint server for biology",
+    "title": "Interpretable Antibody-Antigen Structural Interface Prediction via Adaptive Graph Learning and Cyclic Transfer.",
+    "queries": [
+     "P10"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42218476",
+    "year": "2026",
+    "journal": "BMC medical informatics and decision making",
+    "title": "Machine learning prediction of PICC-associated thrombotic complications in critically ill patients.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42273870",
+    "year": "2026",
+    "journal": "Current medical imaging",
+    "title": "The Role of Perilesional Edema and Vascularity in Predicting Soft Tissue Metastases: Radiological Evaluation of 196 Lesions.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42309979",
+    "year": "2026",
+    "journal": "Journal of magnetic resonance imaging : JMRI",
+    "title": "AI-Assisted Prostate Cancer Diagnosis Using Biparametric MRI and PI-RADS v2.1: Performance Comparison Between Novice-Level and Experienced Readers.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42691623",
+    "year": "2026",
+    "journal": "Computational biology and chemistry",
+    "title": "GCAT-BCE: A hybrid GCN-GAT framework for enhanced conformational B-cell epitope prediction.",
+    "queries": [
+     "P10"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42716164",
+    "year": "2026",
+    "journal": "International journal of biological macromolecules",
+    "title": "Deciphering T-cell receptor-antigen recognition through interpretable residue-level interaction modeling.",
+    "queries": [
+     "P10"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42882230",
+    "year": "2026",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Quantitative Pharmacokinetic Analysis of Dynamic Contrast-Enhanced Perfusion in Multiparametric Prostate MRI: An Exploratory Intra-Patient Study Differentiating Malignant Lesions from Normal Tissue.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42925842",
+    "year": "2026",
+    "journal": "European journal of radiology",
+    "title": "Deep learning classification of benign and malignant adnexal lesions on pelvic MRI.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "42992500",
+    "year": "2026",
+    "journal": "Journal of biomolecular structure &amp; dynamics",
+    "title": "Replicate-resolved pressure-cooling responses of tobacco mosaic virus coat protein reveal robust volumetric changes and non-dominant conformational redistribution.",
+    "queries": [
+     "P3"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "43162624",
+    "year": "2026",
+    "journal": "iScience",
+    "title": "Solvent-dependent pre-organisation of L-serine with functional monomers: Atomistic insights for residue-level molecular imprinting.",
+    "queries": [
+     "P10"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "43170840",
+    "year": "2026",
+    "journal": "Neuroradiology",
+    "title": "Visual and quantitative evaluation of 3 Tesla DWI-b1000 images in differentiating multiple sclerosis from other white matter lesions.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "43196265",
+    "year": "2026",
+    "journal": "Journal of molecular recognition : JMR",
+    "title": "Structural Diversity and Functional-Site Geometry of Molecular Recognition in Anti-CRISPR Proteins.",
+    "queries": [
+     "P8"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "20209021",
+    "year": "2025",
+    "journal": "Journal of the American Statistical Association",
+    "title": "A Unified Approach to Nonparametric Comparison of Receiver Operating Characteristic Curves for Longitudinal and Clustered Data.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "21796263",
+    "year": "2025",
+    "journal": "Journal of statistical software",
+    "title": "DPpackage: Bayesian Non- and Semi-parametric Modelling in R.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "40195285",
+    "year": "2025",
+    "journal": "Brain and behavior",
+    "title": "Impact of Treatment Delay and Prognostic Factors in Acute Myelitis of Neuromyelitis Optica Spectrum Disease.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "40418571",
+    "year": "2025",
+    "journal": "Journal of medical Internet research",
+    "title": "Supervised Machine Learning Models for Predicting Sepsis-Associated Liver Injury in Patients With Sepsis: Development and Validation Study Based on a Multicenter Cohort Study.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "41127641",
+    "year": "2025",
+    "journal": "JID innovations : skin science from molecules to population health",
+    "title": "Peptide Epitopes of NC16A BP180 in the Diagnostics of Bullous Pemphigoid.",
+    "queries": [
+     "P6"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "41236479",
+    "year": "2025",
+    "journal": "Briefings in bioinformatics",
+    "title": "DeepPlantAllergy: deep learning for explainable prediction of allergenicity in plant proteins.",
+    "queries": [
+     "P10"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "37920864",
+    "year": "2024",
+    "journal": "Stats",
+    "title": "Evaluation of Risk Prediction with Hierarchical Data: Dependency Adjusted Confidence Intervals for the AUC.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "39139170",
+    "year": "2024",
+    "journal": "Journal of medical biochemistry",
+    "title": "Clinical value of serum SIRT1 combined with uterine hemodynamics in predicting disease severity and fetal growth restriction in preeclampsia.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "39669579",
+    "year": "2024",
+    "journal": "Frontiers in immunology",
+    "title": "High heterogeneity of cross-reactive immunoglobulins in multiple sclerosis presumes combining of B-cell epitopes for diagnostics: a case-control study.",
+    "queries": [
+     "P6"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "36772625",
+    "year": "2023",
+    "journal": "Sensors (Basel, Switzerland)",
+    "title": "A Novel Approach to Clustering Accelerometer Data for Application in Passive Predictions of Changes in Depression Severity.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "37064953",
+    "year": "2023",
+    "journal": "Evidence-based complementary and alternative medicine : eCAM",
+    "title": "Clinical Value of Serum SIRT1 Combined with Uterine Hemodynamics in Predicting Disease Severity and Fetal Growth Restriction in Preeclampsia.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "37364297",
+    "year": "2023",
+    "journal": "Cancer epidemiology, biomarkers &amp; prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+    "title": "Using DEPendency of Association on the Number of Top Hits (DEPTH) as a Complementary Tool to Identify Novel Colorectal Cancer Susceptibility Loci.",
+    "queries": [
+     "P4"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "29963059",
+    "year": "2022",
+    "journal": "Frontiers in immunology",
+    "title": "Predicting HLA CD4 Immunogenicity in Human Populations.",
+    "queries": [
+     "P6"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "35180214",
+    "year": "2022",
+    "journal": "PLoS computational biology",
+    "title": "Towards the prediction of non-peptidic epitopes.",
+    "queries": [
+     "P2"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "35313226",
+    "year": "2022",
+    "journal": "Forensic science international. Genetics",
+    "title": "The transitivity of the Hardy-Weinberg law.",
+    "queries": [
+     "P8"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "31725175",
+    "year": "2021",
+    "journal": "Biometrics",
+    "title": "Order-restricted inference for clustered ROC data with application to fingerprint matching accuracy.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "32822054",
+    "year": "2021",
+    "journal": "European radiology",
+    "title": "Enhancing the differentiation of pulmonary lymphoma and fungal pneumonia in hematological patients using texture analysis in 3-T MRI.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "34343723",
+    "year": "2021",
+    "journal": "Molecular immunology",
+    "title": "Epitope mapping from Mycobacterium leprae proteins: Convergent data from in silico and in vitro approaches for serodiagnosis of leprosy.",
+    "queries": [
+     "P6"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "28050126",
+    "year": "2020",
+    "journal": "Cancer informatics",
+    "title": "ROC Estimation from Clustered Data with an Application to Liver Cancer Data.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "29921163",
+    "year": "2020",
+    "journal": "Statistical methods in medical research",
+    "title": "Evaluation of diagnostic accuracy in free-response detection-localization tasks using ROC tools.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "30863999",
+    "year": "2020",
+    "journal": "Abdominal radiology (New York)",
+    "title": "Liver metastases of neuroendocrine tumors: is it possible to diagnose different histologic subtypes depending on multiphasic CT features?",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "31920930",
+    "year": "2020",
+    "journal": "Frontiers in neurology",
+    "title": "Amide Proton Transfer Weighted Imaging Shows Differences in Multiple Sclerosis Lesions and White Matter Hyperintensities of Presumed Vascular Origin.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "29182052",
+    "year": "2019",
+    "journal": "Statistical methods in medical research",
+    "title": "Estimating diagnostic accuracy for clustered ordinal diagnostic groups in the three-class case-Application to the early diagnosis of Alzheimer disease.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "29512515",
+    "year": "2019",
+    "journal": "Physics in medicine and biology",
+    "title": "Receiver operating characteristic (ROC) curves: review of methods with applications in diagnostic medicine.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "26848938",
+    "year": "2017",
+    "journal": "Biometrical journal. Biometrische Zeitschrift",
+    "title": "Least squares regression methods for clustered ROC data with discrete covariates.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "27631819",
+    "year": "2017",
+    "journal": "Hepatology (Baltimore, Md.)",
+    "title": "Characterization of the Specificity, Functionality, and Durability of Host T-Cell Responses Against the Full-Length Hepatitis E Virus.",
+    "queries": [
+     "P6"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "23263872",
+    "year": "2014",
+    "journal": "Lifetime data analysis",
+    "title": "Assessing discrimination of risk prediction rules in a clustered data setting.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "19860931",
+    "year": "2010",
+    "journal": "International braz j urol : official journal of the Brazilian Society of Urology",
+    "title": "Sonographic detection of renal and ureteral stones. Value of the twinkling sign.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "20354227",
+    "year": "2010",
+    "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+    "title": "Lehmann family of ROC curves.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "18055807",
+    "year": "2008",
+    "journal": "Investigative ophthalmology &amp; visual science",
+    "title": "Assessing visual field clustering schemes using machine learning classifiers in standard perimetry.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "14649379",
+    "year": "2004",
+    "journal": "Journal of assisted reproduction and genetics",
+    "title": "Factors associated with an optimal pregnancy outcome in an oocyte donation program.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "15221811",
+    "year": "2004",
+    "journal": "Journal of magnetic resonance imaging : JMRI",
+    "title": "Malignant hepatic tumor detection with ferumoxide-enhanced magnetic resonance imaging: is chemical-shift-selective fat suppression necessary for fast spin-echo sequence?",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "9871950",
+    "year": "1999",
+    "journal": "Statistical methods in medical research",
+    "title": "Analysis of clustered data in receiver operating characteristic studies.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   },
+   {
+    "pmid": "9192452",
+    "year": "1997",
+    "journal": "Biometrics",
+    "title": "Nonparametric analysis of clustered ROC curve data.",
+    "queries": [
+     "P7"
+    ],
+    "verdict": "not a treatment of dependence between overlapping windows in the variance or null distribution of a within-protein area"
+   }
+  ],
+  "closest_adjacent_work": {
+   "pmid": "37364297",
+   "title": "Using DEPendency of Association on the Number of Top Hits (DEPTH) as a Complementary Tool to Identify Novel Colorectal Cancer Susceptibility Loci",
+   "why": "handles overlapping groups of sequential variants in a genome-wide sliding window, which is the same dependence structure in a different field; it does not concern epitope prediction or a within-protein area"
+  }
+ },
+ "europe_pmc": {
+  "records_retrieved": 484,
+  "records_reported_across_queries": 2089,
+  "screening": "title only, because resultType=lite was requested",
+  "titles_matching_the_concept_combination": 0
+ },
+ "citation_check": {
+  "rationale": "The sharpest test of the claim: the manuscript points to two general statistical treatments. If either had been applied to epitope prediction, a citing paper would show it.",
+  "results": {
+   "Obuchowski 1997 clustered ROC": {
+    "total_citations_retrieved": 475,
+    "immunology_related": 1,
+    "immunology_titles": [
+     {
+      "title": "Enhancing Prostate Cancer Detection: Integrating Multiparametric Magnetic Resonance Imaging and 68Ga-prostate-specific Membrane Antigen Positron Emission Tomography/Computed Tomography with Machine Learning",
+      "year": 2025,
+      "venue": "Journal of Medical Physics"
+     }
+    ]
+   },
+   "Winkler 2015 multi-level block permutation": {
+    "total_citations_retrieved": 279,
+    "immunology_related": 0,
+    "immunology_titles": []
+   }
+  }
+ },
+ "conclusion": "No record found that treats the dependence between overlapping windows of the same protein, either in the variance of a within-protein area under the curve or in the null distribution it is judged against, within epitope-prediction evaluation.",
+ "limitations": [
+  "PubMed screening was on title and abstract; full texts were not read.",
+  "Europe PMC was screened on titles only, and only the first 100 records of each query were retrieved, against 2,089 reported across the five queries, because its matching is fuzzy.",
+  "The Semantic Scholar citation graph is not complete and returns at most 1,000 citing papers per target.",
+  "A null search result bounds what was found, not what exists. The claim in the manuscript is worded accordingly."
+ ]
+}

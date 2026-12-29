@@ -1,0 +1,23 @@
+{
+ "claim": "No treatment exists, in the epitope-prediction benchmarking literature, of the dependence between overlapping windows of the same protein, either in the variance of a within-protein area under the curve or in the null distribution that area is judged against.",
+ "scope_notes": "The claim is about the APPLICATION of dependence handling to overlapping sliding windows within one protein in epitope-prediction evaluation. It is not a claim that clustered-ROC or restricted-permutation methods do not exist in general statistics: the manuscript cites both (refs 26, 27).",
+ "pubmed": [
+  ["P1","(epitope[Title/Abstract] AND prediction[Title/Abstract]) AND (overlapping[Title/Abstract] AND window*[Title/Abstract])"],
+  ["P2","(\"epitope prediction\"[Title/Abstract]) AND (ROC[Title/Abstract] OR AUC[Title/Abstract] OR \"area under\"[Title/Abstract]) AND (clustered[Title/Abstract] OR dependence[Title/Abstract] OR non-independence[Title/Abstract] OR correlated[Title/Abstract])"],
+  ["P3","(immunoinformatics[Title/Abstract] OR \"epitope prediction\"[Title/Abstract]) AND permutation[Title/Abstract] AND (null[Title/Abstract] OR benchmark*[Title/Abstract])"],
+  ["P4","\"sliding window\"[Title/Abstract] AND (epitope[Title/Abstract] OR antigen[Title/Abstract]) AND (autocorrelation[Title/Abstract] OR dependence[Title/Abstract] OR overlap*[Title/Abstract])"],
+  ["P5","(benchmark*[Title/Abstract] AND \"epitope prediction\"[Title/Abstract]) AND (independence[Title/Abstract] OR dependence[Title/Abstract] OR \"effective sample size\"[Title/Abstract])"],
+  ["P6","\"overlapping peptides\"[Title/Abstract] AND (AUC[Title/Abstract] OR ROC[Title/Abstract] OR \"area under\"[Title/Abstract])"],
+  ["P7","\"clustered ROC\"[Title/Abstract] OR (\"clustered data\"[Title/Abstract] AND ROC[Title/Abstract])"],
+  ["P8","\"restricted permutation\"[Title/Abstract] AND (protein[Title/Abstract] OR peptide[Title/Abstract] OR sequence[Title/Abstract])"],
+  ["P9","(\"MHC binding prediction\"[Title/Abstract] OR \"epitope benchmark\"[Title/Abstract]) AND (statistical[Title/Abstract] AND (unit[Title/Abstract] OR independence[Title/Abstract]))"],
+  ["P10","(epitope[Title/Abstract] OR antigen[Title/Abstract]) AND (\"residue level\"[Title/Abstract] OR \"per-residue\"[Title/Abstract]) AND (evaluation[Title/Abstract] OR benchmark*[Title/Abstract]) AND (overlap*[Title/Abstract] OR dependen*[Title/Abstract])"]
+ ],
+ "europepmc": [
+  ["E1","(\"epitope prediction\") AND (\"overlapping windows\" OR \"overlapping peptides\") AND (AUC OR ROC)"],
+  ["E2","(\"epitope prediction\" OR immunoinformatics) AND (\"null distribution\" OR permutation) AND (overlap* OR dependen*)"],
+  ["E3","\"sliding window\" AND epitope AND (dependence OR non-independence OR autocorrelation)"],
+  ["E4","(benchmark OR evaluation) AND \"epitope prediction\" AND (\"effective sample size\" OR \"statistical unit\" OR clustered)"],
+  ["E5","\"within-protein\" AND (AUC OR ROC OR \"area under the curve\")"]
+ ]
+}

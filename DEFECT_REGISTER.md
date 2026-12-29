@@ -2642,3 +2642,39 @@ Harrow as missing from references 5 and 19 when both are correctly the seventh a
 six. Nothing was changed on the strength of any of them. The pattern is worth recording:
 across this work the automated checks have raised more false findings than true ones, so a
 flag is a reason to open the governing artefact and not a reason to edit.
+
+## D92 The absence claim replaced by a dated search
+
+The Introduction asserted that no treatment exists, in the epitope-prediction benchmarking
+literature, of the dependence between overlapping windows of the same protein. It was worded
+"We are not aware of", which is honest but unverifiable: a reader cannot tell a thorough
+search from none. The review asked that it name the databases, the date and the terms.
+
+The search was run on 29 December 2026. Fifteen queries, ten in PubMed through E-utilities
+and five in Europe PMC, are deposited verbatim in inputs/literature_queries.json with their
+record counts. They returned 49 distinct PubMed records, screened on title and abstract, of
+which 14 touched all three concept groups and none treated the claim: the matches were
+overlapping peptides used as an experimental reagent, dependencies in the neural-network
+sense, and clustering of molecules into groups. Europe PMC returned 484 records, screened on
+title, with none matching.
+
+The sharper test was the citation graph. The manuscript points to two general statistical
+treatments, Obuchowski's clustered area estimation and Winkler's multi-level block
+permutation. If either had been applied to epitope prediction, a citing paper would show it.
+Of 475 retrieved papers citing the first and 279 citing the second, none does. One apparent
+hit matched an immunology term only through prostate-specific antigen.
+
+The closest adjacent work found is DEPTH, PMID 37364297, which handles overlapping groups of
+sequential variants in a genome-wide sliding window. That is the same dependence structure in
+a different field, and it concerns neither epitope prediction nor a within-protein area.
+
+Limits are recorded with the result: PubMed was screened on title and abstract and no full
+text was read; Europe PMC was screened on titles only, and only the first 100 records of each
+query were retrieved against 2,089 reported, because its matching is fuzzy; the citation
+graph is incomplete and returns at most 1,000 citing papers per target. A null search bounds
+what was found and not what exists, and the sentence in the manuscript is worded accordingly.
+
+results/literature_search.json is a dated observation, not a reproducible computation:
+repeating the search returns different counts as the databases grow. It is therefore kept out
+of the runner's GENERATED set and verified by checksum, and the Data Availability Statement
+now names four recorded observations rather than three.
