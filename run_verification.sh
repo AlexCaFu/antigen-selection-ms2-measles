@@ -39,6 +39,7 @@ GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
              "results/estimator_pooled_arm.json",
              "results/determinism_independent.json",
              "results/sampling_comparison.json",
+             "results/haplotype_diversity.json",
              "results/sampling_uncertainty.json",
              "results/model_size_axis.json"}
 n = bad = missing = 0
@@ -81,6 +82,7 @@ python3 region_level.py
 echo
 echo "== python input sampling, record draw against haplotype draw"
 python3 sampling_comparison.py
+python3 haplotype_diversity.py
 echo
 echo "== python input sampling uncertainty, resampling sequences"
 python3 sampling_uncertainty.py

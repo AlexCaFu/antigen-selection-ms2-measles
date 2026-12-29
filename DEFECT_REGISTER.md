@@ -2513,3 +2513,30 @@ was short caption sentences. The seventeen shared runs were examined one by one 
 place: five are the abstract stating the headline claim, which it must, and the rest are the
 Limitations arguing from facts that Results reports. Cutting them would have moved the metric
 by making the Limitations unreadable, which Part 3 forbids.
+
+## D88 The claim and design audit on v8, and a near miss on the wrong artefact
+
+All ten gates of the claim and design audit were evaluated on this version and none failed.
+Gate 1 was computed rather than argued: all four aggregation values lie below all four
+haplotype values at both units, so the separation is complete across eight comparisons, and
+the claim is of magnitude and persistence rather than of variance decomposition, which the
+single-axis design could not support. Gate 2 asked whether the comparison is partly true by
+construction, on the reasoning that measles hemagglutinin and fusion protein are conserved
+and so a sequence axis would perturb little whatever the procedure. That was tested and
+rejected: haplotype_diversity.py and results/haplotype_diversity.json record that the ten
+drawn hemagglutinin haplotypes differ at a mean of 35.3 percent of their fifteen-mer windows,
+up to 55.4 percent for one pair, and the fusion protein at a mean of 22.6 percent. The input
+axis changes a third of the windows and barely moves the selection; the aggregation rule
+changes no residue and moves it a great deal. The result is now in section 3.2.
+
+The near miss is worth recording. The first computation of that diversity was run on
+sampled_sequences.json, whose name fits and whose contents do not: it is the record draw, it
+holds 6 distinct protein sequences among 10 for hemagglutinin and 7 among 10 for fusion
+protein, and those repeats are the subject of section 3.3. Reported from that file the
+pairwise identity would have run to 100 percent and the mean window difference would have
+been understated. The error was caught by the 100 percent maximum, which cannot occur in a
+distinct set. The governing artefact is haplotype_sequences.json, whose draw_unit field reads
+"distinct haplotype, uniform over the distinct set". haplotype_diversity.py now asserts that
+field and asserts that the drawn set contains no repeat, so the same substitution cannot pass
+silently again. Gate 1 of the repair discipline exists for exactly this: name the governing
+artefact before the claim rests on it, and do not take a file because its name fits.

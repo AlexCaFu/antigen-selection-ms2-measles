@@ -1,0 +1,30 @@
+{
+ "draw_unit": "distinct haplotype, uniform over the distinct set",
+ "generated": "2026-12-29",
+ "n_drawn": 10,
+ "note": "percent identity and percent of fifteen-mer windows differing, over all pairs of the drawn distinct haplotypes",
+ "proteins": {
+  "F": {
+   "identity_max": 99.6364,
+   "identity_median": 97.8182,
+   "identity_min": 95.6364,
+   "n_windows": 536,
+   "pairs": 45,
+   "window_diff_max": 41.9776,
+   "window_diff_mean": 22.6368,
+   "window_diff_min": 3.1716
+  },
+  "H": {
+   "identity_max": 99.6759,
+   "identity_median": 95.7861,
+   "identity_min": 94.0032,
+   "n_windows": 603,
+   "pairs": 45,
+   "window_diff_max": 55.3897,
+   "window_diff_mean": 35.3086,
+   "window_diff_min": 4.9751
+  }
+ },
+ "seed": 42,
+ "window_width": 15
+}
