@@ -2406,3 +2406,55 @@ Two errors of this session are recorded with it. The first: the pooled arm was d
 A third defect was mechanical. central_claim_controls.py imports label_construction_decomposition.py itself and leaves that module's output file open, so a second import of it in the same process fails with a deadlock on the write. estimator_pooled_arm.py reuses the module object the first import created.
 
 Manuscript: the estimator is reported in section 2.4 and compared in section 3.9, which now carries five checks rather than four.
+
+## D79 Results carried in a figure caption and methods carried in the main text
+
+Figure 4's caption held 1,138 words of results, and sections 2.8 and 2.9 held 2,613 words
+of procedure that no result depends on reading in sequence. The caption's results were moved
+into section 3.5 and the caption reduced to a title and a panel key; sections 2.8 and 2.9
+became Supplementary Methods S1 and S2. The main text is now 13,723 words with 4,199 words
+of supplementary methods. No number changed. Found while comparing the manuscript's sentence
+structure against a published reference paper, which measured at a longer mean sentence
+length than this manuscript, so the change is one of placement and not of compression.
+
+## D80 One result reported at two arms, with the arm named in one place and not the other
+
+Section 3.5, section 3.9 and the Abstract reported that five of eight configurations survive
+correction on the pooled label set. Section 4 and section 6 reported six of eight. Both are
+deposited in results/pooled_host_control.json and both are correct: five is the host-matched
+arm, six is the unrestricted arm. Neither sentence in sections 4 and 6 named its arm, so the
+manuscript contradicted itself on the face of it. Repaired by naming the host rule in both,
+and by giving the unrestricted figure as the comparison it is rather than as the headline.
+This is the defect class that check 10 of the correspondence audit exists to catch: a value
+computed at two settings, reported without the setting.
+
+## D81 Five sensitivity checks reported in Results and absent from the Discussion
+
+Section 3.9 reported the alternative binding threshold, the Positive-Low exclusion, the
+vaccine strain mapping, the leave-one-reference-out check and the cluster resampling. The
+Discussion mentioned none of them. Two of the five bound the claim rather than supporting
+it: dropping the one reference that supplies 108 of the 119 binding rows leaves no evaluable
+class, and three clusters admit only three distinct medians, so no cluster-aware procedure
+can return a two-sided tail below one third. A limitation reported in Results and omitted
+from the Discussion is a limitation the paper has not taken a position on. Two paragraphs
+added to section 4.
+
+## D82 Multi-panel figures without panel letters, and a lettered figure never cited by panel
+
+Figures 2, 3 and 5 are multi-panel and drew no panel letters, and their captions defined no
+panels, so no sentence could cite one. Figure 4 drew letters a, b and c but the body cited
+only "Figure 4". Panel letters were added to figures/src/make_figures.py, which required
+hoisting the panel-letter style above the first figure that uses it, and the eight figures
+were regenerated. Exactly the three edited figures changed; the other five regenerated
+byte-identically, which is the check that the script is deterministic and that the edit
+touched nothing else. Panel keys were written from the plotting code rather than from the
+rendered image, and every defined panel is now cited in the body.
+
+## D83 Two self-inflicted repetitions in the text written for D81
+
+The Discussion paragraph written for D81 restated a sentence of section 3.9 in sixteen
+identical words, and the Conclusions shared a thirteen-word clause with the Discussion. Both
+were found by the shared-run detector run against the whole manuscript after the insertion,
+not before delivery by a reader. Both were reworded. Recorded because a repair pass that
+introduces the defect it is repairing elsewhere is the pass most likely to do it again, and
+because the detector only caught them because it was run on the inserted text specifically.

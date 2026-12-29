@@ -33,6 +33,9 @@ FMT = os.environ.get("FIGFMT", "png")
 FDPI = int(os.environ.get("FIGDPI", "400"))
 SUB = os.path.join(OUT, "tiff") if FMT == "tiff" else OUT
 if not os.path.isdir(SUB): os.makedirs(SUB)
+# Panel letters, drawn on every multi-panel figure so each panel can be cited by letter.
+PL = dict(fontsize=11, fontweight="bold", va="bottom", ha="right")
+
 def save(fig, name):
     name = os.path.splitext(name)[0] + (".tif" if FMT == "tiff" else "." + FMT)
     tmp = os.path.join(tempfile.gettempdir(), name)
@@ -112,6 +115,8 @@ axes[0].set_yticks(ypos); axes[0].set_yticklabels([f"{r[0]} ({r[1]})" for r in r
 fig.legend(handles=[plt.Line2D([],[],marker=MK[k],color=COL[k],ls="none",ms=5.5,label=l)
                     for k,l in (("analyst","analyst choice"),("data","input sequence (data)"),("model","model checkpoint"))],
            loc="outside lower center", ncols=3)
+for _l, _a in zip("ab", axes):
+    _a.text(-0.08, 1.02, _l, transform=_a.transAxes, **PL)
 save(fig, "fig2_specification_grid.png")
 
 # ---- Figure 3, checkpoint agreement ----
@@ -137,6 +142,8 @@ for axp, p, ttl in ((axes[0],"H","Hemagglutinin"), (axes[1],"F","Fusion protein"
                          color="white" if M[i,j] < .42 else "black")
 cb = fig.colorbar(im, ax=axes, shrink=.86, pad=.02)
 cb.set_label("Jaccard agreement\nbetween checkpoints", fontsize=8)
+for _l, _a in zip("ab", axes):
+    _a.text(-0.08, 1.02, _l, transform=_a.transAxes, **PL)
 save(fig, "fig3_checkpoint_agreement.png")
 print("figures 1 to 3 written")
 
@@ -241,7 +248,6 @@ a.set_title("Assay types pooled into a single positive or negative label")
 for y, t in zip(yy, top): a.text(t[1] + 3, y, str(t[1]), va="center", fontsize=8)
 a.legend(handles=[plt.Rectangle((0,0),1,1,color=FAMC[f],label=f) for f in ("antibody binding","T cell","MHC binding")],
          loc="lower right", fontsize=8)
-PL = dict(fontsize=11, fontweight="bold", va="bottom", ha="right")
 a.text(-0.16, 1.02, "a", transform=a.transAxes, **PL)
 b = fig.add_subplot(gs[1, 0])
 b.barh(range(len(cl))[::-1], cv, color=["#6B6B6B" if "no MHC" in x else "#2B6CA3" for x in cl], height=.6)
@@ -288,6 +294,8 @@ fig.legend(handles=[plt.Line2D([],[],marker="o",color="#B8860B",ls="none",ms=6,l
                     plt.Line2D([],[],color="#404040",marker="|",ls="none",ms=9,mew=1.4,label="window-level area"),
                     plt.Line2D([],[],color="#6B6B6B",lw=1.5,label="range over residue classes")],
            loc="outside lower center", ncols=5, fontsize=7.5)
+for _l, _a in zip("abc", axes):
+    _a.text(-0.08, 1.02, _l, transform=_a.transAxes, **PL)
 save(fig, "fig5_external_agreement.png")
 
 # ---- Figure 6, spread across residue classes against spread across configurations ----
