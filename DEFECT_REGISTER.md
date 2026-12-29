@@ -2580,3 +2580,36 @@ contains no British spelling, the apparent hits being analysis, analyses and ana
 line-based check also reported the scope limit missing from the README when it is present
 and merely wrapped across lines. Recorded because a consistency pass that corrects true
 statements does more damage than the contradictions it removes.
+
+## D90 The Pérez-Campos review closed out, including where the reviewer was wrong
+
+Every item of the review was checked against this version. The nine major items, the
+placement of the subsampling result in Results, and all of the internal inconsistencies are
+closed. Three were closed in this pass. The claim is now scoped with "in this dataset" as M1
+asked, and the contradiction M1 identified between the abstract and the Conclusions no longer
+exists. M3 is closed by naming the family of eight as the primary correction family and the
+family of four as a post hoc sensitivity analysis rather than a second primary result.
+
+The subsampling result asked for in section 2 of the review is reported in Results as counts,
+349 of 500 subsamples and 151, rather than as the reviewer's 69.8 and 30.2 percent. The
+numbers are the same and the counts carry the denominator, so the request is met in a better
+form rather than verbatim.
+
+On Emmelot et al., npj Vaccines 2025, 10, 36, the reviewer wrote that the abstract supports
+neither "validated prospectively" nor twelve candidates per protein, and asked for both to be
+reformulated. He was right about the first and wrong about the other two, and he said himself
+that he had read only the abstract. The full text was retrieved and checked: it states that
+epitopes were predicted "from seven proteins of MeV (Edmonston vaccine strain)" and lists "12
+of F protein, 12 of H protein", so both counts are correct and are kept. The words
+prospective and retrospective appear nowhere in the paper, and the design used polyclonal
+T-cell lines from three recently vaccinated and two convalescent donors, so "validated
+prospectively" was wrong and is now "tested experimentally". A reviewer's finding is a
+hypothesis like any other and two of these three did not survive checking.
+
+One item is not closed and cannot be closed from here. The review asked that the absence
+claim be supported by a stated search: which databases, on what date, with which terms. No
+such search is recorded in this deposit. The text says "We are not aware of a treatment in
+that literature", which is a hedge rather than an assertion that none exists, and it is
+honest as it stands. Closing the item properly requires running a documented search and
+depositing it. Writing a search string that was never run would convert an honest hedge into
+a fabricated citation, which is the one repair that must not be made.
