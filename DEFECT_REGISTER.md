@@ -2458,3 +2458,58 @@ were found by the shared-run detector run against the whole manuscript after the
 not before delivery by a reader. Both were reworded. Recorded because a repair pass that
 introduces the defect it is repairing elsewhere is the pass most likely to do it again, and
 because the detector only caught them because it was run on the inserted text specifically.
+
+## D84 A deposit state reported from the local tracking ref rather than from the remote
+
+The session reported that commit 0b1ccab was on GitHub. It was not: the author's terminal
+shows it being pushed afterwards, as d59c7af..0b1ccab. The claim came from the local
+remote-tracking ref, which a truncated paste earlier in the session had left stale, and a
+remote-tracking ref is not the remote. The deposit was not harmed, because the push then
+succeeded, but the sequencing rule for this project forbids minting a Zenodo DOI before
+verification is complete, and a remote state asserted from a local ref is not verification.
+This shell holds no credentials for the private repository, so the remote cannot be checked
+from here; the author's terminal output is the evidence and is cited as such rather than
+presented as a check performed here.
+
+## D85 A false claim about the deposit written into a figure caption during a repair
+
+The panel key written for Figure 2 stated that no interval is deposited for the rows other
+than model size. That is false: results/sampling_uncertainty.json deposits 95 percent
+intervals for the input sampling arms at 2,000 resamples, seed 42, and Table 2 reports them.
+The figure does not draw them, which is what the code shows and all that could honestly be
+said. The sentence was written from the plotting code's behavior and generalized into a
+claim about the deposit without opening the deposit. Corrected to state that bars are drawn
+on the model size rows only and that the data axes carry an interval reported in Table 2 and
+not drawn. This is the same error class as D80 and the reason gate 1 of the repair discipline
+exists: the governing artefact for a claim about what is deposited is the deposit.
+
+## D86 A measurement that silently excluded three sections and reported a clean result
+
+The script written to measure the rewrite truncated the manuscript at the first table
+heading in order to exclude table rows from the sentence statistics. The table sections sit
+between Results and Discussion, so this dropped sections 4, 5 and 6 from every measurement.
+It reported zero shared ten-word runs between sections, which was false and which looked
+like a result. Caught because that zero contradicted an overlap measured minutes earlier.
+The script now drops only the sections whose heading begins with Table, and asserts that the
+Discussion and Conclusions are present in the measured text before reporting anything. A
+measurement that cannot fail loudly is a measurement that will fail quietly.
+
+## D87 The final rewrite, and what it changed
+
+Captions for Figures 1, 3, 6 and 8 restated results the body already carries, and the panel
+keys added for Figures 2, 3 and 5 duplicated definitions already in those captions, so each
+was merged into one key and the duplicated results removed. Nothing was deleted from a
+caption before checking that the fact survives elsewhere in the manuscript; that check is
+recorded. Headings 3.8 and 3.9 named topics and now state findings. Section 3.8 reported six
+survivors in the unmatched pooled set without naming the arm, the sibling of D80; the
+subsampling applies no host rule, which results/construction_vs_power.json confirms at 64
+positives and 48 negatives, so the arm is now named. One stranded sentence in Limitations was
+merged into the sentence that said it better. Measured before and after by
+audit/rewrite_measure.py: main text 12,054 to 11,875 words, 466 to 456 sentences, mean
+sentence length 25.6 to 25.7 words, Methods share of Methods plus Results 32 to 33 percent,
+unevidenced-claim screen 24 to 21 sentences, shared ten-word runs 17 to 17, values appearing
+in three or more sections 5 to 5. Mean sentence length rose slightly because what was removed
+was short caption sentences. The seventeen shared runs were examined one by one and left in
+place: five are the abstract stating the headline claim, which it must, and the rest are the
+Limitations arguing from facts that Results reports. Cutting them would have moved the metric
+by making the Limitations unreadable, which Part 3 forbids.
