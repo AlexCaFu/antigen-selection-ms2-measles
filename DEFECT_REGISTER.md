@@ -3242,3 +3242,32 @@ No reported value changed. build_ijms.py and normalize_ooxml.py build the submis
 document and are in no verification path: run_verification.sh does not call either, so no
 quantity in the manuscript depends on them. The defect was that the deposit published a
 repair it did not contain.
+
+## D111 addendum. The entry named the wrong section
+
+Found 30 December 2026, while reading the Data Availability Statement in order to fill
+the submission system's own copy of it.
+
+D111 states that the Data Availability Statement describes the register as holding entries
+"each stating whether it changed a reported value, a reported description or neither". It
+does not. The Data Availability Statement names the repository, the runner script, the
+manifest, and the five recorded observations that are verified by checksum rather than
+regenerated. It makes no claim about the register's internal structure. The sentence D111
+quotes stands in Methods section 4.9, Reproducibility, two implementations, and the defect
+register.
+
+The finding itself is unchanged and still stands against section 4.9. Twenty-one entries
+carry a labelled Impact field and the rest do not, and the same sentence's further claim
+that the register names "which reported quantity it touches" fails for entries that touch
+none, D1 among them, having been found before any number was computed.
+
+D111 is left as written rather than edited, and this addendum is the correction, which is
+what D70 requires of this register: a register that records a correction without recording
+its reversal is a false record.
+
+Consequence for the submission. The Data Availability Statement is accurate as written and
+can be entered into the submission system unchanged. The sentence that needs repair at
+revision is in section 4.9, and the repair is smaller than D111 implied, because a Methods
+sentence about the deposit's format is not a statement about where the data is.
+
+No reported value changed.
