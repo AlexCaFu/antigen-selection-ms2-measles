@@ -7,11 +7,13 @@ Entries that name an internal co-author review refer to review of the draft by a
 co-author of this manuscript before it was submitted anywhere. They are not journal peer review, and no entry in this file
 records the comments of a journal referee.
 
-Entries from D110 onward were found after the manuscript version submitted to IJMS
-had been approved by the authors. That version states that the register holds 109
-entries, which was true of this file at the point it was approved. The later entries
-are recorded here rather than withheld, and the figure is corrected at the first
-revision rather than by altering a version the authors approved.
+The manuscript version submitted to IJMS states that this register held 112 entries when
+that version was submitted, which was its state on 30 December 2026. Entries added after
+that date are recorded here rather than withheld, so the manuscript's figure is a snapshot
+of the submitted version and not a running count. The earlier arrangement, under which the
+manuscript carried 109 and the later entries were left for the first revision, is recorded
+in D110 and D111 and was superseded when the submitted version was corrected before
+submission.
 
 ## D1. Parser defect: allele strings carried a trailing newline into the request
 
