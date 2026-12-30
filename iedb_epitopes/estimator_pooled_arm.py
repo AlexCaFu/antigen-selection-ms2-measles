@@ -20,7 +20,7 @@ ROOT = os.path.dirname(HERE)
 MM = os.path.join(ROOT, "esm_arm", "esm_masked_marginal.json")
 OUT = os.path.join(ROOT, "results", "estimator_pooled_arm.json")
 W = 15
-PERM = int(os.environ.get("PERM_POOLED", "200000"))
+PERM = int(os.environ.get("PERM_POOLED", "5000000"))
 SEED = 42
 TAG = {"t6_8M": "ESM-2 t6 w15 mean", "t12_35M": "ESM-2 t12 w15 mean",
        "t30_150M": "ESM-2 t30 w15 mean", "t33_650M": "ESM-2 t33 w15 mean"}

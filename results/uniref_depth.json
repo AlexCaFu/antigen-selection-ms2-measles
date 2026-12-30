@@ -1,0 +1,66 @@
+{
+  "purpose": "Homolog-set depth for the two measles proteins scored by the ESM-2 arm, and their presence in UniProt before any ESM-2 pretraining corpus. Supports the pretraining-exposure statement in section 2.7 and bounds the applicability of the shallow-homolog caveat cited in the Introduction.",
+  "service": "UniProt REST (rest.uniprot.org)",
+  "retrieved_utc": "2026-12-30",
+  "retrieval_note": "Cluster sizes are from UniRef as it stands on the retrieval date. They are NOT the cluster sizes in the UniRef release used to pretrain any ESM-2 checkpoint, which predates this retrieval. They bound present-day family depth only.",
+  "queries": {
+    "reviewed_entries": "GET /uniprotkb/search?query=taxonomy_id:11234 AND reviewed:true&fields=accession,protein_name,organism_name,length,date_created",
+    "uniref_clusters": "GET /uniref/search?query=uniprot_id:{accession}",
+    "entry_counts": "GET /uniprotkb/search?query=taxonomy_id:11234 AND protein_name:\"{name}\"&format=list&size=500"
+  },
+  "proteins": {
+    "hemagglutinin": {
+      "accession": "P08362",
+      "strain": "Measles virus (strain Edmonston)",
+      "length_aa": 617,
+      "uniprot_entry_created": "1988-08-01",
+      "reviewed": true,
+      "uniref100": {
+        "id": "UniRef100_P08362",
+        "members": 1
+      },
+      "uniref90": {
+        "id": "UniRef90_P08362",
+        "members": 604
+      },
+      "uniref50": {
+        "id": "UniRef50_P08362",
+        "members": 618
+      },
+      "uniprotkb_entries_matching_name": {
+        "value": 500,
+        "censored": true,
+        "note": "query capped at size=500; true count is at least 500"
+      }
+    },
+    "fusion_glycoprotein_F0": {
+      "accession": "P69353",
+      "strain": "Measles virus (strain Edmonston)",
+      "length_aa": 550,
+      "uniprot_entry_created": "1988-08-01",
+      "reviewed": true,
+      "uniref100": {
+        "id": "UniRef100_Q786F3",
+        "members": 17
+      },
+      "uniref90": {
+        "id": "UniRef90_Q786F3",
+        "members": 152
+      },
+      "uniref50": {
+        "id": "UniRef50_Q786F3",
+        "members": 370
+      },
+      "uniprotkb_entries_matching_name": {
+        "value": 163,
+        "censored": false
+      }
+    }
+  },
+  "interpretation_supported": [
+    "Both proteins were reviewed UniProt entries from 1988-08-01, so the family was present in UniProt long before any ESM-2 pretraining corpus was assembled.",
+    "Present-day UniRef90 cluster sizes of 604 (H) and 152 (F0) indicate the families are not information-poor.",
+    "A statement that these specific sequences were in a specific ESM-2 training release is NOT supported by this file and is not made."
+  ],
+  "attribution": "UniProt data are licensed CC BY 4.0."
+}

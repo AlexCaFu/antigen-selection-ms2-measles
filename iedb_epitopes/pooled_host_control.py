@@ -19,7 +19,7 @@ import contextlib, importlib.util, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PERM = int(os.environ.get("PERM_POOLED", "200000"))
+PERM = int(os.environ.get("PERM_POOLED", "5000000"))
 
 def load(name, path, **env):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -53,7 +53,9 @@ def build(host):
 out = {"note": "the per-assay pooled construction with and without the human host "
                "restriction, at the residue class unit, so the pooled and per-family "
                "arms can be compared under one host rule",
-       "permutations": PERM, "protein": "F", "arms": {}}
+       "permutations": PERM, "seed": ccc.SEED, "protein": "F", "arms": {}}
+# The seed is not set here: strat_test_many binds it from central_claim_controls
+# at import time, so the value actually in force is recorded rather than restated.
 
 for host in (False, True):
     lab = build(host)

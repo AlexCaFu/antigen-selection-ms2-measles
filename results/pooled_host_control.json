@@ -16,44 +16,44 @@
     {
      "class_median": 0.7327,
      "configuration": "DRB1*01:01 percentile rank, matched",
-     "p_holm": 0.0162,
+     "p_holm": 0.016,
      "p_stratified": 0.002
     },
     {
      "class_median": 0.7053,
      "configuration": "min percentile rank",
-     "p_holm": 0.0377,
-     "p_stratified": 0.0063
+     "p_holm": 0.0368,
+     "p_stratified": 0.0061
     },
     {
      "class_median": 0.7041,
      "configuration": "median percentile rank",
-     "p_holm": 0.0377,
+     "p_holm": 0.0368,
      "p_stratified": 0.0064
     },
     {
      "class_median": 0.7023,
      "configuration": "count of alleles below rank 10",
-     "p_holm": 0.0302,
-     "p_stratified": 0.0043
+     "p_holm": 0.0295,
+     "p_stratified": 0.0042
     },
     {
      "class_median": 0.6863,
      "configuration": "ESM-2 t33 w15 mean",
-     "p_holm": 0.049,
-     "p_stratified": 0.0123
+     "p_holm": 0.0482,
+     "p_stratified": 0.012
     },
     {
      "class_median": 0.6422,
      "configuration": "ESM-2 t30 w15 mean",
-     "p_holm": 0.1659,
-     "p_stratified": 0.0553
+     "p_holm": 0.1647,
+     "p_stratified": 0.0549
     },
     {
      "class_median": 0.527,
      "configuration": "ESM-2 t12 w15 mean",
      "p_holm": 1.0,
-     "p_stratified": 0.7023
+     "p_stratified": 0.7022
     },
     {
      "class_median": 0.5,
@@ -62,7 +62,7 @@
      "p_stratified": 1.0
     }
    ],
-   "smallest_holm": 0.0162,
+   "smallest_holm": 0.016,
    "survivors_at_0_05": 5
   },
   "unrestricted": {
@@ -79,57 +79,58 @@
     {
      "class_median": 0.768,
      "configuration": "DRB1*01:01 percentile rank, matched",
-     "p_holm": 0.0012,
+     "p_holm": 0.0011,
      "p_stratified": 0.0001
     },
     {
      "class_median": 0.757,
      "configuration": "ESM-2 t33 w15 mean",
-     "p_holm": 0.0023,
+     "p_holm": 0.0018,
      "p_stratified": 0.0003
     },
     {
      "class_median": 0.7495,
      "configuration": "median percentile rank",
-     "p_holm": 0.0029,
-     "p_stratified": 0.0005
+     "p_holm": 0.0024,
+     "p_stratified": 0.0004
     },
     {
      "class_median": 0.7004,
      "configuration": "min percentile rank",
-     "p_holm": 0.0231,
-     "p_stratified": 0.0046
+     "p_holm": 0.0238,
+     "p_stratified": 0.0048
     },
     {
      "class_median": 0.68,
      "configuration": "count of alleles below rank 10",
-     "p_holm": 0.0312,
+     "p_holm": 0.0313,
      "p_stratified": 0.0078
     },
     {
      "class_median": 0.6794,
      "configuration": "ESM-2 t30 w15 mean",
-     "p_holm": 0.0344,
-     "p_stratified": 0.0115
+     "p_holm": 0.0352,
+     "p_stratified": 0.0117
     },
     {
      "class_median": 0.5895,
      "configuration": "ESM-2 t12 w15 mean",
-     "p_holm": 0.424,
-     "p_stratified": 0.212
+     "p_holm": 0.4264,
+     "p_stratified": 0.2132
     },
     {
      "class_median": 0.571,
      "configuration": "ESM-2 t6 w15 mean",
-     "p_holm": 0.424,
-     "p_stratified": 0.3232
+     "p_holm": 0.4264,
+     "p_stratified": 0.3251
     }
    ],
-   "smallest_holm": 0.0012,
+   "smallest_holm": 0.0011,
    "survivors_at_0_05": 6
   }
  },
  "note": "the per-assay pooled construction with and without the human host restriction, at the residue class unit, so the pooled and per-family arms can be compared under one host rule",
- "permutations": 200000,
- "protein": "F"
+ "permutations": 5000000,
+ "protein": "F",
+ "seed": 42
 }

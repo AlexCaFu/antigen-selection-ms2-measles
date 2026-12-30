@@ -1,0 +1,55 @@
+{
+  "note": "the scored sequences are project consensus sequences, not UniProt records; this file measures how far apart they are",
+  "proteins": {
+    "F": {
+      "accession": "P69353",
+      "consensus_sha256": "f04f29c1ed94740dba2117f9bfb21ea87d5faf1084ac96938c5153900ba50932",
+      "differing_positions": 4,
+      "length": 550,
+      "percent_identity": 99.27,
+      "percent_windows_identical": 92.35,
+      "substitutions": [
+        "9A>V",
+        "11F>V",
+        "276S>A",
+        "419H>R"
+      ],
+      "uniprot_sha256": "266d180ddf851778e3a5c7dc4b3d1f924d02c70c1330310dc8a8aab0ace236fb",
+      "windows_containing_a_difference": 41,
+      "windows_identical_to_the_uniprot_entry": 495,
+      "windows_total": 536
+    },
+    "H": {
+      "accession": "P08362",
+      "consensus_sha256": "845e304e7f5ad66d60cf1913833c45ad83696684be50a519a00545d122caeba8",
+      "differing_positions": 15,
+      "length": 617,
+      "percent_identity": 97.57,
+      "percent_windows_identical": 72.97,
+      "substitutions": [
+        "174T>A",
+        "176T>A",
+        "211G>S",
+        "243R>G",
+        "252Y>H",
+        "276L>F",
+        "284L>F",
+        "296L>F",
+        "302G>R",
+        "400A>T",
+        "451V>M",
+        "481Y>N",
+        "484N>T",
+        "600E>V",
+        "608V>A"
+      ],
+      "uniprot_sha256": "f8597bcddc48cdc625b256821dfbcbbd19581c117c6f38470b277a8f47cdb535",
+      "windows_containing_a_difference": 163,
+      "windows_identical_to_the_uniprot_entry": 440,
+      "windows_total": 603
+    }
+  },
+  "purpose": "identity between the scored consensus sequences and their UniProt reference entries",
+  "uniprot_retrieved_utc": "2026-12-30",
+  "window_width": 15
+}

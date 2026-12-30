@@ -40,7 +40,8 @@ GENERATED = {"MANIFEST.sha256", "R/r_verification_output.txt",
              "results/sampling_comparison.json",
              "results/haplotype_diversity.json",
              "results/sampling_uncertainty.json",
-             "results/model_size_axis.json"}
+             "results/model_size_axis.json",
+             "results/consensus_vs_uniprot.json"}
 n = bad = missing = 0
 for line in io.open("MANIFEST.sha256", encoding="utf8"):
     h, rel = line.rstrip("\n").split("  ", 1)
@@ -88,6 +89,9 @@ python3 sampling_uncertainty.py
 echo
 echo "== python model size axis, with its consensus consistency check"
 python3 esm_arm/model_size_axis.py
+echo
+echo "== python consensus against the UniProt reference entries"
+python3 consensus_vs_uniprot.py
 echo
 echo "== python provenance counts stated in the Methods"
 python3 provenance_counts.py

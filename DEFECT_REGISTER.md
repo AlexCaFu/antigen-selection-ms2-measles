@@ -2678,3 +2678,459 @@ results/literature_search.json is a dated observation, not a reproducible comput
 repeating the search returns different counts as the databases grow. It is therefore kept out
 of the runner's GENERATED set and verified by checksum, and the Data Availability Statement
 now names four recorded observations rather than three.
+
+## D93 Survivor counts reported without the permutation depth that produced them
+
+No mention of a survivor count anywhere in the manuscript named the number of
+permutations behind it. Section 2.5 reported six of eight surviving with a smallest
+adjusted value of 0.0011, and the Discussion reported five of eight at 0.0162
+followed by the clause "without that rule the pooled set gives six of eight". The
+two six-of-eight statements were not traceable to a run by reading the text.
+
+results/central_claim_controls.json records permutations = 1000000 under seed 42 and
+p_holm values 0.0011, 0.0017, 0.0024, 0.0233, 0.0311, 0.0346. results/pooled_host_control.json
+records permutations = 200000, the host-restricted arm with 5 survivors and smallest_holm
+0.0162, and the unrestricted arm with 6 survivors and smallest_holm 0.0012.
+
+Repair: the permutation depth is now named at each survivor count, and the Discussion
+states both depths and that they agree to their Monte Carlo resolution. No reported
+value changed.
+
+## D94 Training-set exposure asked of the supervised arm only
+
+Section 2.7 was titled "Training-set overlap, not measured for the arm that needs it"
+and addressed NetMHCIIpan-4.3 alone. The manuscript contained no occurrence of UniRef,
+pretrain, pre-train, memorisation or "seen during", so the pretraining exposure of the
+ESM-2 arm was never raised, although section 3.1 already carried the matching caveat
+for the supervised arm. The asymmetry was introduced by this project and was not
+reported by any reviewer.
+
+Measured rather than asserted. UniProt was queried on 2026-12-30: hemagglutinin P08362
+and fusion glycoprotein F0 P69353 are reviewed entries created 1988-08-01, with UniRef90
+clusters of 604 and 152 members and UniRef50 clusters of 618 and 370. Recorded in
+results/uniref_depth.json, with its retrieval script uniref_depth.py at the deposit root.
+
+Two limits are stated with the result and repeated in the manuscript. The cluster sizes
+are from UniRef at the retrieval date and are not the sizes in the release used to
+pretrain any checkpoint, which predates it; and the deposit does not record which
+sequences entered a given checkpoint's training release, so no exposure statistic is
+reported and none is implied.
+
+The section heading was changed to "Training-set overlap, measured for neither arm",
+since it now covers both. The measurement also bounds the shallow-homolog caveat cited
+in the Discussion from reference [12]: that reference concerns viral proteins lacking
+evolutionary information, and these two families are not homolog-poor, which the text
+now says.
+
+## D95 Reversal: the D93 finding was correct in severity and wrong in diagnosis
+
+The handling-editor rehearsal of 2026-12-29 recorded the two six-of-eight statements as
+coming from two different pooled constructions, the structure-level route and the
+per-assay route, that happened to yield the same count. That diagnosis was wrong, and it
+was reached by comparing the two files' survivor counts without comparing their contents.
+
+The unrestricted arm of results/pooled_host_control.json and the pooled set of
+results/central_claim_controls.json carry the same evaluable classes, [1, 3, 8, 13], and
+the same class medians, 0.768, 0.757, 0.7495, 0.7004, 0.68 and 0.6794. They are one
+construction evaluated at two permutation depths, and 0.0011 against 0.0012 is Monte
+Carlo resolution rather than a difference of method. The manuscript already stated the
+underlying fact at section 2.5: with no class requirement the per-assay construction
+reproduces the structure-level set exactly, 199 windows compared and none labeled
+differently. That sentence was not read before the finding was written.
+
+The defect in the manuscript was real and the repair in D93 stands. The rehearsal
+document has been corrected. The entry is kept rather than removed, because an entry
+recording a correction without recording its reversal is a false record.
+
+## D96 The fifth survivor of the host-restricted arm is not stable under reseeding
+
+The Abstract, section 2.5 and the Discussion all report that the pooled set rebuilt
+under the human-host rule leaves five of eight configurations surviving Holm
+correction. That fifth survivor is ESM-2 t33 w15 mean, whose adjusted value is
+0.0490. Its raw value is 0.0123 and its Holm multiplier is four, so the verdict
+turns on whether the raw value falls below 0.0125.
+
+A permutation p value is a binomial proportion over the draws. At the deposited
+200,000 permutations the standard error on 0.0123 is 0.000246, so the threshold
+lies 0.81 standard errors away. A repeat under another seed returns four survivors
+rather than five with probability 0.209 by the normal approximation and 0.211 by
+direct simulation of 400,000 reseeded repeats. The count of five is therefore
+inside Monte Carlo noise, and by this project's own standard a result that moves
+with the seed is not a result.
+
+Three things about the scope of this finding. The smallest adjusted value in the
+same arm, 0.0162, is stable: it sits 42.5 standard errors from the threshold. Every
+decision in the unrestricted arm is stable, the closest at 21.7 standard errors, so
+the six of eight reported there is unaffected. And the finding concerns the count
+alone, not the direction of the contrast, since the family set yields no survivor
+at any permutation count examined.
+
+Raising the permutation count would settle it: the flip probability falls to 0.035
+at 1,000,000 and below 0.0001 at 5,000,000. That rerun may return four rather than
+five, which is why it has not been run as a repair without the senior author's
+decision. Until it is run, the honest report is the count with its uncertainty.
+
+Found by the numerical reproducibility audit of 2026-12-30, not by any reviewer.
+
+## D97 The pooled arm file omits the Monte Carlo half-width its sibling deposits
+
+results/central_claim_controls.json records p_stratified_mc_half_width_95 on every
+row. results/pooled_host_control.json records only class_median, configuration,
+p_holm and p_stratified. The half-width is what makes D96 visible on inspection,
+and its absence is why a marginal survivor sat unexamined in the file that carries
+the manuscript's primary estimate.
+
+The seed is also fixed in the source at pooled_host_control.py line 24 rather than
+read from the environment, so the arm cannot be reseeded without editing the
+deposited script. The permutation count is read from PERM_POOLED and the seed
+should be read the same way.
+
+Repair pending alongside D96, since both are settled by the same rerun.
+
+## D98 Numerical reproducibility checks run and found clean
+
+Recorded so that the absence of a finding is evidenced rather than assumed. Deposited
+as verify_numerics.py, which reruns them and exits non-zero on any disagreement.
+
+Accumulation order. The ESM-2 window means are sums of fifteen terms and so do
+accumulate. Recomputed four ways for all eight checkpoint and protein combinations:
+in the code's own order, with the operands reversed, with math.fsum, and in exact
+rational arithmetic. All four return a resolution of 1.0000 in every case. The
+minimum gap between distinct means runs from 1.366e-08 to 1.043e-06 against a
+representable precision near 1.5e-16, a headroom of 1e8 at worst, so the distinct
+count cannot move with summation order.
+
+Distinct-value counting. decomposition.py line 91 and provenance_counts.py line 93
+count resolution with set() over floats, which is bit equality. This is the defect
+class that motivates the audit, and it does not bite here. The percentile rank
+configurations are parsed from the service response onto a grid of 0.01, 0.1 and 1.0,
+so their minimum gaps sit between 4.5e11 and 2.6e14 times the representable
+precision. The allele panel has 27 members, an odd count, so statistics.median
+selects an existing value rather than averaging two, and introduces no computed
+value. Float and exact resolutions agree for every configuration.
+
+Tolerance against precision. The permutation loop counts a draw as extreme when
+abs(m - 0.5) >= d0 - 1e-12. The statistic is a median of per-class areas, each a
+rational with denominator twice the pair count, with pair counts 12, 198, 224 and
+204 at the evaluable classes. The observed statistic is exactly 353/504 and the
+minimum gap between mathematically distinct attainable values is 1/753984, about
+1.326e-06, six orders of magnitude above the tolerance, while one ulp of float
+noise is about 5.551e-17, six orders below it. Classification was compared against
+exact Fractions over 10,000 draws with no disagreement, and no draw fell inside the
+tolerance band. The tolerance is correctly placed.
+
+A correction to this audit's own first reading. The minimum gap was first measured
+over the float values, which mixes genuine spacing with one-ulp noise between equal
+rationals, and the tolerance was briefly judged to sit in the dangerous regime. The
+exact reformulation showed the opposite. The float gap bounds nothing on its own.
+
+Exact reformulation. A Jaccard index is one integer division and round-trips exactly
+for every denominator tested. The attainable maximum area is a mean over a matrix
+whose entries are 0, 0.5 and 1, equal to an integer over twice the pair count, and
+numpy agrees with the exact rational at every size tested.
+
+Rounding at the reporting boundary. Deposited p values are rounded to four decimals.
+Survivor counts were recomputed at two, three, four and six decimals. The
+unrestricted arm and the structure-level run return the same count at every
+precision. The host-restricted arm returns four at two decimals and five at three or
+more, which is the same marginality recorded as D96 reaching the reporting boundary
+from the other side.
+
+Dtype. The ESM-2 forward pass runs in torch.float32 by the determinism settings in
+score_esm.py, and the per-residue scores are deposited as JSON decimals read back at
+float64. The window mean is formed at float64. No narrow accumulator was found in
+any path ending in a comparison.
+
+Cross-language. Not re-demonstrated in this pass: the machine used has no Rscript, so
+the R arm of run_verification.sh did not execute. The deposited R outputs are
+unchanged and their agreement was established earlier.
+
+## D99 A deposited result file was overwritten during the audit, and what that showed
+
+While timing the pooled arm to cost a possible rerun, pooled_host_control.py was run
+at PERM_POOLED=20000 in the working tree rather than on a scratch copy. The script
+writes results/pooled_host_control.json in place, so the deposited 200,000 permutation
+result was replaced by a 20,000 permutation one. The restore from the backup then
+failed once with "Resource deadlock avoided" on this filesystem before succeeding.
+
+The file has been restored and its SHA-256 verified against MANIFEST.sha256, which
+had been sealed before the run: f9c11e8ece1a72764fd738bc. The full manifest check
+returns 2067 files, 0 changed, 0 missing. Nothing else was touched. The error was
+mine and is recorded rather than removed, and a timing run belongs on a copy outside
+the deposit.
+
+What the accident showed is worth keeping. At 20,000 permutations the host-restricted
+arm returned four of eight survivors with a smallest adjusted value of 0.0148, against
+five of eight and 0.0162 at 200,000. That is the flip predicted in D96, observed
+directly rather than inferred: at 20,000 permutations the standard error on the
+marginal raw value is 0.00078, so the threshold lies about 0.26 standard errors away
+and a flip is close to even odds. The two runs do not disagree. They are two draws
+from the same distribution, and the count is what moves between them.
+
+A second point follows for the reported digits rather than the verdict. The manuscript
+reports the smallest adjusted value in this arm as 0.0162. Its raw value is 0.0020
+with a Holm multiplier of eight, so its 95 percent Monte Carlo half width is about
+0.0016. The fourth decimal of that figure is noise and the third is uncertain. D41
+raised central_claim_controls.py to 1,000,000 permutations for exactly this reason;
+pooled_host_control.py was left at 200,000 and the same reasoning was never applied
+to it. Reporting it as 0.016 with its half width, or raising the count, would both be
+honest; reporting four decimals as they stand is not.
+
+## D100 Both pooled arms recomputed at 5,000,000 permutations, and the count held
+
+D96 recorded that the fifth survivor of the host-restricted arm sat 0.81 standard
+errors from the threshold at 200,000 permutations, so a reseed returned four rather
+than five with probability 0.209. Both arms were recomputed at 5,000,000 under the
+same seed.
+
+The count held. The host-restricted arm returns five of eight with a smallest
+adjusted value of 0.0160, and the marginal configuration, ESM-2 t33 w15 mean, now
+sits 10.27 standard errors from the threshold with a flip probability of 0.00000.
+The unrestricted arm returns six of eight with a smallest adjusted value of 0.0011.
+Every decision in both arms is now stable; the closest in the unrestricted arm is
+103 standard errors from its threshold.
+
+Three reported values changed and are updated throughout the manuscript, the cover
+letter and the README: the host-restricted smallest from 0.0162 to 0.0160, the
+unrestricted smallest from 0.0012 to 0.0011, and the permutation count from 200,000
+to 5,000,000. One agreement improved. The unrestricted arm now returns 0.0011,
+which is exactly what the structure-level route returns at 1,000,000 permutations,
+so the Discussion states that the two routes agree to four decimal places rather
+than only to their Monte Carlo resolution. That strengthens D95.
+
+Two script defects were found in the course of this. pooled_host_control.py never
+recorded its seed: the output dictionary wrote only permutations and protein. The
+seed is not set in that script either, it is inherited from central_claim_controls
+as a default bound at import time, so a first attempt to record it referenced an
+undefined name and would have failed at run time. The script now records ccc.SEED,
+which is the value actually in force, and a dry run confirmed it writes seed 42.
+
+Second, estimator_pooled_arm.py reads the same PERM_POOLED environment variable and
+its deposited 0.0490 was the identical marginal configuration at 200,000
+permutations. Recomputing only the primary arm would not have fixed D96; it would
+have moved it into the masked-estimator sentence of section 2.5. Both scripts now
+default to 5,000,000 and both were recomputed. The masked-estimator comparison now
+reads 0.0482 against 0.0194, with the smallest adjusted value 0.0160 in both arms.
+The class medians, 0.6863 and 0.7255, are deterministic and did not move.
+
+## D101 Every number in the manuscript traced to a deposited source
+
+A checker was written and deposited as verify_manuscript_numbers.py. It extracts
+every numeric token from the manuscript body, excludes structural numbers by
+pattern and lists the exclusions, and requires each remaining value to match a
+numeric leaf in the deposit at the precision the manuscript prints.
+
+The first run reported ninety untraced numbers. Most were defects in the checker
+rather than in the manuscript: it failed to cut the reference list, so journal
+volumes and page ranges were treated as results; it split SHA-256 digests and
+UniProt accessions into fragments; and it pooled only results, so values held in
+esm_arm and at the deposit root could never match. It also skipped unparseable
+files silently, which mattered because one file was being rewritten by the rerun at
+the time. Each of those was fixed and the fixes are in the deposited script.
+
+Fifteen numbers survived and each was resolved individually.
+
+Exact arithmetic on deposited values, verified by recomputation: the two area
+changes 0.0746 and 0.0766; the discordant pair counts 1,296 and 1,998, which are 27
+times 48 and 27 times 74; and the parameter-count errors 6.094, 4.282 and 1.240
+percent against the names 8M, 35M and 150M.
+
+Deposited leaves the checker could not see: 0.980722 and 0.992057 in
+measles_consensus.json, which sits at the deposit root; and 156, which is recorded
+in this register rather than in a result file.
+
+Recomputed from the deposited arrays: the median probabilities 0.6481 to 0.8489
+unmasked and 0.0580 to 0.1651 masked both reproduce exactly.
+
+One real defect. The same sentence reported the inflation as 1.5421 to 2.4011 nats.
+That range is the mean of the per-position differences in log probability. It is not
+the difference of the two medians reported beside it, which is 1.6373 to 2.4161. All
+three numbers are correct, but the sentence read as one statistic throughout, so a
+reader recomputing the inflation from the medians printed next to it would have
+found an apparent error. The sentence now names the statistic. No value changed.
+
+One number is external by design: the measles incidence and mortality figures are
+cited from the reference given beside them and are not deposit quantities.
+
+## D102 The pretraining-exposure claim overstated what was measured, and is corrected
+
+D94 added a statement to section 2.7 that the ESM-2 arm scores proteins present in
+the pretraining corpus. As first written it said that "both scored proteins are
+long-standing UniProt entries: hemagglutinin P08362 and fusion glycoprotein F0
+P69353". That was checked at the level of the family and asserted at the level of
+the sequence, and at the level of the sequence it is wrong.
+
+The sequences actually scored are the project consensus sequences built from the
+retrieved haplotype records. They are not UniProt records. Measured against the
+reviewed entries and deposited in results/consensus_vs_uniprot.json with its
+script: hemagglutinin differs from P08362 at 15 of 617 positions, 97.57 percent
+identity, and fusion protein differs from P69353 at 4 of 550, 99.27 percent. The
+substitutions are listed in that file.
+
+The claim survives in a more precise and stronger form, because the comparison that
+matters is at the window unit rather than the whole sequence. Of the 603 scored
+fifteen-mer windows on hemagglutinin, 440 are byte-identical to the corresponding
+window of P08362, and 495 of 536 on fusion protein, so 72.97 and 92.35 percent of
+scored windows appear verbatim in a reviewed record created on 1 August 1988. The
+consensus sequences also sit well inside the identity threshold at which UniRef90
+clusters, so they fall in the clusters of those entries, which hold 604 and 152
+members.
+
+Section 2.7 now states the identity figures and the window counts rather than
+asserting that the scored proteins are the entries. What remains unmeasurable from
+this deposit is unchanged and still stated: which sequences entered the training
+release of any given checkpoint.
+
+Found by running the check that the handling-editor rehearsal of 29 December had
+listed under what was not checked. The rehearsal said the claim rested on the
+published description of the corpus rather than on a check performed here, and that
+was the right caveat to have written, because the check changed the claim.
+
+results/consensus_vs_uniprot.json is deterministic given the embedded UniProt
+sequences and is regenerated by the runner, so it is not a sixth recorded
+observation; the embedded sequences carry their retrieval date for the same reason
+the cached service responses do.
+
+## D103 The permutation arm audited line by line and reproduced from the raw labels
+
+The handling-editor rehearsal of 29 December recorded, under what was not checked,
+that the primary estimate had been reproduced from the deposited result file rather
+than recomputed from the raw labels, and that the permutation code had not been read
+line by line. Both were done on 30 December. Nothing was found wrong.
+
+Reading. The midrank fast path implements the Mann-Whitney identity: with midranks
+assigned to tied scores, area equals one minus U over the pair count, which is what
+base minus the sum of positive midranks over npair computes. The orientation is
+correct for percentile rank, where a lower value means a better binder, and matches
+the pairwise form that counts a positive scoring below a negative. The stratified
+draw resamples which members of each class are labeled positive while holding the
+positive count of that class fixed, which is the stated design. The p value adds one
+to numerator and denominator, so it cannot be zero. The two-sided criterion compares
+absolute deviation from one half. Draws are shared across configurations, which makes
+the p values dependent; Holm is valid under arbitrary dependence, so the correction
+is not invalidated by the sharing. The tolerance in that comparison was separately
+audited and recorded as D98.
+
+Recomputation. An implementation was written from the Methods description rather
+than by calling the project's functions, with its own label build from
+assays_tcell.json, assays_bcell.json and assays_mhc.json, a brute-force pairwise area
+with no midrank path, a stratified permutation on numpy's PCG64 rather than Python's
+Mersenne Twister, and its own Holm.
+
+It reproduces the label set exactly: 69 positive, 48 negative and 79 mixed windows,
+and the same evaluable classes, 1, 3, 6, 8, 11 and 13. It reproduces all eight class
+medians exactly at six decimal places. At 500,000 draws under a different generator
+every raw p value lies inside the combined Monte Carlo band of the two runs, the
+survivor count is five against the deposited five, and the smallest adjusted value is
+0.0163 against the deposited 0.0160, a difference consistent with 500,000 draws
+against 5,000,000.
+
+The primary estimate is therefore independent of the fast path, of the generator and
+of the deposited intermediate files.
+
+## D104. The submission build used eight of the template's thirty-nine MDPI styles
+
+Found 30 December 2026, when the journal template was audited against the built
+document for the first time. Every earlier build had been checked for OOXML validity
+and for content, never for whether it used the styles the template defines.
+
+The template defines seventy-four styles, thirty-nine of them MDPI styles, all in
+Palatino Linotype. The build mapped five pandoc styles onto MDPI equivalents and left
+everything else as pandoc emitted it. Eleven classes of element therefore carried a
+style the template does not prescribe for them:
+
+| Element | Style it carried | Style the template prescribes |
+|---|---|---|
+| Article type line | absent | MDPI11articletype |
+| Author list | MDPI32textnoindent | MDPI13authornames |
+| Affiliations, nine of them | Compact | MDPI16affiliation |
+| Equal-contribution and correspondence line | MDPI32textnoindent | MDPI16affiliation |
+| Abstract label and abstract | MDPI21heading1, MDPI32textnoindent | MDPI17abstract, bold label |
+| Keywords | MDPI31text | MDPI18keywords |
+| Rule under the keywords | absent | MDPI19line |
+| Figure images, eight of them | MDPI31text | MDPI52figure |
+| Table cell paragraphs, 374 of them | Compact | MDPI42tablebody |
+| Back matter declarations, eight of them | MDPI31text | MDPI62backmatter |
+| Reference entries, thirty-four of them | no style at all | MDPI81references |
+
+Compact is pandoc's own style and is not an MDPI style. 383 paragraphs carried it.
+
+Repaired by rewriting the style pass in build_ijms.py against the structure the
+template's own document.xml prescribes, element by element, rather than against a
+list of pandoc style names. The rebuilt document uses fifteen MDPI styles and no
+pandoc style. Verified by extracting the text of both builds paragraph by paragraph:
+563 paragraphs and 101,291 characters in each, identical. The only text added
+afterwards was the single word Article, which is the template's own article-type
+line. No reported value changed. The document is 42 pages against 65, because the
+374 table cell paragraphs moved from pandoc's twelve point spacing to the template's
+eight point table body style.
+
+The editorial block the template carries above the affiliations, which holds Academic
+Editor, Received, Revised, Accepted, Published, Citation and Copyright, was left out
+on purpose. The template marks it to be added by editorial staff during production.
+
+## D105. Two raw page breaks in the source contradicted the template
+
+Found in the same audit. The manuscript source carried two raw OOXML blocks, each a
+page break, one before the abstract and one before the introduction. They were not
+in the template, which runs the article type, title, authors, affiliations, abstract,
+keywords and the first heading continuously on page one. They had been added for an
+earlier build that was not against this template and had survived every revision
+since, because no check looked at the source for format directives.
+
+Both were removed from the source. Page one now carries the front matter through the
+start of the introduction, as the template does.
+
+## D106. The cover letter declared no font
+
+Found in the same audit. Its docDefaults set a size of twelve points and named no
+typeface, so the rendering font was whatever the reading application defaulted to and
+could differ between the editor's machine and the author's. Arial was declared
+explicitly, which is the house style for correspondence and the size the file already
+carried.
+
+## D107. The supplementary file's document defaults disagreed with its Normal style
+
+Found in the same audit. docDefaults named Calibri while the Normal style named
+Palatino Linotype. Body text rendered in Palatino because the Normal style governs
+it, so nothing visible was wrong, but any element that did not inherit from Normal
+would have fallen back to a different typeface. docDefaults was set to Palatino
+Linotype so the two agree.
+
+## D108. The graphical abstract PNG was never written to the submission folder
+
+Found in the same audit. The figure script wrote PNG, PDF and TIFF, and the TIFF
+reached the submission folder on 30 December while the PNG did not. The journal
+accepts PNG, JPEG or TIFF for a graphical abstract, so the omission would not have
+blocked submission, but the delivered set was incomplete against what was reported as
+delivered. The PNG was written to the folder.
+
+## D109. The repair recorded as D106 did not take, and D106 overstated it
+
+Found 30 December 2026 by rendering the rebuilt cover letter and looking at it,
+after D106 had already been recorded as repaired.
+
+D106 recorded that the cover letter declared no typeface and that Arial was declared
+explicitly. That was true of the file patched on 30 December, whose document defaults
+carried no font element at all, so inserting one worked. It was not true of the file
+rebuilt from the markdown source later the same day. Pandoc's own output carries a
+font element in the same run properties that points at the document theme, whose
+minor and major faces are Calibri and Cambria. The repair inserted a second font
+element beside it rather than replacing it, the theme reference won, and the rebuilt
+letter rendered in a serif face while every automated check reported Arial, because
+each check searched for the string Arial and found the one that had been inserted.
+
+The committed file carried the defect for about twenty minutes. It was caught by
+rendering the document and looking at the page, not by any check, and no check in the
+suite would have caught it: a search for a declared font cannot distinguish a
+declaration that governs from one that is overridden.
+
+Repaired by removing every font element from the document default run properties and
+inserting exactly one, with no theme attributes. Verified by counting the elements,
+one, confirming no theme attributes remain, zero, and rendering the page again and
+reading it.
+
+D106 stands as the original finding and is wrong about its own repair having held in
+the rebuilt file. This entry is the correction, and D106 is not edited to conceal it.
+
+No reported value changed. The defect affected the cover letter only.
