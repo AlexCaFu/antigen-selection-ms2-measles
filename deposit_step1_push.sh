@@ -23,7 +23,7 @@ echo "== git"
 git init -q 2>/dev/null || true
 git add -A
 git -c user.name="${GIT_NAME:-Hector A. Cabrera-Fuentes}" \
-    -c user.email="${GIT_EMAIL:-hector.cabrera@tectijuana.edu.mx}" \
+    -c user.email="${GIT_EMAIL:-hector.cf@tectijuana.edu.mx}" \
     commit -q -m "Specification-grid analysis of learned epitope prediction on measles H and F" || echo "   nothing to commit"
 git branch -M main
 
