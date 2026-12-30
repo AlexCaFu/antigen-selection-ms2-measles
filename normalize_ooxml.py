@@ -17,6 +17,25 @@ PPR = ["pStyle","keepNext","keepLines","pageBreakBefore","framePr","widowControl
 "spacing","ind","contextualSpacing","mirrorIndents","suppressOverlap","jc","textDirection",
 "textAlignment","textboxTightWrap","outlineLvl","divId","cnfStyle","rPr","sectPr","pPrChange"]
 
+
+STYLE = ["name","aliases","basedOn","next","link","autoRedefine","hidden","uiPriority",
+"semiHidden","unhideWhenUsed","qFormat","locked","personal","personalCompose",
+"personalReply","rsid","pPr","rPr","tblPr","trPr","tcPr","tblStylePr"]
+TBLPR = ["tblStyle","tblpPr","tblOverlap","bidiVisual","tblStyleRowBandSize",
+"tblStyleColBandSize","tblW","jc","tblCellSpacing","tblInd","tblBorders","shd",
+"tblLayout","tblCellMar","tblLook","tblCaption","tblDescription"]
+TCPR = ["cnfStyle","tcW","gridSpan","hMerge","vMerge","tcBorders","shd","noWrap","tcMar",
+"textDirection","tcFitText","vAlign","hideMark"]
+TRPR = ["cnfStyle","divId","gridBefore","gridAfter","wBefore","wAfter","cantSplit",
+"trHeight","tblHeader","tblCellSpacing","jc","hidden"]
+LVL = ["start","numFmt","lvlRestart","pStyle","isLgl","suff","lvlText","lvlPicBulletId",
+"legacy","lvlJc","pPr","rPr"]
+SECTPR = ["headerReference","footerReference","footnotePr","endnotePr","type","pgSz",
+"pgMar","paperSrc","pgBorders","lnNumType","pgNumType","cols","formProt","vAlign",
+"noEndnote","titlePg","textDirection","bidi","rtlGutter","docGrid","printerSettings"]
+ALL_ORDERS = [("rPr",None),("pPr",None),("style",STYLE),("tblPr",TBLPR),("tcPr",TCPR),
+              ("trPr",TRPR),("lvl",LVL),("sectPr",SECTPR)]
+
 def sort_children(xml, tag, order):
     """Reorder a property element's children into the schema sequence.
 
@@ -41,7 +60,8 @@ def sort_children(xml, tag, order):
             return m.group(0)
         key = lambda it: order.index(it[1]) if it[1] in order else len(order)
         out = sorted(items, key=key)
-        rebuilt = "<w:%s>%s</w:%s>" % (tag, "".join(t for t, _ in out), tag)
+        open_tag = m.group(0)[:m.group(0).index(">") + 1]
+        rebuilt = "%s%s</w:%s>" % (open_tag, "".join(t for t, _ in out), tag)
         if rebuilt == m.group(0):
             return m.group(0)
         n[0] += 1
@@ -59,11 +79,14 @@ def normalize(path):
             continue
         fp = os.path.join(tmp, n)
         t = open(fp, encoding="utf-8").read()
-        t, a = sort_children(t, "rPr", RPR)
-        t, b = sort_children(t, "pPr", PPR)
-        if a or b:
+        changed = 0
+        for tg, od in ALL_ORDERS:
+            od = od if od is not None else (RPR if tg == "rPr" else PPR)
+            t, c = sort_children(t, tg, od)
+            changed += c
+        if changed:
             open(fp, "w", encoding="utf-8").write(t)
-            total += a + b
+            total += changed
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for n in names:
             if not n.endswith("/"):

@@ -136,6 +136,51 @@ for a2, b2, rep in reversed(ins):
 print("   front matter: article type, keyword rule and bold Abstract label added")
 xml = xml[:body_m.start(1)] + body + xml[body_m.end(1):]
 
+# 4b. schema order inside rPr and pPr.
+# ECMA-376 fixes the order of these children, and Word enforces it where
+# LibreOffice does not. pandoc emits bCs before b, and the styles it merges in
+# emit color before b, which is invalid. Sorting is lossless: the children are
+# the same, only their order changes.
+RPR_ORDER = ["rStyle","rFonts","b","bCs","i","iCs","caps","smallCaps","strike","dstrike",
+"outline","shadow","emboss","imprint","noProof","snapToGrid","vanish","webHidden","color",
+"spacing","w","kern","position","sz","szCs","highlight","u","effect","bdr","shd","fitText",
+"vertAlign","rtl","cs","em","lang","eastAsianLayout","specVanish","oMath"]
+PPR_ORDER = ["pStyle","keepNext","keepLines","pageBreakBefore","framePr","widowControl","numPr",
+"suppressLineNumbers","pBdr","shd","tabs","suppressAutoHyphens","kinsoku","wordWrap",
+"overflowPunct","topLinePunct","autoSpaceDE","autoSpaceDN","bidi","adjustRightInd","snapToGrid",
+"spacing","ind","contextualSpacing","mirrorIndents","suppressOverlap","jc","textDirection",
+"textAlignment","textboxTightWrap","outlineLvl","divId","cnfStyle","rPr","sectPr","pPrChange"]
+
+def sort_children(xml, tag, order):
+    """Reorder the children of every <w:tag> into the schema sequence."""
+    fixed = [0]
+    def one(m):
+        inner = m.group(1)
+        # split into top-level child elements, self-closing or paired
+        parts = re.findall(r"<w:([a-zA-Z]+)(?:\s[^>]*?)?/>|<w:([a-zA-Z]+)(?:\s[^>]*?)?>.*?</w:\2>",
+                           inner, re.S)
+        toks = re.findall(r"<w:[a-zA-Z]+(?:\s[^>]*?)?/>|<w:([a-zA-Z]+)(?:\s[^>]*?)?>.*?</w:\1>",
+                          inner, re.S)
+        elems = re.findall(r"(<w:([a-zA-Z]+)(?:\s[^>]*?)?/>|<w:([a-zA-Z]+)(?:\s[^>]*?)?>.*?</w:\3>)",
+                           inner, re.S)
+        if not elems:
+            return m.group(0)
+        items = [(e[0], e[1] or e[2]) for e in elems]
+        if "".join(t for t, _ in items) != inner:
+            return m.group(0)              # anything unexpected: leave untouched
+        key = lambda it: order.index(it[1]) if it[1] in order else len(order)
+        ordered = sorted(items, key=key)
+        if ordered == items:
+            return m.group(0)
+        fixed[0] += 1
+        return "<w:%s>%s</w:%s>" % (tag, "".join(t for t, _ in ordered), tag)
+    out = re.sub(r"<w:%s>(.*?)</w:%s>" % (tag, tag), one, xml, flags=re.S)
+    return out, fixed[0]
+
+xml, n1 = sort_children(xml, "rPr", RPR_ORDER)
+xml, n2 = sort_children(xml, "pPr", PPR_ORDER)
+print(f"   schema order: {n1} rPr and {n2} pPr reordered in document.xml")
+
 # 5. pStyle must be the FIRST child of pPr
 def pstyle_first(m):
     inner = m.group(1)
@@ -180,6 +225,69 @@ if 'Extension="png"' not in cx:
 with zipfile.ZipFile(TMPL) as z:
     if "word/settings.xml" in z.namelist():
         open(os.path.join(WORK, "word", "settings.xml"), "wb").write(z.read("word/settings.xml"))
+
+# 9a. table styles. pandoc writes <w:tblStyle w:val="Table"/> but carries none of
+# the reference document's table styles across, so the built file referenced a style
+# it did not define. Word refuses a document with a dangling style reference;
+# LibreOffice renders it anyway. Copy the journal's table styles in and point the
+# tables at MDPI_4.1_three_line_table, which is the style IJMS prescribes.
+tmpl_styles = zipfile.ZipFile(TMPL).read("word/styles.xml").decode("utf-8")
+out_styles_p = os.path.join(WORK, "word", "styles.xml")
+out_styles = open(out_styles_p, encoding="utf-8").read()
+have = set(re.findall(r'<w:style [^>]*w:styleId="([^"]+)"', out_styles))
+add = []
+for sid in ("TableNormal", "TableGrid", "MDPItable", "MDPI41threelinetable"):
+    if sid in have:
+        continue
+    m = re.search(r'<w:style [^>]*w:styleId="%s".*?</w:style>' % re.escape(sid), tmpl_styles, re.S)
+    if m:
+        add.append(m.group(0))
+if add:
+    out_styles = out_styles.replace("</w:styles>", "".join(add) + "</w:styles>", 1)
+    open(out_styles_p, "w", encoding="utf-8").write(out_styles)
+    print("   table styles added from the template: %d" % len(add))
+
+n_tbl = xml.count('<w:tblStyle w:val="Table"')
+xml = xml.replace('<w:tblStyle w:val="Table"', '<w:tblStyle w:val="MDPI41threelinetable"')
+if n_tbl:
+    # document.xml was written at step 6, so this change has to be written again
+    open(doc, "w", encoding="utf-8").write(xml)
+    print("   tblStyle Table -> MDPI41threelinetable: %d" % n_tbl)
+
+# the same schema-order rule applies to style, tblPr, tcPr, trPr and lvl
+MORE_ORDERS = {
+ "style": ["name","aliases","basedOn","next","link","autoRedefine","hidden","uiPriority",
+   "semiHidden","unhideWhenUsed","qFormat","locked","personal","personalCompose",
+   "personalReply","rsid","pPr","rPr","tblPr","trPr","tcPr","tblStylePr"],
+ "tblPr": ["tblStyle","tblpPr","tblOverlap","bidiVisual","tblStyleRowBandSize",
+   "tblStyleColBandSize","tblW","jc","tblCellSpacing","tblInd","tblBorders","shd",
+   "tblLayout","tblCellMar","tblLook","tblCaption","tblDescription"],
+ "tcPr": ["cnfStyle","tcW","gridSpan","hMerge","vMerge","tcBorders","shd","noWrap",
+   "tcMar","textDirection","tcFitText","vAlign","hideMark"],
+ "trPr": ["cnfStyle","divId","gridBefore","gridAfter","wBefore","wAfter","cantSplit",
+   "trHeight","tblHeader","tblCellSpacing","jc","hidden"],
+ "lvl": ["start","numFmt","lvlRestart","pStyle","isLgl","suff","lvlText","lvlPicBulletId",
+   "legacy","lvlJc","pPr","rPr"],
+}
+
+# 9b. apply the same schema ordering to every other part.
+# styles.xml carries the styles pandoc merges into the template, and those put
+# color before b. Word rejects the sequence; LibreOffice renders it anyway.
+for part in ("styles.xml", "numbering.xml", "settings.xml", "fontTable.xml",
+             "header1.xml", "header2.xml", "header3.xml",
+             "footer1.xml", "footer2.xml", "footer3.xml"):
+    fp = os.path.join(WORK, "word", part)
+    if not os.path.exists(fp):
+        continue
+    t = open(fp, encoding="utf-8").read()
+    t, a = sort_children(t, "rPr", RPR_ORDER)
+    t, b = sort_children(t, "pPr", PPR_ORDER)
+    for tg, od in MORE_ORDERS.items():
+        t, c = sort_children(t, tg, od)
+        b += c
+    if a or b:
+        open(fp, "w", encoding="utf-8").write(t)
+        print(f"   schema order: {a} rPr and {b} pPr reordered in {part}")
 
 # 10. repack with no directory entries (Word has refused those)
 if os.path.exists(OUT): os.remove(OUT)
