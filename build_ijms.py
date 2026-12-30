@@ -226,6 +226,35 @@ with zipfile.ZipFile(TMPL) as z:
     if "word/settings.xml" in z.namelist():
         open(os.path.join(WORK, "word", "settings.xml"), "wb").write(z.read("word/settings.xml"))
 
+# 9z. endnotes. Step 9 copies the journal's settings.xml, which declares
+# <w:endnotePr> with the separator endnotes -1 and 0. pandoc produces no
+# endnotes.xml, so the package told Word to resolve separators that were not
+# there, and Word reports the file as having unreadable content. LibreOffice
+# ignores the dangling declaration and renders the document anyway, which is why
+# every earlier check passed. Add the part, its content type and its relationship.
+end_dst = os.path.join(WORK, "word", "endnotes.xml")
+if "<w:endnotePr>" in open(os.path.join(WORK, "word", "settings.xml"), encoding="utf-8").read() \
+        and not os.path.exists(end_dst):
+    with zipfile.ZipFile(TMPL) as tz:
+        open(end_dst, "wb").write(tz.read("word/endnotes.xml"))
+    ctp = os.path.join(WORK, "[Content_Types].xml")
+    ct = open(ctp, encoding="utf-8").read()
+    if "endnotes.xml" not in ct:
+        ct = ct.replace("</Types>",
+            '<Override PartName="/word/endnotes.xml" ContentType="application/vnd.'
+            'openxmlformats-officedocument.wordprocessingml.endnotes+xml"/></Types>', 1)
+        open(ctp, "w", encoding="utf-8").write(ct)
+    rp = os.path.join(WORK, "word", "_rels", "document.xml.rels")
+    rl = open(rp, encoding="utf-8").read()
+    if "endnotes.xml" not in rl:
+        nxt = max(int(n) for n in re.findall(r'Id="rId(\d+)"', rl)) + 1
+        rl = rl.replace("</Relationships>",
+            '<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/'
+            'officeDocument/2006/relationships/endnotes" Target="endnotes.xml"/>'
+            "</Relationships>" % nxt, 1)
+        open(rp, "w", encoding="utf-8").write(rl)
+    print("   endnotes.xml added, with its content type and relationship")
+
 # 9a. table styles. pandoc writes <w:tblStyle w:val="Table"/> but carries none of
 # the reference document's table styles across, so the built file referenced a style
 # it did not define. Word refuses a document with a dangling style reference;

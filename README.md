@@ -96,8 +96,16 @@ copies; the file named above is the one that computes the value at full precisio
 
 ## Defects found and repaired
 
-Eight defects are recorded. Three changed a reported value: a row-ordering
-error found only by the second implementation, a set of allele vocabulary counts
-that were each two too high, and a training-overlap label breakdown whose own
-figures did not sum to their stated totals. The register records the five that
-changed nothing as well.
+The register was opened on 26 December 2026. Entries are recorded whether or not a
+reported value changed, and defect classes that were tested and found clean are
+recorded beside those that were not. Where a repair was later shown to be wrong the
+register says so rather than removing the entry: D59 was reversed by a later
+computation, and D61 carries two addenda that record an incomplete repair and then
+its closure.
+
+No count is restated here. `DEFECT_REGISTER.md` is the authority for how many
+entries it holds, and the manuscript states the count as of the version submitted.
+Repeating a count in a second file is what produced D110.
+
+Entries name the class of defect and the artefact that establishes it, so a
+reader can check an entry against the file rather than accept its account.

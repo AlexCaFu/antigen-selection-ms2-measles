@@ -93,6 +93,57 @@ def normalize(path):
                 z.write(os.path.join(tmp, n), n)
     return total
 
+
+
+ENDNOTES_XML = None   # filled from a donor .docx when repair_endnotes is called
+
+def repair_endnotes(path, donor):
+    """Add word/endnotes.xml when settings.xml declares endnote separators without it.
+
+    A settings.xml carrying <w:endnotePr> tells Word to resolve the separator
+    endnotes -1 and 0 from word/endnotes.xml. If that part is absent, Word reports
+    the file as having unreadable content and offers to recover it. LibreOffice
+    ignores the dangling declaration, so the document renders correctly and every
+    structural check passes while the file still will not open in Word.
+    """
+    import shutil, tempfile
+    with zipfile.ZipFile(path) as z:
+        names = z.namelist()
+        if "word/settings.xml" not in names:
+            return 0
+        if "<w:endnotePr>" not in z.read("word/settings.xml").decode("utf-8", "replace"):
+            return 0
+        if "word/endnotes.xml" in names:
+            return 0
+    tmp = tempfile.mkdtemp()
+    with zipfile.ZipFile(path) as z:
+        z.extractall(tmp)
+    with zipfile.ZipFile(donor) as dz:
+        open(os.path.join(tmp, "word", "endnotes.xml"), "wb").write(dz.read("word/endnotes.xml"))
+    ctp = os.path.join(tmp, "[Content_Types].xml")
+    ct = open(ctp, encoding="utf-8").read()
+    if "endnotes.xml" not in ct:
+        ct = ct.replace("</Types>",
+            '<Override PartName="/word/endnotes.xml" ContentType="application/vnd.'
+            'openxmlformats-officedocument.wordprocessingml.endnotes+xml"/></Types>', 1)
+        open(ctp, "w", encoding="utf-8").write(ct)
+    rp = os.path.join(tmp, "word", "_rels", "document.xml.rels")
+    rl = open(rp, encoding="utf-8").read()
+    if "endnotes.xml" not in rl:
+        nxt = max(int(n) for n in re.findall(r'Id="rId(\d+)"', rl)) + 1
+        rl = rl.replace("</Relationships>",
+            '<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/'
+            'officeDocument/2006/relationships/endnotes" Target="endnotes.xml"/>'
+            "</Relationships>" % nxt, 1)
+        open(rp, "w", encoding="utf-8").write(rl)
+    names = names + ["word/endnotes.xml"]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for n in names:
+            if not n.endswith("/"):
+                z.write(os.path.join(tmp, n), n)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return 1
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         print(f"{os.path.basename(f)}: {normalize(f)} elements reordered")

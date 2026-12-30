@@ -3,6 +3,16 @@
 Opened 26 December 2026. Every entry is recorded whether or not a reported value
 changed, and classes found clean are recorded alongside defects found.
 
+Entries that name an internal co-author review refer to review of the draft by a
+co-author of this manuscript before it was submitted anywhere. They are not journal peer review, and no entry in this file
+records the comments of a journal referee.
+
+Entries from D110 onward were found after the manuscript version submitted to IJMS
+had been approved by the authors. That version states that the register holds 109
+entries, which was true of this file at the point it was approved. The later entries
+are recorded here rather than withheld, and the figure is corrected at the first
+revision rather than by altering a version the authors approved.
+
 ## D1. Parser defect: allele strings carried a trailing newline into the request
 
 Class: parser recall and silent coercion.
@@ -2236,7 +2246,7 @@ Section 2.8 states that the source reference of every assay row contributing a l
 recorded "so that dependence through shared provenance can be read from the deposit rather
 than assumed absent". gate_3_reference_provenance records that provenance for the three
 assay families and not for the pooled construction, which is the detecting arm of the
-central contrast. Pérez-Campos asked for the pooled composition under his point M8. It is
+central contrast. Internal co-author review asked for the pooled composition under point M8. It is
 computed here from classII_external_labels.json, which retains structure_ids per window,
 and measles_epitopes_raw.json, which maps structure_id to pubmed_ids.
 
@@ -2339,7 +2349,7 @@ No title change follows. The title claims a two-way comparison that holds withou
 
 ## D75 Repetition pass, and one duplication this session introduced
 
-Pérez-Campos reported repeated passages without locating them. Rather than work from a list, overlap was measured directly: every run of ten consecutive words shared between any two sections was enumerated. The count fell from 55 to 43, and what remains is either the title, abstract, discussion and conclusions stating one claim at one level, which the claim and design audit requires, or a table note repeating a fact its own reader needs.
+Internal co-author review reported repeated passages without locating them. Rather than work from a list, overlap was measured directly: every run of ten consecutive words shared between any two sections was enumerated. The count fell from 55 to 43, and what remains is either the title, abstract, discussion and conclusions stating one claim at one level, which the claim and design audit requires, or a table note repeating a fact its own reader needs.
 
 The duplication in section 3.8 was introduced by this session. Section 3.8 was added earlier today and restated section 2.9's sentence almost word for word, "the subsample forms 1,296 discordant pairs against the family set's 1,998, so it is not the easier comparison", together with the draw count and seed. This is a failure of the gate that requires grepping for a fact before inserting it. Section 3.8's version carried a qualification section 2.9 lacked, that the comparison is equal on pair count although the standard error of the area differs, so the careful version was kept in Results and the flat claim and the draw parameters were removed from Methods, where the design belongs.
 
@@ -2581,7 +2591,7 @@ line-based check also reported the scope limit missing from the README when it i
 and merely wrapped across lines. Recorded because a consistency pass that corrects true
 statements does more damage than the contradictions it removes.
 
-## D90 The Pérez-Campos review closed out, including where the reviewer was wrong
+## D90 The internal co-author review closed out, including where the review was wrong
 
 Every item of the review was checked against this version. The nine major items, the
 placement of the subsampling result in Results, and all of the internal inconsistencies are
@@ -3134,3 +3144,101 @@ D106 stands as the original finding and is wrong about its own repair having hel
 the rebuilt file. This entry is the correction, and D106 is not edited to conceal it.
 
 No reported value changed. The defect affected the cover letter only.
+
+## D110. The deposit README understated the register by 101 entries
+
+Found 30 December 2026 by reading the deposit as a visitor would, from the
+repository root inward, rather than by any check.
+
+The README section headed "Defects found and repaired" stated that eight defects
+were recorded and that three had changed a reported value. That was true when it
+was written. The register held 109 entries at submission, so the README understated
+it by 101 and named a breakdown that no longer described the file beside it. The
+manuscript states the correct figure, 109, in the Data Availability Statement, so
+the deposit contradicted the manuscript that points at it.
+
+No automated check covers this. The manifest verifies that README.md has not been
+altered since it was sealed, which is the opposite of what was needed: it confirmed
+the integrity of a stale sentence. No check compares a prose count in one deposited
+file against the structure of another.
+
+Repaired by replacing the section with the verified count and a statement of what
+the register records, including that reversals are kept rather than removed. The
+count was taken from the register itself: 109 unique entry identifiers, highest
+D109, no gaps in D1 to D109. The three headings beginning D61 are one entry and two
+addenda, not three entries, and the raw heading count of 111 reflects that.
+
+Left open and recorded here rather than repaired: the manuscript describes each
+register entry as stating whether it changed a reported value, a reported
+description or neither. Only 21 of the entry blocks carry a labelled Impact field.
+The remaining entries may state the same thing in prose, which has not been
+established either way. Whether the manuscript's characterisation holds for all 109
+entries is unverified, and a correspondence pass over the register is required
+before that sentence is relied on.
+
+No reported value changed. The defect was in the deposit's own description of
+itself.
+
+## D111. The Data Availability Statement describes a register structure this file does not have
+
+Found 30 December 2026, before submission, while checking the deposit against the
+manuscript that points at it. Not repaired in the submitted version. Scheduled for the
+first revision.
+
+The Data Availability Statement states that the register holds entries "each stating
+whether it changed a reported value, a reported description or neither", and that the
+register names for each entry "which reported quantity it touches". Neither holds
+uniformly. Twenty-one entries carry a labelled Impact field. The rest discuss their
+effect in prose where they discuss it at all, and some touch no reported quantity:
+D1 was found before any number was computed, D96 argues that a reported count is
+inside Monte Carlo noise without classifying its own impact, and D108 concerns a file
+that was never written to the submission folder. The statement therefore describes a
+schema rather than the file, which is the defect class in which a field name is taken
+as evidence of what the field contains.
+
+No reported value is affected. Nothing in the Results depends on the register's
+format, and every quantity remains traceable through the table in README.md.
+
+Not repaired in the submitted version, deliberately. That version carries the approval
+of all eleven authors. Altering a sentence after approval would mean submitting a
+version that no author had approved, and author approval attaching to a specific
+version is a stronger requirement than the accuracy of a sentence describing the
+format of a deposited file. The decision was taken by the corresponding author on
+30 December 2026 with the finding in front of him.
+
+Two repairs are available at revision and the choice is open: restate the sentence to
+describe what the register records, or add the classification to every entry so that
+the sentence becomes true. The second is the larger piece of work and would require
+classifying entries whose effect is genuinely discursive.
+
+## D112. Two unrelated git histories existed for one deposit, and the published one lacked the endnotes repair
+
+Found 30 December 2026 by checking the remote before pushing, after noticing that two
+working copies on the same machine named the same remote. Not found by any check.
+
+The deposit folder was copied, with its .git directory, to a second location outside
+OneDrive. The author-metadata rewrite was then applied in one copy only. A filter-branch
+rewrite replaces every commit object, so the two copies ended with histories that share
+no commit at all: eighteen commits on the remote, twenty in the other copy, and no merge
+base. Git reported the push as having no common ancestor rather than as a divergence,
+which is the only reason this surfaced before a force push discarded one of them.
+
+The consequence was in the files rather than the history. The commit at the remote head,
+titled as repairing the missing endnotes part and the dangling table style, added 108
+lines to build_ijms.py and 33 to normalize_ooxml.py, but the endnotes repair itself was
+written afterward and only in the second copy. The published build_ijms.py was 305 lines
+with no reference to endnotes.xml, against 334 lines with nine references in the working
+copy; normalize_ooxml.py was 98 lines against 149, with no reference against ten. So the
+deposited build script could not produce a manuscript that Word will open, while its own
+head commit said the defect was repaired.
+
+Repaired by making the copy that tracks the remote canonical, bringing
+DEFECT_REGISTER.md, README.md, build_ijms.py and normalize_ooxml.py across byte for byte,
+and resealing the manifest. The second copy's history is abandoned rather than merged,
+because it carries the same work under different commit objects and merging two unrelated
+histories would duplicate every entry.
+
+No reported value changed. build_ijms.py and normalize_ooxml.py build the submission
+document and are in no verification path: run_verification.sh does not call either, so no
+quantity in the manuscript depends on them. The defect was that the deposit published a
+repair it did not contain.
