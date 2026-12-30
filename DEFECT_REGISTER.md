@@ -3273,3 +3273,39 @@ revision is in section 4.9, and the repair is smaller than D111 implied, because
 sentence about the deposit's format is not a statement about where the data is.
 
 No reported value changed.
+
+## D112 addendum. The histories did share commits, and the claim rested on a command that could not answer
+
+Found 30 December 2026, after a push was rejected as non-fast-forward and the same
+diagnostic was run again on a different pair of branches.
+
+D112 states that the two working copies "ended with histories that share no commit at all"
+and that there was "no merge base". Both are false. The two heads share three commits, the
+newest being d6ffdf8 of 26 December, and the root commit dade477b24d6 is an ancestor of
+each. Twenty-three commits are reachable from the abandoned head and twenty-five from the
+canonical one, with those three common to both. The histories diverged on 27 December,
+which is where the author rewrite began replacing commit objects; everything committed
+before that point kept its original hash and is genuinely shared.
+
+The error has a cause worth naming as a defect class. The diagnosis used
+`git merge-base --short HEAD origin/main`. There is no `--short` option on `git merge-base`,
+so the command failed, its error was discarded by a redirect, and it printed nothing. An
+empty result was then read as "no common ancestor", which is also what a true absence would
+have printed. The failure mode of the diagnostic was indistinguishable from its negative
+result, and nothing checked the exit status. A check whose breakage looks exactly like its
+finding is not a check.
+
+What D112 establishes independently is unaffected and still stands: the two copies had
+diverged, a push from the second would have been rejected, the published build scripts
+lacked the endnotes repair that the head commit's title claimed, and the line and file
+counts given there were measured by commands that did run. Only the characterisation of the
+histories as unrelated is withdrawn.
+
+The remedy taken at the time was also correct for the wrong reason. Making the copy that
+tracked the remote canonical and bringing four files across by hand was sound, but a rebase
+onto the shared base would have preserved both lineages and was available. The abandoned
+history is kept at deposit/_abandoned-git-history-see-D112 and nothing in it is lost.
+
+D112 is left as written and this addendum is the correction, as D70 requires.
+
+No reported value changed.
